@@ -3,6 +3,15 @@
 > One entry per PM cycle, newest first. The newest entry's cursor (`cursor:` line)
 > defines which opencode sessions the next cycle ingests. Kam's trigger: tell Hermes
 > "run PM cycle". Full procedure: `docs/human/PM-CYCLE.md`.
+## 2026-11-20 — Cycle 48 (WI-100 closed GREEN; D-030 batch dispatched — WI-101 + WI-102 live)
+
+- **WI-100 (View integration — mount views into app.py) closed GREEN:** Track A views mounted into `src/visualizer/app.py`; commit `358d0b2` (feat(WI-100)); card `docs/kanban/done/WI-100-view-integration.md`. Closes the D-028 plan gap (views built but never imported).
+- **D-030 (learning workbench) design + WI-101/102/103 drafts committed `cbf81c6`.** Admin rulings on record (D-030 §0): interactive recompute IS allowed on the VPS (lever/slider ≤1 s p95 per change on a cached symbol; UI recompute EXEMPT from ML credit pacing, which applies only to long training runs); intention = correlate available events/targets with technical-indicator state and see what to add/subtract for alignment.
+- **Dispatch (`a8f841e`):** WI-101 (targets explorer) + WI-102 (catalog precompute) dispatched headless (surgical-builder, `--auto`), cards draft→in_progress, locks registered with DISJOINT write_files (safe to run in parallel). Builders LIVE at PID 23287 / 23288 (started 23:37:36Z). Close-out watchdogs armed: `wi101-closeout-watchdog` (`8904e1083e27`) + `wi102-closeout-watchdog` (`5b45e8604416`), every 20 m, next tick 23:57:50Z.
+- **WI-103 (catalog UI, D-030 §2 B1–B3) NOT dispatchable yet:** `depends_on: [[WI-102]]` — it reads `state/viz/catalog/assoc.parquet` which WI-102 produces; that dir does not exist until WI-102 closes. Held in `draft/`, board row marked GATED.
+- **Bookkeeping repair (this commit):** board ACTIVE row `[TODO] WI-101..103 … drafts awaiting approval` replaced with per-WI `[WIP]`/`[GATED]` rows (it was stale — the batch was already dispatched); stale `docs/kanban/in_progress/WI-098-EVALS-RUNBOOK.md` (chain close-out runbook; WI-098 is DONE + RATIFIED REJECT) archived to `docs/archive/wi/`. No live builder for WI-098.
+- **Next:** await WI-101/102 builder exits (watchdogs deliver close-out); WI-103 dispatches only after WI-102 closes GREEN and the catalog artifacts exist.
+
 ## 2026-11-20 — Cycle 47 (WI-091 closed GREEN, PM-verified close-out; interactive status check)
 
 - **WI-091 (View 1 family namespace, manifest stats) closed GREEN, first pass:** builder self-reported DONE with footer filled (Attempts 1/2, Status DONE, commit PENDING) but exited without committing — a live-opencode grep returned nothing (no chain watchdog armed). PM re-ran the gate: `uv run pytest tests/visualizer -q --tb=short --maxfail=1` → **123 passed** (52s). Artifacts: `src/visualizer/views/v1_family.py` + `tests/visualizer/test_v1_family.py` (17 new tests). Card `git mv` to `done/`; lock released (python3 json rewrite, `active_locks` EMPTY); board row + header updated. Builder-count deviations on record in the card footer (wi048 manifest 1,015 rows vs card's 295; source = manifest until family OOF/WI-093).
