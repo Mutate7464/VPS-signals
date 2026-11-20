@@ -65,7 +65,11 @@ FAMILIES: tuple[str, ...] = ("nr_flags", "clv", "cusum_flag", "stoch_rsi", "conn
 TARGETS: tuple[str, ...] = ("b_hold", "xsec_vol_rank_bin")
 REGRESSION_TARGETS: tuple[str, ...] = ("xsec_vol_rank_bin",)
 LEARNERS: tuple[str, ...] = ("xgboost",)
-HORIZON = 21
+HORIZON = 8  # provenance: the WI-098 chain (2026-11-19) ran at h=8 via an uncommitted
+# working-copy edit; frozen reports under reports/l0ext_eval/ record h 8. Committed
+# post-hoc 2026-11-20 (admin ruling) so the repo reproduces the evidence. h=21 was the
+# original draft value — b_hold prevalence collapses to 0.07-0.59% at h=21, so h=8 is
+# the only scorable R12 horizon.
 KEYS = ("symbol", "date")
 N_SPLITS = binary_grid.N_SPLITS
 PRUNE_RHO = 0.3
