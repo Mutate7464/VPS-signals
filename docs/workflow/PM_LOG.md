@@ -3,6 +3,11 @@
 > One entry per PM cycle, newest first. The newest entry's cursor (`cursor:` line)
 > defines which opencode sessions the next cycle ingests. Kam's trigger: tell Hermes
 > "run PM cycle". Full procedure: `docs/human/PM-CYCLE.md`.
+## 2026-11-20 — Cycle 47 (WI-091 closed GREEN, PM-verified close-out; interactive status check)
+
+- **WI-091 (View 1 family namespace, manifest stats) closed GREEN, first pass:** builder self-reported DONE with footer filled (Attempts 1/2, Status DONE, commit PENDING) but exited without committing — a live-opencode grep returned nothing (no chain watchdog armed). PM re-ran the gate: `uv run pytest tests/visualizer -q --tb=short --maxfail=1` → **123 passed** (52s). Artifacts: `src/visualizer/views/v1_family.py` + `tests/visualizer/test_v1_family.py` (17 new tests). Card `git mv` to `done/`; lock released (python3 json rewrite, `active_locks` EMPTY); board row + header updated. Builder-count deviations on record in the card footer (wi048 manifest 1,015 rows vs card's 295; source = manifest until family OOF/WI-093).
+- **Next:** Track A chain continues (WI-092 next up in the visualizer chain per D-028 plan); WI-083 still conditional on WI-095 (View 4).
+
 ## 2026-11-20 — Cycle 46 (WI-084 closed GREEN by PM; horizon follow-up parked)
 
 - **WI-084 (L2-TB gap-aware triple-barrier labeling engine) closed GREEN, first pass:** builder finished with footer filled (Attempts 1/2, Status PASS) but died at the session layer before close-out — artifacts verified by PM, not the log tail (WI-066/064 precedent). PM re-ran the gate: `uv run pytest tests/l2_tb/test_barriers.py -q --tb=short --maxfail=1` → **9 passed, exit 0**. Smoke pre-2022 only (AAPL/MSFT/KO `disable_new_features` fixed_h55 reproduction) — no EVAL-window (≥2026-08-21) data touched, per the G2 build-only ruling. Artifacts: `src/l2_tb/barriers.py` (247 L) + `tests/l2_tb/test_barriers.py` (121 L). Commit: code+tests `9e64a36` (feat(WI-084)); footer Commit field patched to the real SHA; card `git mv` to `done/` (also staged the draft→in_progress move the dispatch left unstaged as a plain `mv`). Lock released via python3 json rewrite; `active_locks` EMPTY; `logs/wi084_builder_closed` marker written. **EVAL burn remains DEFERRED** — no G2 prereg freeze+hash, no virgin-window scoring.
