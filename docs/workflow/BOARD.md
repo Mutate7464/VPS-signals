@@ -24,9 +24,9 @@ D-027 sprint CLOSED + RATIFIED: WI-071-EVAL **ADOPT** (fixed_h55 unsized = L2 ov
 - [DONE] WI-091 | View 1 family namespace (manifest stats) | gate 0 (machinery) | no verdict numbers — 123 tests pass, PM-verified close-out | `docs/kanban/done/WI-091.md`
 - [DONE] WI-100 | View integration (mount views into app.py) | gate 0 (machinery) | tests green | docs/kanban/done/WI-100-view-integration.md
 - [DONE] WI-101 | Targets (L1) explorer — primer + live lever panel | gate 0 (machinery) | tests green | docs/kanban/done/WI-101-targets-explorer.md
-- [WIP] WI-102 | Catalog precompute — feature×target association tables + FEATURE_CATALOG.md | gate 0 (machinery) | in_progress, lock registered, builder LIVE (PID 23288, started 23:37Z); close-out watchdog armed | `docs/kanban/in_progress/WI-102-catalog-precompute.md` | design `docs/workflow/designs/D-030-learning-workbench.md`
-- [TODO] WI-103 | Catalog UI (D-030 §2 B1–B3) | gate 0 (machinery) | GATED on WI-102 (reads `state/viz/catalog/assoc.parquet`) — NOT dispatchable until WI-102 closes | `docs/kanban/draft/WI-103-catalog-ui.md` | design `docs/workflow/designs/D-030-learning-workbench.md`
-WIP: WI-101 + WI-102 (D-030 learning workbench) in flight. No open sprint brief. Admin 2026-11-19: next = **Track B (L0/L1/L2 research) BEFORE Track A (visualizer)**; plan `docs/plans/26-W47-visualizer-audit-workbench.md`, brief `docs/workflow/briefs/2026-11-19-visualizer-audit-workbench-raw.md`.
+- [DONE] WI-102 | Catalog precompute job + FEATURE_CATALOG.md | gate 0 (machinery) | tests green | docs/kanban/done/WI-102-catalog-precompute.md
+- [WIP] WI-103 | Catalog UI (D-030 §2 B1–B3) | gate 0 (machinery) | in_progress, lock registered, builder dispatched; reads `state/viz/catalog/assoc.parquet` (full-universe precompute running in background) | `docs/kanban/in_progress/WI-103-catalog-ui.md` | design `docs/workflow/designs/D-030-learning-workbench.md`
+WIP: WI-101 + WI-103 (D-030 learning workbench) in flight; WI-102 closed, full-universe catalog precompute running in background (logs/catalog_build.pid). No open sprint brief. Admin 2026-11-19: next = **Track B (L0/L1/L2 research) BEFORE Track A (visualizer)**; plan `docs/plans/26-W47-visualizer-audit-workbench.md`, brief `docs/workflow/briefs/2026-11-19-visualizer-audit-workbench-raw.md`.
 Any future (d)/vol-target EVAL needs a NEW prereg + NEW split. Full narrative: `docs/workflow/archive/BOARD-2026-11-16-D027-active-detail.md`.
 
 
