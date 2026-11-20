@@ -3,6 +3,14 @@
 > One entry per PM cycle, newest first. The newest entry's cursor (`cursor:` line)
 > defines which opencode sessions the next cycle ingests. Kam's trigger: tell Hermes
 > "run PM cycle". Full procedure: `docs/human/PM-CYCLE.md`.
+## 2026-11-20 — Cycle 46 (WI-084 closed GREEN by PM; horizon follow-up parked)
+
+- **WI-084 (L2-TB gap-aware triple-barrier labeling engine) closed GREEN, first pass:** builder finished with footer filled (Attempts 1/2, Status PASS) but died at the session layer before close-out — artifacts verified by PM, not the log tail (WI-066/064 precedent). PM re-ran the gate: `uv run pytest tests/l2_tb/test_barriers.py -q --tb=short --maxfail=1` → **9 passed, exit 0**. Smoke pre-2022 only (AAPL/MSFT/KO `disable_new_features` fixed_h55 reproduction) — no EVAL-window (≥2026-08-21) data touched, per the G2 build-only ruling. Artifacts: `src/l2_tb/barriers.py` (247 L) + `tests/l2_tb/test_barriers.py` (121 L). Commit: code+tests `9e64a36` (feat(WI-084)); footer Commit field patched to the real SHA; card `git mv` to `done/` (also staged the draft→in_progress move the dispatch left unstaged as a plain `mv`). Lock released via python3 json rewrite; `active_locks` EMPTY; `logs/wi084_builder_closed` marker written. **EVAL burn remains DEFERRED** — no G2 prereg freeze+hash, no virgin-window scoring.
+- **Stray edit found + reverted:** `scripts/family_eval_ext.py` had a 217-line uncommitted diff (HORIZON 21→8, "pinned vertical barrier" rationale: b_hold prevalence collapses to 0.07–0.59% at h=21 so h=8 is the only scorable R12 horizon) that appeared after WI-098 closed, outside any lock. Reverted to the committed WI-098 state; the h=8 idea is preserved as draft **WI-099** (`docs/kanban/draft/WI-099-family-eval-horizon-r12.md`) — a NEW prereg'd h=8 read-out, not a re-litigation of WI-098's ratified verdict.
+- **Untracked residue:** ~18 `reports/fib_swings/*` files dated Nov 6 from the old fib-swing workstream — pre-existing, not builder violations; left alone.
+- **Next:** Track B build queue idle (WI-083 still conditional on View 4; WI-084's EVAL burn + WI-081's full-universe eval both admin-owned). WI-099 draft awaiting admin prioritization.
+- **Cursor:** next cycle ingests sessions from 2026-11-19T21:00Z forward.
+
 ## 2026-11-19 — Cycle 45 (WI-080 + WI-081 closed GREEN; Track B L1-BIF started)
 
 - **Scope ratified in chat (admin, 2026-11-19):** WI-080 ships code + tests + standalone design doc (D-029; D-028 taken by the visualizer design), and WI-081 chains immediately after green. The original WI-080 card's I/O section carried template leakage (a `bif_boundary_{MKT}.parquet` output with N/A placeholder cols + a stale `D-028-l1-bifurcation.md` reference) — card corrected to the ratified scope before dispatch (no data artifact for WI-080).
