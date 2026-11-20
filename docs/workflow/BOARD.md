@@ -4,7 +4,7 @@
 > Kanban dirs: `docs/kanban/{ready,in_progress,blocked,done}/` (cards hold detail); archived cards: `docs/archive/wi/` (indexed in `docs/execution/WI_AND_RUN_LEDGER.md`).
 > Full pre-lean board (2026-11-14, all per-WI narratives preserved): `docs/workflow/archive/BOARD-2026-11-14-pre-lean.md`; older: `docs/workflow/archive/BOARD-2026-11-07-pre-flat.md`.
 
-**Last updated:** 2026-11-20 (Track A visualizer chain: WI-085..089 DONE, WI-091 DONE (PM-verified close-out e9365fa) — chain closed; Track B batches WI-074..079 built+closed, WI-080..081 (L1-BIF boundary + swing levels) built+closed; housekeeping trim 2026-11-18 — board was over its 5 KB cap; the full ratified
+**Last updated:** 2026-11-20 (WI-100 view integration DONE — 126 tests green, views mounted into app.py; Track A visualizer chain: WI-085..089 DONE, WI-091 DONE (PM-verified close-out e9365fa) — chain closed; Track B batches WI-074..079 built+closed, WI-080..081 (L1-BIF boundary + swing levels) built+closed; housekeeping trim 2026-11-18 — board was over its 5 KB cap; the full ratified
 D-027/D-026 closure narrative is preserved verbatim in `docs/workflow/archive/BOARD-2026-11-16-D027-active-detail.md`).
 D-027 sprint CLOSED + RATIFIED: WI-071-EVAL **ADOPT** (fixed_h55 unsized = L2 overlay exit rule; net +452.1 USD / +445.7 CAD, both folds positive, BH q≈0; EVAL split SPENT; shortlist-only, no live trading). (b) KILLED, (c) vol-target REJECT, (d) descoped (new prereg + new split required for any future EVAL). D-026 sprint DONE + RATIFIED (L1 extension: 5 families integrated). ~~L1 library FROZEN~~ — **UNFROZEN (admin 2026-11-19): L0/L1/L2 all open for new research WIs.**
 
@@ -22,7 +22,7 @@ D-027 sprint CLOSED + RATIFIED: WI-071-EVAL **ADOPT** (fixed_h55 unsized = L2 ov
 - [DONE] WI-074..079 | L0 feature batch (NR4/NR7, CUSUM, CLV, StochRSI, Connors RSI, fail_count) — all code+tests+smoke PASS, gates green | RATIFIED-eligible machinery (no gate numbers — eval jobs are separate BH-FDR family gates) | cards `docs/kanban/done/` | commits 5bcd41b 9ef7a4c 4300c9e 72e4191 c034805 68a966a
 - [DONE] WI-084 | L2-TB gap-aware triple-barrier labeling engine (sigma profiles 1.0/1.5/2.0, GAP_SL at open, T1 milestone, ATR trail R, benchmark excess SPY/XIU, TIMEOUT=0) | gate 0 (machinery): 9 tests passed, fixed_h55 reproduction green on AAPL/MSFT/KO pre-2022; EVAL burn DEFERRED — admin re-confirmed 2026-11-20: burn at the ~end-Dec-2026 ingest refresh, prereg frozen at burn time (`docs/workflow/briefs/2026-11-19-g2-l2tb-prereg-proposal.md`) | `docs/kanban/done/WI-084-l2-tb-engine.md` | commit 9e64a36
 - [DONE] WI-091 | View 1 family namespace (manifest stats) | gate 0 (machinery) | no verdict numbers — 123 tests pass, PM-verified close-out | `docs/kanban/done/WI-091.md`
-- [TODO] WI-100 | View integration: mount View 1/2/3 + family selector into app.py (plan-gap fix) | gate 0 (machinery) | draft awaiting approval | `docs/kanban/draft/WI-100-view-integration.md`
+- [DONE] WI-100 | View integration (mount views into app.py) | gate 0 (machinery) | tests green | docs/kanban/done/WI-100-view-integration.md
 No WIP, no open sprint brief. Admin 2026-11-19: next = **Track B (L0/L1/L2 research) BEFORE Track A (visualizer)**; plan `docs/plans/26-W47-visualizer-audit-workbench.md`, brief `docs/workflow/briefs/2026-11-19-visualizer-audit-workbench-raw.md`.
 Any future (d)/vol-target EVAL needs a NEW prereg + NEW split. Full narrative: `docs/workflow/archive/BOARD-2026-11-16-D027-active-detail.md`.
 
