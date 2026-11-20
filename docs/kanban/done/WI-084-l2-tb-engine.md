@@ -33,5 +33,6 @@ Gap-aware triple-barrier labeling engine: profit barrier (+10% fixed or k_tp·si
 - [ ] Stdout ≤5 lines.
 
 ## 4. Telemetry footer (executor fills, ≤3 lines)
-- **Attempts:** 0/2 | **Commit:** PENDING | **Status:** PENDING
-- **Notes / error tail:** None
+- **Attempts:** 1/2 | **Commit:** 9e64a36 (feat(WI-084)) | **Status:** PASS
+- **Evidence:** `uv run pytest tests/l2_tb/test_barriers.py -q --tb=short --maxfail=1` → 9 passed in 0.60s (exit 0); smoke pre-2022 only, no EVAL scoring.
+- **Notes / error tail:** barriers.py 247 lines / test 121 lines; fixed_h55 reproduction via `disable_new_features` on AAPL/MSFT/KO pre-2022.
