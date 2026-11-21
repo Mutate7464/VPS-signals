@@ -24,6 +24,11 @@ One self-contained interactive HTML per phase in `reports/viz/`:
 ## Rules
 - plotly with `include_plotlyjs="cdn"` for small files; self-contained
   (inline) if user may view offline — ask at Gate 1 which they prefer.
+- NEVER pass raw arrays to go.Box/go.Violin on large data — plotly
+  serializes every point (a 20M-row run produced a 421 MB HTML).
+  Precompute q1/median/q3/fences into Box(q1=, median=, q3=, lowerfence=,
+  upperfence=) arrays; cap histogram/hexbin inputs at ~200k sampled rows.
+  Target HTML size < 10 MB.
 - Every chart has a title stating: metric, universe, date range, filter.
 - Dark-readable default styling; no chat output of figures — paths only.
 
