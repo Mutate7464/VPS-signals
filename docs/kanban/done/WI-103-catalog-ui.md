@@ -34,3 +34,17 @@ the precomputed full-universe values.
 - [ ] Every panel feature is browsable with card + alignment strip.
 - [ ] Toggle interaction recomputes single-symbol stats ≤1 s p95.
 - [ ] Full suite green; view mounts via existing nav.
+
+## Execution Telemetry (surgical build, 2026-11-21)
+- START_UTC: 2026-11-21T03:15:00Z
+- END_UTC: 2026-11-21T03:17:35Z
+- SCOPE: RESUME — single-defect fix; corrected `test_rank_ic_auc_reference_and_degenerate`
+  expected Spearman IC for the step target to `pytest.approx(0.8659, abs=1e-3)` and added a
+  strictly monotone target (`y = arange(100)`) assertion requiring IC `approx(1.0, abs=1e-6)`,
+  preserving degenerate-case coverage. No `src/` edits.
+- TEST_COMMAND: `uv run pytest tests/visualizer -q`
+- TEST_RESULT: exit 0 — 144 passed in 60.78 s.
+- PROJECTED_CORE_H: ~0.02 (test-only run, well under 2.5 cap).
+- ACTUAL_CORE_H: ~0.02.
+- NEXT_ALLOWED_RUN_UTC: n/a (no heavy run).
+- STATUS: DONE | evidence: uv run pytest tests/visualizer -q -> 144 passed in 60.78s (exit 0)
