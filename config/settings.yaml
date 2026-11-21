@@ -1,0 +1,31 @@
+# OHLCVchecker settings — all phase scripts read this file.
+paths:
+  raw_data_dir: ~/projects/signals/data/raw_ohlcv   # READ-ONLY
+  processed_dir: ~/projects/OHLCVchecker/data/processed
+  reports_dir: ~/projects/OHLCVchecker/reports
+  viz_dir: ~/projects/OHLCVchecker/reports/viz
+  src_dir: ~/projects/OHLCVchecker/src
+  logs_dir: ~/projects/OHLCVchecker/logs
+
+data:
+  markets: [CAD, USD]
+  processed_format: parquet_dataset   # partitioned by market=, zstd
+  min_history_bars: 250               # drop tickers with less from EDA/modeling
+  min_median_dollar_volume: 0.0       # liquidity floor TBD at Gate 1
+
+compute:
+  n_jobs: 2                           # hard rule on this host
+  dtype: float32
+  checkpoint_every: 100               # symbols between checkpoint writes
+
+target_eda:                           # Phase 1
+  horizons_bars: [3, 5, 10, 15, 20]   # candidate forward horizons (daily bars)
+  mwf_alignment: analyze              # 'analyze' = report MWF vs non-MWF entry-day stats; not enforced
+  quantile_bands: [0.50, 0.75]        # middle 50% / 75% vs outer tails
+  tail_quantiles: [0.05, 0.95]        # edge definition for tails
+  atr_period: 14
+
+modeling:                             # Phase 2+ (provisional)
+  purge_bars: 5
+  embargo_bars: 5
+  split_by: year                      # year-by-year OOS stability
