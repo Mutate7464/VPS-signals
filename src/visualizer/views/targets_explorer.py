@@ -66,7 +66,8 @@ def first_touch_labels(close, high, low, event_idx, states, k: float, h: int, si
         upper, lower = entry * (1 + width), entry * (1 - width)
         profit, stop = (upper, lower) if bottom else (lower, upper)
         outcome = 2
-        for j in range(int(i) + 1, min(int(i) + int(h), n - 1) + 1):
+        last = min(int(i) + int(h), n - 1) if width > 0.0 else int(i)  # 0 sigma -> vertical only
+        for j in range(int(i) + 1, last + 1):
             ph, sh = ((high[j] >= profit, low[j] <= stop) if bottom
                       else (low[j] <= profit, high[j] >= stop))
             if ph and sh:

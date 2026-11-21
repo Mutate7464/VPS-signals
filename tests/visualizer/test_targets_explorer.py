@@ -53,6 +53,17 @@ def test_first_touch_frozen_case():
     assert int(profit.loc[0, list(te.BARRIER_COLUMNS)].sum()) == 1
     assert n == 10  # frozen frame size guard
 
+    # Frozen 3-event frame: profit, hold, stop -> exact distribution + balance (DoD 2).
+    hi = np.full(12, 100.0, dtype="float32")
+    lo = np.full(12, 100.0, dtype="float32")
+    hi[2] = 103.0  # profit (upper) for event@0
+    lo[10] = 97.0  # stop (lower) for event@8
+    frozen = te.first_touch_labels(np.full(12, 100.0, "float32"), hi, lo,
+                                   [0, 4, 8], ["at_bottom"] * 3, 2.0, 3, sigma=np.full(12, 0.01, "float32"))
+    counts = {c: int(frozen[c].sum()) for c in te.BARRIER_COLUMNS}
+    assert counts == {"b_profit": 1, "b_stop": 1, "b_hold": 1}
+    assert all(abs(float(frozen[c].mean()) - 1.0 / 3.0) < 1e-9 for c in te.BARRIER_COLUMNS)
+
 
 def test_readout_balance_and_latency():
     """Class balance/outcome counts are exact; p95 recompute stays under 1 s."""
@@ -72,12 +83,12 @@ def test_readout_balance_and_latency():
     times = []
     for _ in range(10):
         t0 = time.perf_counter()
-        te.compute_readout(loader, "USD", "TEST", "at_bottom", 2.0, 21, events=(idx, states))
+        te.compute_readout(loader, "USD", "TEST", "at_bottom", 2.0, 21)  # full path: swings + labels
         times.append(time.perf_counter() - t0)
     assert float(np.percentile(times, 95)) < 1.0
 
 
-def test_factories_and_register():
+def test_factories_and_register(monkeypatch):
     """View factories produce a figure/readout; register mounts idempotently."""
     close, sigma = _flat_frame()
     frame = pd.DataFrame({"close": close, "high": close + 1, "low": close - 1})
@@ -87,6 +98,12 @@ def test_factories_and_register():
     assert payload["symbol"] == "TEST" and payload["n_bars"] == len(frame)
     assert te.figures(payload)["outcome"] is not None
     assert "events=" in te.serialize_payload(payload)
+
+    # WI-100 nav convention: app.py calls module.build_view(loader=..., spec=spec).
+    monkeypatch.setattr(te, "sampled_ohlcv_paths", lambda *a, **kw: [("USD", "TEST", None)])
+    nav_payload = te.build_view(loader=loader, spec={"market": "USD"})
+    assert nav_payload["symbol"] == "TEST" and nav_payload["n_events"] >= 0
+    assert te.figures(nav_payload)["outcome"] is not None
 
     app = Dash(__name__)
     app.layout = html.Div()
@@ -103,3 +120,6 @@ def test_barrier_grid_and_choices():
     for k in te.K_CHOICES:
         lab = te.first_touch_labels(close, close + 2, close - 2, [0], ["at_bottom"], k, 21, sigma=sigma)
         assert int(lab.loc[0, list(te.BARRIER_COLUMNS)].sum()) == 1
+    flat = te.first_touch_labels(close, close + 2, close - 2, [0], ["at_bottom"], 1.5, 21,
+                                 sigma=np.zeros_like(close))
+    assert int(flat.loc[0, "b_hold"]) == 1  # no sigma -> no barrier, vertical only
