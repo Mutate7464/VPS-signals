@@ -11,7 +11,7 @@ data:
   markets: [CAD, USD]
   processed_format: parquet_dataset   # partitioned by market=, zstd
   min_history_bars: 250               # drop tickers with less from EDA/modeling
-  min_median_dollar_volume: 0.0       # liquidity floor TBD at Gate 1
+  min_median_dollar_volume: 0.0       # Gate 1 decision: NO floor in Phase 2; revisit at Phase 3
 
 compute:
   n_jobs: 2                           # hard rule on this host
@@ -29,3 +29,10 @@ modeling:                             # Phase 2+ (provisional)
   purge_bars: 5
   embargo_bars: 5
   split_by: year                      # year-by-year OOS stability
+  labels:                             # Gate 1 decision: compute ALL THREE, compare in Phase 3
+    barrier_atr: 1.5                  # label A: triple-barrier ±ATR, time barrier at H
+    horizon_bars: 10
+    tail_atr: 3.0                     # label B: 1 if mfe_atr >= tail_atr within H=5
+    tail_horizon_bars: 5
+    velocity_horizon_bars: 10         # label C: continuous velocity
+  plotly_js: cdn                      # Gate 1 decision
