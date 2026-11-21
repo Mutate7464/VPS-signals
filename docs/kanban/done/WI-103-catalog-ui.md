@@ -48,3 +48,8 @@ the precomputed full-universe values.
 - ACTUAL_CORE_H: ~0.02.
 - NEXT_ALLOWED_RUN_UTC: n/a (no heavy run).
 - STATUS: DONE | evidence: uv run pytest tests/visualizer -q -> 144 passed in 60.78s (exit 0)
+
+## PM close-out (2026-11-21)
+- **Commit:** a8bdb2c — test-only resume committed by PM after admin ratified the strike-2 test-only fix.
+- **Test Status:** PASS — `uv run pytest tests/visualizer -q` → 144 passed (PM re-ran independently).
+- **Index Updated:** N (no exported signature changed).

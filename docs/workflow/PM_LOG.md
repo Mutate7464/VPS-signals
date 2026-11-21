@@ -89,6 +89,13 @@
 - **(c) RATIFIED (admin in chat 2026-11-16):** the vol-target REJECT's PROVISIONAL tag is stripped — D-027 §5 falsifier verdict stands as final (sizing reduces net edge both markets, risk-adjusted flat, mechanism = edge shredded on the disp_entropy_39 axis). No open provisional tags remain in the D-027 sprint.
 - **Cursor:** next cycle ingests sessions from 2026-11-16T18:30Z forward.
 
+## 2026-11-21 — Cycle 44 (WI-103 close; D-031 fractal-swing validation staged)
+
+- **WI-103 closed (PM-verified):** two-strike escalation resolved as TEST-ONLY defect — Spearman IC of ramp-vs-step is ~0.8659, test demanded 1.0. Builder resume corrected the assertion and added a strictly-monotone IC-1.0 case; admin ratified test-only fix 2026-11-21. Gate: 144 passed, exit 0 (PM re-ran). Close commit a8bdb2c. Escalation doc removed; lock released (cron could not).
+- **Batch collected:** plan docs/plans/2026-11-21-fractal-swing-target-validation.md (Decision-4 fractal-swing target validation). Admin 2026-11-21: G1-G6 rulings as recommended + 4 plan ambiguities frozen -> design D-031, cards WI-104..110 in draft/.
+- **Cursor:** next cycle ingests sessions from 2026-11-21T03:00Z forward.
+
+
 ## 2026-11-19 — Cycle 43 (Track B L0 batch: WI-074..079 all closed GREEN)
 
 - **Admin gate discharged 2026-11-19:** Approval Matrix for the six independent L0 build cards presented in chat; admin approved "current batch". WI-080/081/082/083/084 NOT in batch (083 conditional on redundancy report; 084 blocked on G2 prereg).
