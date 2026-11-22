@@ -5,8 +5,15 @@ horizons **3/5/8/13/21/34/55/89/144/250** daily bars, ATR(14) causal (Wilder), e
 forward window t+1..t+H. Source: `data/processed/excursions_ext.parquet` (2.1 GB, zstd).
 Compute: 130 s single-pass sequential per symbol, float32.
 Full tables: `reports/phase1_horizon_summary_ext.csv`, `reports/phase1_regime_summary_ext.csv`,
-`reports/phase1_pivot_summary_ext.csv`. Visuals: `reports/viz/phase_1_target_eda.html`,
-`reports/viz/phase_1_candles_extrema.html`.
+`reports/phase1_pivot_summary_ext.csv`. Visuals (spec-compliant rebuild, pre-aggregated
+prep layer in `data/processed/viz_prep/`, 0.93 MB; builders
+`src/phase1_viz_prep_ext.py` + `src/phase1_viz_build_ext.py`):
+`reports/viz/phase_1_target_eda.html` (1.6 MB) — 2×2 grid, dropdowns for
+H ∈ 3..250 × unit (%/ATR) × regime (all/vol/trend/MWF) × market (USD/CAD/Both);
+`reports/viz/phase_1_candles_extrema.html` (0.4 MB) — 12 curated episodes
+(AAPL/SMCI/RY/HUT × median-move/tail-breakout/MAE-spike), candlestick+volume
+2-row synced viewer, horizon overlay 5/13/34/89/250, as-of-t confirmed pivots
+(R=3, zero look-ahead) with layer toggles.
 (The original Gate-1 run with horizons 3/5/10/15/20 is preserved at git `7492c9e`;
 its `excursions.parquet` and CSVs are untouched.)
 
