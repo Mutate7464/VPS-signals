@@ -23,5 +23,20 @@ phase1_gate1:
   low_heat_mae_before_peak_atr: null   # Q2: e.g. 0.75 -> hard "low-heat" setup filter
   precision_events_per_yr: 200         # Q2: Top-K budget target for the model tier
 
+# Phase-2 target candidates (see phases/phase_2_targets.md). null/present = proposals, adopt at Gate 1.
+phase2_targets:
+  windows_bars: [70, 90, 120]          # high/low check windows; pivot half-window R = (W-1)/2
+  pivot_R: [35, 45, 60]                # = (70,90,120 - 1)/2 -> windows 71/91/121 bars
+  horizons_bars: [70, 90, 120]         # forward MFE/MAE horizons for the targets
+  turning_band_pct: 0.20               # 20% turning zones (top/bottom); keep store 0.05 band too
+  middle_band: "prox>0.20"             # middle 60% split up/down
+  barrier_ladder:                      # MFE upper / MAE floor (ATR) frontier test points
+    - {upper_atr: 3,  floor_atr: 1.0}
+    - {upper_atr: 5,  floor_atr: 1.5}
+    - {upper_atr: 8,  floor_atr: 2.0}
+    - {upper_atr: 12, floor_atr: 3.0}
+  purge_bars: 120                      # >= max horizon in use
+  embargo_bars: 120
+
 models:
   shortlist_families: []               # empty = run full planned benchmark suite
