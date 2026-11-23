@@ -10,6 +10,7 @@ pivots confirmed at `index+R`). Universe = 1,184 symbols, 2006-10 → 2026-10, ~
 (≈3.5 / 4.5 / 6 months). In this project's convention `R` is the pivot *half*-window and the window
 length is `2R+1`, so **70/90/120-bar high/low windows ⇒ pivot R = 35 / 45 / 60**. The same three
 lengths also serve as the forward horizons `H = 70 / 90 / 120` for the MFE/MAE targets.
+**Confirmed by human (2026-11-23):** 70/90/120 are **window lengths** (→ R = 35/45/60), *not* ± spans.
 
 ---
 
@@ -30,7 +31,7 @@ Label every confirmed leg at each window. Supply and shape (exact, whole univers
 
 ## Target B — Zone classes: 20% turning (top/bottom) vs middle 60% (up/down)
 
-Causal classification per bar `t` from pivots confirmed at `t`, **20% proximity band** (`zone_prox_pct ≤ 0.20` of trailing range), R=3 confirmation:
+Causal classification per bar `t` from pivots confirmed at `t`, **20% proximity band** (`zone_prox_pct ≤ 0.20` of trailing range), R=3 confirmation. **Confirmed by human (2026-11-23): the 20% band is the active definition for now; band tuning is parked in `backlog.md`.**
 
 | class | rule |
 |---|---|
@@ -50,7 +51,7 @@ Forward medians by class (MFE / MAE in ATR; ret %):
 
 - **Negative result (carry forward honestly):** the 20%-turning-vs-middle-60% split does **not** separate forward MFE/MAE — the four directional classes are within ~0.3 ATR of each other at every window. Only `chop` differs (lower). ⇒ Use this classification as a **context / stratification feature**, not a standalone target gate. The real discriminator found in Phase 1 is the **heat axis** (`MAE_before_Peak`), not location.
 - **Sorting the target list** (as requested): rank candidate events by *(class, then intensity)* — keep `top_turn20`/`bot_turn20` and `mid_up`/`mid_down` as four separate ledgers, sorted by forward MFE within each; `chop` is a near-empty residual (~0.4% of bars), exclude from targets.
-- **Action item (quant-coder):** recompute the store `zone`/`zone_prox_pct` at **band = 0.20** (store is currently 0.05) so `top/bottom turn20` and `middle-60 up/down` are materialised; carry both the 5% and 20% bands.
+- **Action item (quant-coder):** `target_eda.zone_band_pct` is now **0.20**; rebuild the store `zone` labels in the **Phase-2 store build** (the Phase-1 store still carries 0.05) so `top/bottom turn20` and `middle-60 up/down` are materialised at the active band. Keep the 5% band available too (band tuning → `backlog.md`).
 
 ## Target C — MFE / MAE frontier (H = 70/90/120)
 
@@ -98,7 +99,6 @@ Forward medians by class (MFE / MAE in ATR; ret %):
 10. **Known minor defect**: alternating invariant holds at pivot level, but 0.40% of *emitted* R=3 legs appear same-direction (skipped leg removed); 0% at R≥144.
 
 ## Open questions for the human (Gate 1 → Phase 2)
-1. Confirm **windows 70/90/120** and the `R = (W−1)/2` mapping (35/45/60) — or should 70/90/120 be a *±* span (R = 70/90/120, windows 141/181/241)?
-2. Confirm the **20% band** definition for turning zones (vs 5% store default) and that both bands are materialised.
-3. Confirm the **barrier frontier ladder** for the Phase-2 label set (and U/floor in ATR).
-4. Confirm **purge/embargo = 120 bars** (or the chosen max H).
+**Decided 2026-11-23:** windows are 70/90/120 **lengths** → pivot R = 35/45/60; **20% band** is the active turning definition (tuning parked in `backlog.md`).
+1. Confirm the **barrier frontier ladder** for the Phase-2 label set (proposed: `(3,−1.0)`, `(5,−1.5)`, `(8,−2.0)`, `(12,−3.0)`; U/floor in ATR).
+2. Confirm **purge/embargo = 120 bars** (or the chosen max H).
