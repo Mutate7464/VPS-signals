@@ -1,0 +1,27 @@
+# OHLCVchecker tuning overrides — leave null/commented to use script defaults.
+# Update after inspecting browser HTML charts at phase gates.
+
+cadence:
+  action_days: ["MON", "WED", "FRI"]   # analytical context, not hard rule unless validated
+  max_trades_per_year: 200             # high-precision / low-false-positive target
+
+universe:
+  min_dollar_volume: null              # e.g. 2000000 after Phase 0 audit
+  exclude_tickers: []
+
+targets:
+  horizons_bars: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]
+  selected_horizons: null              # e.g. [8, 21, 55] after Phase 1 EDA
+  middle_50_quantiles: [0.25, 0.75]
+  middle_75_quantiles: [0.125, 0.875]
+  edge_mode: "upper_tail"              # "upper_tail" | "lower_tail" | "triple_barrier"
+
+# rev-C Gate-1 candidates (from reports/viz/phase_1_target_eda.html + 01_target_eda.md).
+# Q1 horizon length; Q2 heat gate. Set explicitly to adopt; null = script default.
+phase1_gate1:
+  selected_horizons: null              # Q1: e.g. [8, 13, 21] (peaks sit early; H=233 tail-only)
+  low_heat_mae_before_peak_atr: null   # Q2: e.g. 0.75 -> hard "low-heat" setup filter
+  precision_events_per_yr: 200         # Q2: Top-K budget target for the model tier
+
+models:
+  shortlist_families: []               # empty = run full planned benchmark suite

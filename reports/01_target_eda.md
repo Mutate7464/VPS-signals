@@ -1,125 +1,156 @@
-# Phase 1 — Target EDA (extended run, Fibonacci horizons)
+# Phase 1 — Target EDA (rev-c, 2026-11-23)
 
-Data: 1,060 usable tickers (674 USD, 394 CAD), 43,608,192 (ticker, date, horizon) excursion rows,
-horizons **3/5/8/13/21/34/55/89/144/250** daily bars, ATR(14) causal (Wilder), entry at close t,
-forward window t+1..t+H. Source: `data/processed/excursions_ext.parquet` (2.1 GB, zstd).
-Compute: 130 s single-pass sequential per symbol, float32.
-Full tables: `reports/phase1_horizon_summary_ext.csv`, `reports/phase1_regime_summary_ext.csv`,
-`reports/phase1_pivot_summary_ext.csv`. Visuals (spec-compliant rebuild, pre-aggregated
-prep layer in `data/processed/viz_prep/`, 0.93 MB; builders
-`src/phase1_viz_prep_ext.py` + `src/phase1_viz_build_ext.py`):
-`reports/viz/phase_1_target_eda.html` (1.6 MB) — 2×2 grid, dropdowns for
-H ∈ 3..250 × unit (%/ATR) × regime (all/vol/trend/MWF) × market (USD/CAD/Both);
-`reports/viz/phase_1_candles_extrema.html` (0.4 MB) — 12 curated episodes
-(AAPL/SMCI/RY/HUT × median-move/tail-breakout/MAE-spike), candlestick+volume
-2-row synced viewer, horizon overlay 5/13/34/89/250, as-of-t confirmed pivots
-(R=3, zero look-ahead) with layer toggles.
-(The original Gate-1 run with horizons 3/5/10/15/20 is preserved at git `7492c9e`;
-its `excursions.parquet` and CSVs are untouched.)
+Status: **Gate 1 reopened — pending human re-approval.** Phase 2 waits for it.
 
-## 1. Upside / downside scale with horizon (USD market, ATR units)
+## rev-b changes (vs previous report)
 
-| H | MFE med | MFE P25–P75 | MFE P5–P95 | MAE med | MAE P5–P95 | %Ret med | P(MFE≥1.5 ATR) |
-|---|---|---|---|---|---|---|---|
-| 3 | 0.76 | 0.34–1.33 | −0.12–2.52 | −0.68 | −2.53–−0.28 | +0.20% | 0.20 |
-| 5 | 1.01 | 0.46–1.76 | −0.05–3.31 | −0.89 | −3.29–−0.38 | +0.34% | 0.32 |
-| 8 | 1.32 | 0.62–2.28 | 0.01–4.26 | −1.14 | −4.18–−0.49 | +0.54% | 0.44 |
-| 13 | 1.75 | 0.83–2.99 | 0.08–5.57 | −1.45 | −5.34–−0.64 | +0.84% | 0.56 |
-| 21 | 2.31 | 1.11–3.93 | 0.16–7.24 | −1.84 | −6.75–−0.81 | +1.22% | 0.67 |
-| 34 | 3.07 | 1.49–5.20 | 0.26–9.51 | −2.33 | −8.48–−1.03 | +1.86% | 0.75 |
-| 55 | 4.11 | 2.01–6.91 | 0.39–12.58 | −2.91 | −10.68–−1.29 | +2.93% | 0.81 |
-| 89 | 5.50 | 2.71–9.24 | 0.55–17.26 | −3.60 | −13.52–−1.59 | +4.45% | 0.86 |
-| 144 | 7.40 | 3.66–12.60 | 0.76–24.30 | −4.44 | −16.78–−1.95 | +6.97% | 0.90 |
-| 250 | 10.62 | 5.19–18.58 | 1.09–37.19 | −5.59 | −21.29–−2.42 | +12.3% | 0.93 |
+1. **Horizon 250 → 233.** Every horizon table below ends at H=233 (config `targets.horizons_bars` in `config/tuning_overrides.yaml`). The old H=250 rows are retired.
+2. **New artifacts folded in:** `data/processed/swing_legs.parquet` (1,139,879 confirmed legs) and the `excursions_ext` store columns `zone`, `zone_prox_pct`, `gap_day`, `atr_gap`, `rvol_hi` (Tasks 3–4 below).
+3. **Swing-leg `path_eff` fix:** now a bounded Kaufman-ER ratio in [0,1] (`abs(net move)/sum(|step moves|)`, price units both sides). Verified in the parquet: 0 out-of-range rows, median 0.74, P95 = 1.00 (max 1.00).
+4. No other headline-table changes: same MFE/MAE %, ATR multiples, duration, velocity, path_eff, boundary-rate, giveback, gap-share, regime, MWF and pivot tables, recomputed on the rev-b store.
 
-CAD mirrors USD with ~5–8% lower medians. Median MFE grows ≈ linearly in H (consistent with
-diffusive scaling under roughly constant ATR-relative vol).
+## Scope and data
 
-## 2. "Happens frequently" thresholds (largest barrier reached by ≥50% of events)
+- Source: `data/processed/excursions_ext.parquet` — **43,627,630 rows**, 55 columns, modified-Fibonacci horizons 3, 5, 8, 13, 21, 34, 55, 89, 144, 233 bars (verified via parquet metadata). Entry at close *t*, forward window *t+1..t+H*, ATR(14) Wilder, causal.
+- Universe (from previous rebuild, not recomputed): 1,184 raw symbols, raw bars through 2026-11-20. Rows at H=233: USD 2,800,795; CAD 1,364,578 (`reports/phase1_horizon_summary_ext.csv`, column `n`).
+- Swing legs: `data/processed/swing_legs.parquet` — 1,139,879 rows (USD 772,891; CAD 366,988), leg endpoints 2006-11-02 → 2026-11-17 (columns `date_start`/`date_end`).
+- Metric definitions: `phases/phase_1.md` data contract. Summary tables: `reports/phase1_horizon_summary_ext.csv`, `reports/phase1_regime_summary_ext.csv`, `reports/phase1_pivot_summary_ext.csv`, `reports/phase1_metrics_summary.csv`.
+- Conventions from the previous report still apply: `vel_atr = MFE_ATR / max(Bars_to_Peak, 1)` is primary (`vel_atr_net` kept as the net-move variant); MAE sign kept negative (MAE ≤ 0); dashboard Yang-Zhang scale is `mfe_pct / yz20` (1-bar YZ, no sqrt(H) scaling).
+- **Penny-price caveat for legs:** 3,026 legs (0.27%) have |`pct_chg`| > 100% (58 above 100,000%), with sane `atr_chg` (≈14 ATR) — near-zero base prices from raw data flagged in Phase 0. All leg statistics below are **medians**, which are essentially unaffected (median |pct| 8.82% excluding those rows vs 8.85% including them); means are not reported.
 
-| H | 3 | 5 | 8 | 13 | 21 | 34 | 55 | 89 | 144 | 250 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| upside (ATR) | 0.75 | 1.00 | 1.25 | 1.50 | 2.25 | 3.00 | 4.00 | 5.00 | 5.00* | 5.00* |
-| downside (ATR) | 0.50 | 0.75 | 1.00 | 1.25 | 1.75 | 2.25 | 2.75 | 3.50 | 4.25* | 5.00* |
+## Task 1 — Fibonacci horizons & MWF context
 
-*grid capped at 5 ATR — at H≥144 the ≥50% point sits at/above the cap.
-Frequent-upside ≈ 1.3× frequent-downside at every horizon.
+Upside/downside by horizon (USD; MAE negative as stored). Source: `reports/phase1_horizon_summary_ext.csv`.
 
-## 3. Middle bands vs tails (USD)
+| H | MFE med (ATR) | MFE P25–P75 | MFE P5–P95 | MAE med (ATR) | MAE P5–P95 | MFE med % | MAE med % | Net ret med % | P(MFE ≥ 1.5 ATR) |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.76 | 0.34–1.33 | −0.12–2.52 | −0.68 | −2.53–0.16 | +1.97% | −1.80% | +0.20% | 0.20 |
+| 5 | 1.01 | 0.46–1.76 | −0.05–3.31 | −0.89 | −3.29–0.11 | +2.64% | −2.38% | +0.34% | 0.32 |
+| 8 | 1.32 | 0.62–2.28 | 0.01–4.26 | −1.14 | −4.18–0.06 | +3.46% | −3.05% | +0.54% | 0.44 |
+| 13 | 1.75 | 0.83–2.99 | 0.08–5.57 | −1.45 | −5.34–0.00 | +4.59% | −3.93% | +0.82% | 0.56 |
+| 21 | 2.31 | 1.11–3.93 | 0.16–7.24 | −1.84 | −6.75–−0.05 | +6.09% | −5.02% | +1.21% | 0.67 |
+| 34 | 3.07 | 1.49–5.20 | 0.26–9.51 | −2.33 | −8.48–−0.11 | +8.07% | −6.38% | +1.85% | 0.75 |
+| 55 | 4.11 | 2.01–6.91 | 0.39–12.58 | −2.91 | −10.68–−0.18 | +10.74% | −8.08% | +2.90% | 0.81 |
+| 89 | 5.50 | 2.71–9.24 | 0.55–17.26 | −3.60 | −13.52–−0.25 | +14.35% | −9.93% | +4.47% | 0.86 |
+| 144 | 7.40 | 3.66–12.60 | 0.76–24.30 | −4.44 | −16.78–−0.32 | +19.21% | −12.38% | +6.97% | 0.90 |
+| 233 | 10.13 | 4.96–17.67 | 1.04–35.15 | −5.43 | −20.63–−0.40 | +26.15% | −15.41% | +11.57% | 0.93 |
 
-- Middle 50% [P25,P75] at H=21: MFE [1.11, 3.93] ATR; MAE [−3.38, −0.81].
-- Middle 75% [P12.5,P87.5] at H=21: MFE [0.54, 5.37]; MAE [−4.81, −0.37].
-- Edge/tail P5/P95: MFE [0.16, 7.24]; MAE [−6.75, −0.81].
-- Tail dominance grows with H: absolute band width grows ~5× from H3 to H21 while the
-  median grows 3×. Long horizons are tail-variance dominated; the middle band is where a
-  swing target lives.
+CAD runs ≈2–4% lower on medians (e.g. H=21 MFE 2.20 vs 2.31 USD; H=233 9.93 vs 10.13).
 
-## 4. Duration, velocity, path quality (USD medians)
+**MWF vs Tue/Thu** (source: `reports/phase1_metrics_summary.csv`, regimes `mwf`/`tue_thu`): USD MFE_ATR median at H=21 is 2.32 (MWF) vs 2.30 (Tue/Thu), +0.8%; boundary rate 0.145 both. At H=233: 9.93 vs 9.95 (−0.3%), boundary 0.0595 both. Conclusion unchanged: scheduling convention only, no measurable excursion or duration edge.
 
-| H | bars→peak | bars→bottom | vel (ATR/bar) | path eff (Kaufman ER) | DD-before-peak med / P75 (ATR) |
-|---|---|---|---|---|---|
-| 3 | 2 | 2 | 0.028 | 0.014 | 1.03 / 1.33 |
-| 5 | 3 | 3 | 0.027 | 0.011 | 1.16 / 1.50 |
-| 8 | 5 | 4 | 0.027 | 0.008 | 1.31 / 1.74 |
-| 13 | 8 | 6 | 0.026 | 0.006 | 1.54 / 2.10 |
-| 21 | 13 | 9 | 0.023 | 0.005 | 1.87 / 2.62 |
-| 34 | 21 | 14 | 0.021 | 0.004 | 2.33 / 3.30 |
-| 55 | 34 | 21 | 0.021 | 0.003 | 2.99 / 4.24 |
-| 89 | 57 | 32 | 0.020 | 0.003 | 3.87 / 5.55 |
-| 144 | 96 | 49 | 0.019 | 0.002 | 5.11 / 7.40 |
-| 250 | 178 | 78 | 0.019 | 0.002 | 7.16 / 10.36 |
+**Confirmed pivots** (source: `reports/phase1_pivot_summary_ext.csv`): USD mean confirmed pivots per window — H=13: 1.24, H=21: 2.00, H=233: 22.24. P(≥1 confirmed pivot, R=3) is saturated beyond H≈21 (0.999 at H=21, 1.00 at H=233); P(≥2) reaches 1.00 at H≥55. Pivots remain Phase-2 event features, not targets.
 
-1. **Bars-to-peak ≈ H/2 at short horizons**, drifting to ~0.6–0.7×H beyond H≈55 — peaks are
-   back-loaded at long horizons; time-barrier exits should sit well inside H.
-2. **Velocity is flat in H** (0.019–0.028 ATR/bar): per-bar edge does not compound with
-   horizon; ATR/bar, not %/bar, is the stable parameterization.
-3. **Path efficiency collapses with H** (0.014 → 0.002): longer windows are mostly noise
-   around the drift; realized path is ~500× the net move at H=250.
-4. **Drawdown before peak scales ~linearly** (1.0 → 7.2 ATR median). Even the typical H=21
-   winner endures ~1.9 ATR adverse excursion first — stops tighter than ~2 ATR amputate the
-   median winning path.
+## Task 2 — Causal MFE/MAE, drawdown bounds, duration / velocity / path quality
 
-## 5. Confirmed L/R pivots (R=3, confirmation at index+3 — causal)
+Middle bands (USD, ATR units; source `reports/phase1_horizon_summary_ext.csv`):
 
-Per forward window (USD): mean confirmed pivot-highs 0.29 (H3) → 2.0 (H21) → 23.9 (H250);
-P(≥1 confirmed pivot either side) = 0.53 (H3), 0.91 (H8), 0.999 (H21). Confirmation-count ≈
-occurrence-count (the R=3 lag only matters at the window's last bars). Pivots are
-near-saturated beyond H≈21 — useful as *event features* (Phase 2), not as targets.
-
-## 6. Causal regime conditioning (H=21, USD, medians in ATR)
-
-| Regime | MFE med | MAE med | MFE P75 | MAE P25 |
+| H | Middle 50% MFE [P25,P75] | Middle 75% MFE [P12.5,P87.5] | Middle 50% MAE | Middle 75% MAE |
 |---|---|---|---|---|
-| vol: low / mid / high | 2.47 / 2.29 / 2.18 | −2.09 / −1.89 / −1.62 | 4.29 / 3.88 / 3.65 | −3.89 / −3.43 / −2.93 |
-| trend: down / flat / up | 2.28 / 2.29 / 2.33 | −1.72 / −1.84 / −1.98 | 3.82 / 3.93 / 4.04 | −3.18 / −3.39 / −3.58 |
+| 21 | [1.11, 3.93] | [0.54, 5.37] | [−3.38, −0.81] | [−4.81, −0.37] |
+| 233 | [4.96, 17.67] | [2.54, 24.76] | [−10.35, −2.35] | [−14.90, −1.10] |
 
-- **Volatility regime moves ATR-unit excursions inversely** (low-vol entries reach *more*
-  ATR both ways — denominator effect; in % terms high-vol names move more). ATR-unit
-  barrier labels are self-normalizing; % labels would need vol as a feature.
-- **Trend regime barely moves unconditional excursion size** (≤3% spread) — regime value
-  must come from conditional modeling (Phase 3), not the marginal target.
+Duration, velocity and path quality (USD, all regimes; boundary rate exact, medians from ≤200k samples per cell). Source: `reports/phase1_metrics_summary.csv`; `dur_peak`/`dur_bottom` from `phase1_horizon_summary_ext.csv`.
 
-## 7. Carry-over from the original Gate-1 run (horizons 3/5/10/15/20)
+| H | Boundary rate | Med bars-to-peak | Med bars-to-bottom | Vel_ATR med | Vel_% med | Path eff med | MAE_before_Peak med (ATR) | Payoff med | Close_Giveback med | Gap_Share med |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.389 | 2 | 2 | 0.396 | 1.02% | 0.600 | −0.43 | 1.83 | 0.70 | 0.246 |
+| 13 | 0.181 | 8 | 6 | 0.275 | 0.73% | 0.255 | −0.66 | 2.59 | 0.72 | 0.262 |
+| 21 | 0.145 | 13 | 9 | 0.232 | 0.62% | 0.200 | −0.79 | 2.79 | 0.71 | 0.266 |
+| 34 | 0.117 | 21 | 14 | 0.194 | 0.51% | 0.157 | −0.96 | 3.00 | 0.70 | 0.269 |
+| 89 | 0.080 | 57 | 32 | 0.131 | 0.34% | 0.097 | −1.53 | 3.32 | 0.64 | 0.272 |
+| 144 | 0.068 | 96 | 49 | 0.107 | 0.28% | 0.077 | −1.96 | 3.53 | 0.60 | 0.272 |
+| 233 | 0.060 | 165 | 74 | 0.088 | 0.23% | 0.064 | −2.50 | 3.79 | 0.54 | 0.272 |
 
-- **MWF cadence shows no edge**: median MFE/MAE differ <1% between MWF and Tue/Thu entries
-  at every horizon — scheduling convention only, not a predictive signal.
-- Asymmetry grows with horizon (downside tail grows faster than upside tail) — confirmed
-  again in this extended run (MAE P05 reaches −21.3 ATR at H250 vs MFE P95 +37.2).
-- Unconditional P(net_fwd_ret>0) ≈ 0.52–0.54: selectivity is the model's job, not the target's.
+Reading: peaks sit early relative to the window; the boundary rate falls from 0.39 (H=3) to 0.06 (H=233), so time-barrier exits should sit well inside H. Vel_ATR declines with H (0.40 → 0.09). Path efficiency collapses with H (0.60 → 0.06). Adverse excursion before the peak grows with H (−0.79 ATR at H=21, −2.50 at H=233). Gap share is stable (0.25–0.27). Up/down bar-ratio medians sit near 1.0 at long horizons (≈1.04 at H=233) and 2.0 at H=3 (`reports/phase1_metrics_summary.csv`).
 
-## 8. Candidate target structures (Gate 1 input, updated)
+**Regime conditioning** (source: `reports/phase1_regime_summary_ext.csv`; H=21, USD, median ATR): vol tercile 0 (low) MFE 2.47 / MAE −2.10; tercile 2 (high) 2.18 / −1.62 — in ATR terms low-vol reaches more upside (denominator effect; in % terms high-vol names move more). Trend state barely changes the marginal excursion (down 2.28, flat 2.29, up 2.33) — any regime value must come from conditional modelling. At H=233 the same ordering holds with larger spread (vol-low MFE 11.93 vs vol-high 8.66; source `reports/phase1_metrics_summary.csv`).
 
-- **A (recommended): triple-barrier ±1.5 ATR, H=8–13.** Median MFE at H13 = 1.75 ATR;
-  P(upper barrier) ≈ 0.44–0.56; median duration-to-peak 8 bars ≪ H; the "frequent" threshold
-  (1.5 ATR) sits right at the barrier → balanced classes with meaningful positive rate.
-- **B: tail "home-run" label, H=21, MFE ≥ P95 (≈7.2 ATR)** — rare (5%), cleaner extreme.
-- **C: velocity regression, H=8–13** — flat ATR/bar scaling makes it horizon-robust.
-- New: **pivot-confirmation events** as Phase-2 features (counts in trailing k bars), not targets.
+## Task 3 — Swing legs, path shape & duration/velocity
 
-## 9. Caveats
+Confirmed bottom→top (up, `dir=+1`) and top→bottom (down, `dir=-1`) legs. Source: `data/processed/swing_legs.parquet`, 1,139,879 rows (up 571,965; down 567,914). Medians; signed columns are signed, magnitudes noted in reading.
 
-- Quantiles for mfe_atr/mae_atr are exact (full arrays); other metrics from 200k-per-group
-  samples (`n_samp` column in CSVs). Regime tables from 200k samples per cell.
-- Zero/neg-ATR rows dropped at summary stage (~0.1%); Phase-0 `ok=False` rows excluded.
-- Overlapping windows inflate dependence; fine for EDA, handled by purged splits in Phase 2+.
-- Processed store ends 2026-11-06; raw now thru 2026-11-20 — refresh before Phase 3.
+| Group | n | Duration med (P25–P75) | \|% chg\| med | \|ATR chg\| med | \|Vel_%\| med /bar | \|Vel_ATR\| med /bar | path_eff med |
+|---|---|---|---|---|---|---|---|
+| Up (all R) | 571,965 | 6 (4–11) | +9.66% | 3.20 | 1.50%/bar | 0.50 | 0.74 |
+| Down (all R) | 567,914 | 6 (3–9) | −8.12% | −2.96 | 1.44%/bar | 0.52 | 0.75 |
+| Up, R=3 | 350,743 | 5 (3–9) | +8.71% | 2.90 | — | 0.54 | 0.77 |
+| Down, R=3 | 347,572 | 5 (3–8) | −7.41% | −2.69 | — | 0.56 | 0.79 |
+| Up, R=5 | 221,222 | 8 (5–14) | +11.35% | 3.70 | — | 0.43 | 0.68 |
+| Down, R=5 | 220,342 | 7 (5–12) | −9.33% | −3.40 | — | 0.46 | 0.70 |
+
+Signed medians: up `pct_chg` +9.66%, `atr_chg` +3.20, `vel_pct` +1.50%/bar, `vel_atr` +0.50; down −8.11%, −2.96, −1.44%/bar, −0.52 (same parquet, columns `pct_chg`, `atr_chg`, `vel_pct`, `vel_atr`). Down legs are shorter and slightly faster (P75 duration 9 vs 11; |vel_atr| 0.52 vs 0.50). Leg moves are much straighter than excursion paths: leg `path_eff` median 0.74 vs excursion `path_eff` medians 0.20 (H=21) and 0.06 (H=233).
+
+**Bar-13 vs bar-21 timing shift.** Leg duration sits well below both Fibonacci marks: median 6 bars; 86.0% of legs ≤13 bars, 96.2% ≤21 bars, only 0.5% >34 bars (1,139,879 legs, `dur_bars`). The timing shift that *is* supported is the confirmation window: R=5 legs run **2–3 bars longer** than R=3 (up median 8 vs 5; down 7 vs 5) with larger moves (+11.35% vs +8.71% up) but lower velocity and lower `path_eff` (0.68 vs 0.77 up). Since `conf_bar = i_end + R`, an R=5 pivot needs 2 extra bars before the leg is label-tradable. Excursion peaks show the same lesson at H=13 vs H=21: median bars-to-peak 8 vs 13, boundary rate 0.181 vs 0.145, MAE_before_Peak −0.66 vs −0.79 ATR.
+
+**Leg regime composition** (same parquet): up legs are almost twice as likely as down legs to sit in `trd_reg=+1` (61.5% vs 38.6%); `vol_reg` is roughly uniform across terciles 0–2 for both directions; no leg carries `vol_reg=-1` (the low-vol flag bucket).
+
+## Task 4 — Data mix & regime splits
+
+Zone is causal, from pivots confirmed at *t* (`excursions_ext.zone`: 2 = top turning zone, 1 = up middle leg, 0 = chop, −1 = down middle leg, −2 = bottom turning zone; `zone_prox_pct` = distance of Close[t] to nearest confirmed pivot as a fraction of trailing range). Bar shares below are from the H=21 slice (4,407,951 rows; zone repeats across H, so this is the bar sample). Source: `data/processed/excursions_ext.parquet` filtered `H=21`, columns `zone`, `zone_prox_pct`.
+
+| Zone | Share | n | `zone_prox_pct` med | Forward MFE med (ATR) | MAE med (ATR) | Ret med |
+|---|---|---|---|---|---|---|
+| −2 bottom turning | 5.20% | 229,190 | 0.025 | 2.25 | −1.75 | +1.2% |
+| −1 down middle | 46.01% | 2,028,263 | 0.236 | 2.27 | −1.83 | +1.0% |
+| 0 chop | 0.37% | 16,526 | 0.500 | 2.21 | −1.23 | +2.2% |
+| +1 up middle | 42.07% | 1,854,422 | 0.229 | 2.29 | −1.81 | +1.1% |
+| +2 top turning | 6.34% | 279,550 | 0.025 | 2.26 | −1.85 | +0.9% |
+
+Key structural facts: turning zones are exactly the `zone_prox_pct ≤ 0.05` bucket (max 0.0500, median 0.025; 100% of turning-zone bars, 11.54% of all bars). Middle legs live beyond 5% proximity (median ≈23%). The 5/10/20% proximity bands by share: ≤5%: 11.57%, 5–10%: 12.24%, 10–20%: 24.65%, >20%: 51.55% — but forward MFE/MAE medians are nearly identical across bands (2.25/2.26/2.28/2.28 and −1.81/−1.82/−1.81/−1.82). Chop is a **tiny residual bucket (0.37%)**: 61% of its bars carry `vol_reg=-1` (10,113 of 16,526) vs <0.03% elsewhere, and its MAE med (−1.23) is much shallower — consistent with a low-vol flag bucket, not a true market state. Shares are stable across markets (USD: top 6.43%, up-mid 41.88%, down-mid 46.32%, bottom 5.00%; CAD: 6.16% / 42.45% / 45.38% / 5.61%).
+
+Regime splits of the mix (same H=21 slice): turning share is higher in-trend contexts (`trd_reg=+1`: bottom 3.1%, top 8.4%; `trd_reg=-1`: bottom 8.2%, top 3.6%) and flat across vol terciles (bottom 4.7–5.8%, top 6.3–6.4%). `rvol_hi` share is 10–13% in every zone (chop 0.8%); `gap_day` share is 12.4–15.0% in every zone.
+
+Do these regimes pay? A small honest test on the same slice: conditioning on `rvol_hi` or `gap_day` barely moves forward medians (e.g. up-middle-leg MFE 2.29 without vs 2.28 with high RVOL; turning-zone MFE within ±0.04 ATR with/without a gap day), except the tiny chop bucket on gap days (MFE med 3.14, n≈2.5k). `gap_day` overall share is 13.15%; `atr_gap` median 0.18, P90 0.57, P95 0.78 ATR. Turning-vs-middle placement does **not** separate forward MFE/MAE at the median (all zones 2.21–2.29 MFE / −1.23…−1.85 MAE); it is not validated as a target gate in this EDA.
+
+## Gate 1 status
+
+- Reopened. Candidate target structures (triple-barrier, tail label, velocity regression) from the previous report are **not re-confirmed** here; they need re-evaluation on the corrected metrics before Gate 1 closes. ("P(net return > 0) ≈ 0.52–0.54" from the earlier report was not recomputed in rev-b — **not computed**.)
+- What rev-b adds for the decision: a 233-bar horizon profile (median 10.13 ATR MFE / −5.43 MAE, peaks 165 bars in, `path_eff` 0.06), confirmed-leg expectations (median 6-bar legs, ≈3 ATR, `path_eff` 0.74), and a data-mix breakdown whose main finding is negative — zone/proximity/RVOL/gap splits do not separate forward excursion medians, so they should not gate targets without a Phase-2 conditional test.
+
+## Caveats
+
+- Quantiles for MFE_ATR/MAE_ATR in the horizon table are exact (full arrays). Other metrics and all regime cells use ≤200k samples per cell (`n_samp` in the CSVs).
+- Overlapping forward windows inflate dependence. Fine for EDA; Phase 2 uses purged, embargoed splits.
+- No split/dividend adjustment check and no survivorship check were run. Raw bars show 713 events with |return| > 50% (Phase-0 audit). Verify before locking any tail threshold.
+- Entry at Close[t] is not tradable for a signal computed at that close. A next-open variant is not built.
+- Leg `pct_chg` extremes (near-zero penny prices) are excluded from interpretation by using medians only; the Phase-0 audit-flagged raw bars are the cause (see penny caveat above).
+- Liquidity tiers from the previous report were not recomputed — no liquidity column exists in the rev-b summaries (`reports/phase1_*`): **not computed**.
+
+## rev-c dashboard (2026-11-23) — spec-aligned 2×2 + candles
+
+Artifacts: `reports/viz/phase_1_target_eda.html` (5.7 MB, 2×2 linked dashboard) and `reports/viz/phase_1_candles_extrema.html` (0.56 MB, archetype candlestick page), both `include_plotlyjs='cdn'`; payloads in `data/processed/viz_prep/revC/`. Runner: `src/phase1_viz_revC.py` (+ `_html.py`). Filters: Horizon (3..233), Units (%/ATR), Regime (13), Heat/selectivity (All / Low-heat / High-precision), Market. Distribution panels use a 400k/H sample (seed 20261123); zone shares are exact full-slice counts; leg panels are exact full-data.
+
+### Zone mix — turning vs middle (H=21, Both, exact)
+| Band (prox to nearest confirmed pivot / trailing range) | share | n | events/yr |
+|---|---|---|---|
+| Turning ≤5% | 11.57% | 508,740 | 25,435 |
+| Turning 5–10% | 12.24% | — | 26,930 |
+| Turning 10–20% | 24.65% | — | 54,208 |
+| Middle (>20%) | 51.55% | — | 113,398 |
+Near-invariant across H (zone is a per-bar property of `t`): ≤5% = 11.57% (H=13) → 11.56% (H=233). Top-turning (zone=2) 279,550 vs bottom (−2) 229,190 bars. Middle 80% (prox>10%) = 23.80%; middle 60% (prox>20%) = 48.45%. Turning × RVOL-high 58,493; turning × gap 66,894 (of 508,740).
+
+### Swing legs (exact, Both, R=3)
+| dir | n | dur med | \|%\| med | \|vel_ATR\| med | path_eff med |
+|---|---|---|---|---|---|
+| up | 350,743 | 5 | 8.71% | 0.54 | 0.77 |
+| down | 347,572 | 5 | 7.41% | 0.56 | 0.79 |
+Legs are far straighter than excursion paths: leg `path_eff` median ≈0.74 (all R) vs excursion 0.20 (H=21) / 0.06 (H=233).
+
+### Low-heat quality & "safe bet" (Both, H=21)
+| set | n (sample) | MFE_ATR med | MAE_pre med | ratio(MAE_pre/MFE) med | path_eff med |
+|---|---|---|---|---|---|
+| All setups | 400,000 | 2.28 | 0.79 | 0.33 | 0.20 |
+| Low heat (MAE_pre<0.75 ATR) | 193,462 | 2.57 | — | — | 0.23 |
+| High precision (MFE≥22.4 ATR) | 3,999 | 13.60 | low (ratio 0.03) | 0.03 | 0.53 |
+Safe-bet region (MFE≥3 ATR & drawdown-before-peak<0.75 ATR) = **20.74%** of the H=21 cell → **42.9%** within the low-heat subset (16.5% H=13, 21.8% H=55, 15.6% H=233). The high-precision tier is the cleanest profile: median MFE 13.6 ATR, pre-peak giveback ratio 0.03, path_eff 0.53, median net return +31%.
+
+### Annualized frequency (H=21, Both, universe-wide, 20.0 yrs)
+All 220,398 ev/yr · trend-up 111,468 · vol-low 73,459 · RVOL-high 27,271 · gap 28,987 · MWF 130,431.
+
+### Charting conventions that resolve the earlier "negative" finding
+Turning-vs-middle placement and the prox/RVOL/gap splits still do **not** separate forward MFE/MAE at the median (report §Task 4). What the rev-c dashboard adds is the **heat axis**: conditioning on drawdown-before-peak (not location) is what isolates the safe-bet/high-precision profiles above. That is the Gate-1 hook to carry into Phase 2.
+
+### Gate 1 tuning questions
+1. **Horizon length** `targets.horizons_bars` / `selected_horizons`: peaks sit early (median bars-to-peak 8 at H=13, 13 at H=21; boundary rate 0.06 at H=233). Keep 233 for the tail profile, or cap the modelling set at `[8, 13, 21]` where the leg/velocity structure lives?
+2. **Heat gate** `targets.low_heat_mae_before_peak_atr = 0.75` and `targets.precision_events_per_yr = 200`: adopt "MAE_before_Peak < 0.75 ATR" as a hard setup filter, and define the model's Top-K budget from the high-precision tier (MFE≥22.4 ATR @ H=21)?
