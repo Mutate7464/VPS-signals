@@ -2,7 +2,7 @@
 # Update after inspecting browser HTML charts at phase gates.
 
 cadence:
-  action_days: ["MON", "WED", "FRI"]   # analytical context, not hard rule unless validated
+  action_days: ["MON", "WED", "FRI"]   # display qualifier only (swing expectations) — NOT a trading cadence
   max_trades_per_year: 200             # high-precision / low-false-positive target
 
 universe:

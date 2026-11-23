@@ -137,6 +137,19 @@ Near-invariant across H (zone is a per-bar property of `t`): ≤5% = 11.57% (H=1
 | down | 347,572 | 5 | 7.41% | 0.56 | 0.79 |
 Legs are far straighter than excursion paths: leg `path_eff` median ≈0.74 (all R) vs excursion 0.20 (H=21) / 0.06 (H=233).
 
+### Leg duration in bars and calendar days (rev-c, `reports/viz/phase_1_duration.html`)
+Calendar span = actual `date_start→date_end` (market bars ≈1.33 cal-days/bar at 5 days/week); no MWF cadence assumed.
+
+| group | n | P25 | P50 | P75 | P90 | P95 | P99 | mean |
+|---|---|---|---|---|---|---|---|---|
+| R=3 up — bars | 350,743 | 3 | 5 | 9 | 13 | 17 | 24 | 6.7 |
+| R=3 down — bars | 347,572 | 3 | 5 | 8 | 12 | 14 | 21 | 5.9 |
+| R=5 up — bars | 221,222 | 5 | 8 | 14 | 21 | 27 | 39 | 10.8 |
+| R=5 down — bars | 220,342 | 5 | 7 | 12 | 18 | 22 | 32 | 9.2 |
+| **All — calendar days** | 1,139,879 | 6 | **8** | 14 | 22 | 29 | 45 | 11.4 |
+
+The median (6 bars / 8 days) understates the swing: the distribution is right-skewed — mean 7.8 bars / **11.4 days**, P75 14 d, P90 22 d, P99 45 d. 86.0% of legs finish within 13 bars / 96.2% within 21; 59.0% within 10 calendar days, 86.8% within 20, 95.8% within 30. Realization of forward extremes (H=21): bars-to-peak P50 12 / P90 21, bars-to-bottom P50 9 / P90 20 — peaks sit earlier than the time barrier. Velocity is **not** constant: amplitude grows sub-linearly with duration (Spearman +0.66) while velocity falls (Spearman(dur, |vel_ATR|) = −0.74; 0.94 → 0.30 ATR/bar from 1–3-bar to 22–55-bar legs).
+
 ### Low-heat quality & "safe bet" (Both, H=21)
 | set | n (sample) | MFE_ATR med | MAE_pre med | ratio(MAE_pre/MFE) med | path_eff med |
 |---|---|---|---|---|---|
