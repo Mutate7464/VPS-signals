@@ -150,6 +150,34 @@ Calendar span = actual `date_start→date_end` (market bars ≈1.33 cal-days/bar
 
 The median (6 bars / 8 days) understates the swing: the distribution is right-skewed — mean 7.8 bars / **11.4 days**, P75 14 d, P90 22 d, P99 45 d. 86.0% of legs finish within 13 bars / 96.2% within 21; 59.0% within 10 calendar days, 86.8% within 20, 95.8% within 30. Realization of forward extremes (H=21): bars-to-peak P50 12 / P90 21, bars-to-bottom P50 9 / P90 20 — peaks sit earlier than the time barrier. Velocity is **not** constant: amplitude grows sub-linearly with duration (Spearman +0.66) while velocity falls (Spearman(dur, |vel_ATR|) = −0.74; 0.94 → 0.30 ATR/bar from 1–3-bar to 22–55-bar legs).
 
+### Horizon-scale pivot series (R = `horizon_bars`) + event supply
+Pivot window `R` now runs on the **same series as the forward horizons** (`target_eda.pivot_R = [3,5,8,13,21,34,55,89,144,233]`), so a leg scale can be compared directly to an expectation horizon. Leg store rebuilt 2026-11-23: **1,857,974 legs** (was 1,139,879 at R∈{3,5}). `R` widened to i16 (144/233 overflowed i8). Window = 2R+1 bars; confirmation lag = R.
+
+| R | window | legs | legs/yr | /ticker/yr | dur med (bars) | dur med (days) | \|%\| med | \|ATR\| med | \|vel_ATR\| med | path_eff med |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 7 | 698,315 | 34,916 | 29.74 | 5 | 7 | 8.03 | 2.80 | 0.55 | 0.78 |
+| 5 | 11 | 441,564 | 22,078 | 18.81 | 8 | 12 | 10.28 | 3.54 | 0.44 | 0.69 |
+| 8 | 17 | 282,075 | 14,104 | 12.01 | 12 | 18 | 13.07 | 4.45 | 0.36 | 0.60 |
+| 13 | 27 | 175,852 | 8,793 | 7.49 | 20 | 28 | 16.72 | 5.64 | 0.29 | 0.50 |
+| 21 | 43 | 109,090 | 5,454 | 4.65 | 31 | 45 | 21.30 | 7.06 | 0.23 | 0.42 |
+| 34 | 69 | 66,890 | 3,344 | 2.85 | 49 | 72 | 27.57 | 8.88 | 0.18 | 0.34 |
+| 55 | 111 | 40,370 | 2,018 | 1.72 | 77 | 113 | 35.23 | 11.04 | 0.15 | 0.28 |
+| 89 | 179 | 23,592 | 1,180 | 1.00 | 123 | 180 | 44.58 | 13.71 | 0.12 | 0.23 |
+| 144 | 289 | 13,019 | 651 | 0.55 | 210 | 307 | 57.75 | 17.24 | 0.09 | 0.18 |
+| 233 | 467 | 7,207 | 360 | 0.31 | 335 | 490 | 72.07 | 21.27 | 0.07 | 0.15 |
+
+Monotone as expected: coarser R ⇒ fewer, longer, larger-amplitude, slower legs (median duration 5 → 335 bars; \|vel_ATR\| 0.55 → 0.07).
+
+**Does each year supply the <200-trades/yr budget?** Universe-wide legs/year (full years 2007–2025):
+
+| scale | any year <200 legs? |
+|---|---|
+| R ≤ 55 | **none** — every year supplies ≥ 200 (thin min R=55 = 1,613 in 2007) |
+| R = 89, 144 | only **2007** (198 / 32 legs) |
+| R = 233 | **6 years** below 200: 2007 (1), 2008 (143), 2009 (167), 2010 (182), 2012 (169), 2019 (192) |
+
+Reading: at swing scales **R ≤ 55** the raw candidate pool never falls below the 200/yr budget in any full year (it is 1.7–35k legs/yr). At the **multi-year scales R ≥ 89** the universe pool gets thin — R=233 supplies only ~360 legs/yr on average and dips under 200 in 6 of 19 years, with per-ticker supply of ~0.31/yr (one 233-scale swing per name roughly every 3 years). So a 200-trade/yr portfolio is not constructible from R=233 alone in thin years; it is comfortably supplied by R ≤ 55. **2019 and the 2007–2010 window are the binding years to watch.** Supply also trends up over time (more tickers listed later).
+
 ### Low-heat quality & "safe bet" (Both, H=21)
 | set | n (sample) | MFE_ATR med | MAE_pre med | ratio(MAE_pre/MFE) med | path_eff med |
 |---|---|---|---|---|---|

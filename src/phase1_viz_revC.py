@@ -198,10 +198,12 @@ def prep():
                 "pct_med": float(sub.abs_pct.median()), "vel_atr_med": float(sub.abs_vel_atr.median()),
                 "eff_med": float(sub.path_eff.median())}
 
+    Rvals = [int(x) for x in sorted(legs.R.unique())]
+    pay["legsR"] = Rvals
     for mm, mkm in LEGM.items():
         for rg, rgm in LEGRM.items():
             for dd_ in (1, -1):
-                for R in (3, 5):
+                for R in Rvals:
                     h = lhist(legs[mkm & rgm & (legs.dir == dd_) & (legs.R == R)])
                     if h:
                         pay["legs"][f"{mm}|{rg}|{dd_}|{R}"] = h

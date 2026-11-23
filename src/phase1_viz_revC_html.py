@@ -50,8 +50,10 @@ const CAP=s=>`${s.mk} . ${D.reg_label[s.rg]}`;
 
 /* ---- Panel A: leg duration & velocity ---------------------------------- */
 function pA(){const s=sel();const k=[...Array(120)].map((_,i)=>i+1);
- const up=lc(s.mk,s.rg,1,3),dn=lc(s.mk,s.rg,-1,3);
- const uh=sum2(up.dur_hist,lc(s.mk,s.rg,1,5).dur_hist), dh=sum2(dn.dur_hist,lc(s.mk,s.rg,-1,5).dur_hist);
+ const RL=D.legsR||[3,5];
+ const up=lc(s.mk,s.rg,1,RL[0]),dn=lc(s.mk,s.rg,-1,RL[0]);
+ const sumR=d=>RL.map(R=>lc(s.mk,s.rg,d,R).dur_hist).reduce((a,b)=>a.map((v,i)=>v+b[i]));
+ const uh=sumR(1), dh=sumR(-1);
  const shapes=[],vshapes=[];
  [8,13,21,34,55,89,144].forEach(f=>{const c=f<=s.h?'rgba(46,158,91,.35)':'rgba(150,150,150,.25)';
    shapes.push({type:'line',xref:'x',yref:'paper',x0:f,x1:f,y0:0,y1:1,line:{color:c,width:1,dash:'dot'},layer:'below'});});
@@ -63,8 +65,8 @@ function pA(){const s=sel();const k=[...Array(120)].map((_,i)=>i+1);
    {x:Math.min((s.h+121)/2,116),y:1,yref:'paper',text:`beyond H=${s.h}`,showarrow:false,yanchor:'bottom',font:{size:9,color:'#777'}}];
  const cxh=a=>a.edges.slice(0,-1).map((v,i)=>(v+a.edges[i+1])/2);
  const uv=up.vel_hist,dv=dn.vel_hist;
- const tr=[{x:k,y:uh,type:'bar',name:'up bottom->top (R3+R5)',marker:{color:'#2e9e5b'}},
-   {x:k,y:dh,type:'bar',name:'down top->bottom (R3+R5)',marker:{color:'#c0392b'},opacity:.6},
+ const tr=[{x:k,y:uh,type:'bar',name:'up bottom->top (all R)',marker:{color:'#2e9e5b'}},
+   {x:k,y:dh,type:'bar',name:'down top->bottom (all R)',marker:{color:'#c0392b'},opacity:.6},
    {x:cxh(uv),y:uv.counts,type:'scatter',mode:'lines',name:'up |vel_ATR| density',yaxis:'y2',line:{color:'#1b5e20',width:1.6}},
    {x:cxh(dv),y:dv.counts,type:'scatter',mode:'lines',name:'down |vel_ATR| density',yaxis:'y2',line:{color:'#7f1d1d',width:1.6,dash:'dot'}}];
  Plotly.react('pA',tr,Object.assign({},LAY,{barmode:'overlay',shapes,
@@ -77,10 +79,9 @@ function pA(){const s=sel();const k=[...Array(120)].map((_,i)=>i+1);
  $('pAnote').innerHTML=`<span class="row"><span class="k">Horizon cut H=${s.h}</span> `+
   `up ${cut(uh,tu)}% of legs complete within H . down ${cut(dh,td)}% (grey band = beyond H). `+
   `Bar-13 vs bar-21: ${(100*uh.slice(0,13).reduce((a,b)=>a+b,0)/tu).toFixed(1)}% vs ${(100*uh.slice(0,21).reduce((a,b)=>a+b,0)/tu).toFixed(1)}% (up).</span>`+
-  `<span class="row">R=3 vs R=5 (pivot confirm at index+R): up dur med ${lc(s.mk,s.rg,1,3).dur_med}->${lc(s.mk,s.rg,1,5).dur_med} bars . `+
-  `down ${lc(s.mk,s.rg,-1,3).dur_med}->${lc(s.mk,s.rg,-1,5).dur_med} bars (R5 lags ~2-3 bars, larger move, lower path_eff).</span>`+
-  `<span class="row">Leg medians (${CAP(s)}): up |%| ${lc(s.mk,s.rg,1,3).pct_med.toFixed(1)}% . |vel_ATR| ${lc(s.mk,s.rg,1,3).vel_atr_med.toFixed(2)} . `+
-  `down |%| ${lc(s.mk,s.rg,-1,3).pct_med.toFixed(1)}% . |vel_ATR| ${lc(s.mk,s.rg,-1,3).vel_atr_med.toFixed(2)}. Leg panels carry vol/trend regime only.</span>`;}
+  `<span class="row">Per-R pivot scale (confirm at index+R; window 2R+1): up dur med `+RL.map(R=>`R${R}=${lc(s.mk,s.rg,1,R).dur_med}`).join(' . ')+` bars . down `+RL.map(R=>`R${R}=${lc(s.mk,s.rg,-1,R).dur_med}`).join(' . ')+` bars (coarser R = fewer, larger, slower legs).</span>`+
+  `<span class="row">Leg medians (${CAP(s)}, R=${RL[0]}): up |%| ${lc(s.mk,s.rg,1,RL[0]).pct_med.toFixed(1)}% . |vel_ATR| ${lc(s.mk,s.rg,1,RL[0]).vel_atr_med.toFixed(2)} . `+
+  `down |%| ${lc(s.mk,s.rg,-1,RL[0]).pct_med.toFixed(1)}% . |vel_ATR| ${lc(s.mk,s.rg,-1,RL[0]).vel_atr_med.toFixed(2)}. Leg panels carry vol/trend regime only.</span>`;}
 
 /* ---- Panel B: zone distribution (turning vs middle) -------------------- */
 function pB(){const s=sel();const z=D.zone[`${s.h}|${s.mk}`];const y=D.years,pf=z.prox_finite;

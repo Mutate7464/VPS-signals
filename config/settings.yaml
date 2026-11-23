@@ -19,11 +19,17 @@ compute:
   checkpoint_every: 100               # symbols between checkpoint writes
 
 target_eda:                           # Phase 1
-  horizons_bars: [3, 5, 10, 15, 20]   # candidate forward horizons (daily bars)
+  horizons_bars: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]   # Fibonacci forward horizons; 233 replaced 250 (2026-11-22)
+  pivot_R: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]   # L=R pivot windows; confirmation at i+R. Same series as horizons_bars so metrics can be compared scale-by-scale (R=7 -> 15-bar, R=21 -> 43-bar swing scale, ...)
   mwf_alignment: analyze              # 'analyze' = report MWF vs non-MWF entry-day stats; not enforced
   quantile_bands: [0.50, 0.75]        # middle 50% / 75% vs outer tails
   tail_quantiles: [0.05, 0.95]        # edge definition for tails
   atr_period: 14
+  gap_atr_threshold: 0.5               # gap_day=1 if |Open-PrevClose|/ATR14 > this
+  rvol_hi_threshold: 1.5               # rvol_hi=1 if rvol20 >= this
+  zone_R: 3                            # pivot R used for zone/zone_prox_pct
+  zone_band_pct: 0.05                  # prox <= this -> turning zone (5% band)
+  zone_trail_bars: 20                  # trailing range window for zone_prox_pct
 
 modeling:                             # Phase 2+ (provisional)
   purge_bars: 5

@@ -19,7 +19,7 @@
 | `market`, `ticker` | str | — |
 | `leg_id` | i32 | sequential per symbol |
 | `dir` | i8 | `+1` up (bottom→top), `-1` down (top→bottom) |
-| `R` | i8 | pivot window (L=R) used |
+| `R` | i16 | pivot window (L=R); series = `horizon_bars` (3..233) so metrics compare scale-by-scale |
 | `i_start`, `i_end` | i32 | bar indices of leg endpoints |
 | `date_start`, `date_end` | date32 | — |
 | `conf_bar` | i32 | `i_end + R` (leak-free confirmation) |
@@ -44,7 +44,7 @@ Existing columns (`mfe_pct/atr`, `mae_pct/atr`, `dd_before_peak_atr`, `mae_befor
 ## Browser visuals (rev-C, 2026-11-23)
 - `phase_1_target_eda.html` — **2×2 linked dashboard**, top-level dropdowns Horizon (3..233) / Units (% vs ATR) / Regime (All, Low/High Vol, Trend dn/flat/up, RVOL hi/lo, Gap, MWF) / Heat-selectivity (All, Low-heat `MAE_pre<0.75 ATR`, High-precision `<200 ev/yr`) / Market. Panels: **A** up/down leg duration (bars) + velocity density, fib marks 8/13/21.. & horizon cap; **B** turning (`≤5/5–10/10–20%` prox) vs middle (`>20%`) zone shares with hover events/yr; **C** 2D density of MFE (ATR) vs `MAE_before_Peak` (ATR) with the safe-bet region (MFE≥3 & drawdown<0.75 ATR) outlined; **D** `path_eff` violins by regime + events/yr bars.
 - `phase_1_candles_extrema.html` — 2-row synchronized page (candlestick + extrema/zones/heat + ATR; volume colored by direction). Dropdowns: episode/archetype (clean low-heat up-leg, high-heat giveback trap, 5–10% turning reversal, middle 60–80% trend leg, gap/high-RVOL spike), zone overlay (5/10/20% turning vs middle 60/80%), annotation layer (leg duration/velocity connectors, `MAE_before_Peak` floor, lagged `index+R` pivots). Range slider off (`include_plotlyjs='cdn'`).
-- `phase_1_duration.html` — **leg-duration confirmation**. Leg duration in **bars** and in **calendar days** (`date_start→date_end`), cumulative share within N bars (R=3 vs R=5), bars-to-extreme (`dur_peak`/`dur_bottom` P50/P90) across horizons, and the velocity-decay curve (amplitude grows sub-linearly ⇒ velocity falls with duration). Dropdowns: market, direction, pivot R. Confirms median 6 bars / 8 calendar days with a right-skewed tail (P90 22 d) — no MWF cadence.
+- `phase_1_duration.html` — **leg duration & horizon-scale page**. Leg duration in **bars** and in **calendar days** (`date_start→date_end`), cumulative share within N bars, bars-to-extreme (`dur_peak`/`dur_bottom` P50/P90) across horizons, the velocity-decay curve, **event supply vs the 200-trades/yr budget per pivot scale**, and **legs-per-year by scale** (thin/uncovered years). Dropdowns: market, direction, pivot R (series = `horizon_bars`: 3,5,8,13,21,34,55,89,144,233). No MWF cadence.
 - Pre-aggregated payloads in `data/processed/viz_prep/{revC,duration}/`; runners `src/phase1_viz_revC.py` (+ `_html.py`) and `src/phase1_viz_duration.py`.
 
 ## Gate 1 pause
