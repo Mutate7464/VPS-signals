@@ -1,0 +1,257 @@
+# Manual review of EXCLUDED features (phase 2 screen). Edit a decision, then rerun scripts/build_screen_viz.py.
+# decision: pending | confirm_exclude (accept exclusion) | learn_include (override: include in ML sensitivity run)
+# note: free text, for the reason
+allowed:
+- pending
+- confirm_exclude
+- learn_include
+decisions:
+  cmf_144:
+    decision: pending
+    note: ''
+  heat_3:
+    decision: pending
+    note: ''
+  sma_ratio_3:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_3:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_5:
+    decision: pending
+    note: ''
+  ema_ratio_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  natr_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_5:
+    decision: pending
+    note: ''
+  amihud_log10_8:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_8:
+    decision: pending
+    note: ''
+  ema_ratio_8:
+    decision: pending
+    note: ''
+  natr_8:
+    decision: pending
+    note: ''
+  rvol_8:
+    decision: pending
+    note: ''
+  sma_ratio_8:
+    decision: pending
+    note: ''
+  amihud_log10_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_13:
+    decision: pending
+    note: ''
+  ema_ratio_13:
+    decision: pending
+    note: ''
+  natr_13:
+    decision: pending
+    note: ''
+  rsi_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_13:
+    decision: pending
+    note: ''
+  yz_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_21:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_21:
+    decision: pending
+    note: ''
+  ema_ratio_21:
+    decision: pending
+    note: ''
+  hma_slope_21:
+    decision: pending
+    note: ''
+  natr_21:
+    decision: pending
+    note: ''
+  roc_21:
+    decision: pending
+    note: ''
+  rvol_21:
+    decision: pending
+    note: ''
+  sma_ratio_21:
+    decision: pending
+    note: ''
+  yz_21:
+    decision: pending
+    note: ''
+  amihud_log10_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_34:
+    decision: pending
+    note: ''
+  ema_ratio_34:
+    decision: pending
+    note: ''
+  roc_34:
+    decision: pending
+    note: ''
+  rsi_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_34:
+    decision: pending
+    note: ''
+  yz_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_45:
+    decision: pending
+    note: ''
+  ema_ratio_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  heat_45:
+    decision: pending
+    note: ''
+  hma_slope_45:
+    decision: pending
+    note: ''
+  natr_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_45:
+    decision: pending
+    note: ''
+  rvol_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_45:
+    decision: pending
+    note: ''
+  yz_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  cmf_55:
+    decision: pending
+    note: ''
+  don_pos_55:
+    decision: pending
+    note: ''
+  ema_ratio_55:
+    decision: pending
+    note: ''
+  natr_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_55:
+    decision: pending
+    note: ''
+  yz_55:
+    decision: pending
+    note: ''
+  amihud_log10_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_89:
+    decision: pending
+    note: ''
+  ema_ratio_89:
+    decision: pending
+    note: ''
+  natr_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_89:
+    decision: pending
+    note: ''
+  rvol_89:
+    decision: pending
+    note: ''
+  sma_ratio_89:
+    decision: pending
+    note: ''
+  yz_89:
+    decision: pending
+    note: ''
+  amihud_log10_144:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_144:
+    decision: pending
+    note: ''
+  ema_ratio_144:
+    decision: pending
+    note: ''
+  natr_144:
+    decision: pending
+    note: ''
+  roc_144:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_144_rk144:
+    decision: pending
+    note: ''
+  sma_ratio_144:
+    decision: pending
+    note: ''
+  amihud_log10_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  heat_233:
+    decision: pending
+    note: ''
+  natr_233:
+    decision: pending
+    note: ''
+  roc_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'

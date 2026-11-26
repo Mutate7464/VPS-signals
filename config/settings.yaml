@@ -20,7 +20,7 @@ compute:
 
 target_eda:                           # Phase 1
   horizons_bars: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]   # Fibonacci forward horizons; 233 replaced 250 (2026-11-22)
-  pivot_R: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]   # L=R pivot windows; confirmation at i+R. Same series as horizons_bars so metrics can be compared scale-by-scale (R=7 -> 15-bar, R=21 -> 43-bar swing scale, ...)
+  pivot_R: [3, 5, 8, 13, 21, 34, 45, 55, 89, 144, 233]   # L=R pivot windows; confirmation at i+R. 2026-11-24: Phase-2 label scales = 34/45/55 (pivot windows 69/91/111, "all targets"); R=35/60 withdrawn. Only R=45 is NEW — R=34 (69) and R=55 (111) already in the store.
   mwf_alignment: analyze              # 'analyze' = report MWF vs non-MWF entry-day stats; not enforced
   quantile_bands: [0.50, 0.75]        # middle 50% / 75% vs outer tails
   tail_quantiles: [0.05, 0.95]        # edge definition for tails
@@ -32,8 +32,8 @@ target_eda:                           # Phase 1
   zone_trail_bars: 20                  # trailing range window for zone_prox_pct
 
 modeling:                             # Phase 2+ (provisional)
-  purge_bars: 5
-  embargo_bars: 5
+  purge_bars: 120                     # Q2 CONFIRMED 2026-11-24: >= max window in use (H=120)
+  embargo_bars: 120
   split_by: year                      # year-by-year OOS stability
   labels:                             # Gate 1 decision: compute ALL THREE, compare in Phase 3
     barrier_atr: 1.5                  # label A: triple-barrier ±ATR, time barrier at H

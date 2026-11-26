@@ -1,0 +1,59 @@
+# Training quarantine (data issues). Read by any model/feature loader before fitting.
+'# note': Rows to remove from training (features and labels). Built 2026-11-25 by
+  scripts/split_ratio_audit.py.
+status: tier1 approved for removal by human 2026-11-25 ('plot ratio need fix'); tier2
+  (167 small-integer ratios) NOT removed; CONFIRMED KEEP by human 2026-11-26
+rule: tier1 = integer k:1 / 1:k (k>=2), or fraction with a term >=10 (10/3, 3/10);
+  tolerance 3% on close/prev_close
+remove_rows:
+- market: CAD
+  ticker: DLCG
+  date: '2008-12-24'
+  ratio: 0.081481
+  rule: 12:1 split
+- market: USD
+  ticker: NWG
+  date: '2009-01-20'
+  ratio: 0.306918
+  rule: 3/10 ratio
+- market: CAD
+  ticker: ELE
+  date: '2009-04-02'
+  ratio: 3.333334
+  rule: 10/3 ratio
+- market: CAD
+  ticker: SDE
+  date: '2014-10-20'
+  ratio: 0.147061
+  rule: 7:1 split
+- market: USD
+  ticker: ICL
+  date: '2015-04-10'
+  ratio: 0.138942
+  rule: 7:1 split
+- market: USD
+  ticker: ICL
+  date: '2016-04-01'
+  ratio: 0.056351
+  rule: 18:1 split
+- market: USD
+  ticker: MTCH
+  date: '2020-07-02'
+  ratio: 0.305875
+  rule: 3/10 ratio
+- market: CAD
+  ticker: SCR
+  date: '2023-10-05'
+  ratio: 15.44593
+  rule: 1:15 reverse
+- market: USD
+  ticker: BMNR
+  date: '2025-06-30'
+  ratio: 7.957828
+  rule: 1:8 reverse
+- market: CAD
+  ticker: RFA
+  date: '2026-02-04'
+  ratio: 3.373077
+  rule: 10/3 ratio
+n_tier1: 10

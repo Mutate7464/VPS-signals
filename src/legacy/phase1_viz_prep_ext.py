@@ -74,7 +74,7 @@ CANDLE_TICKERS = [("USD", "AAPL", "mega_cap_liquid"), ("USD", "SMCI", "volatile_
                   ("CAD", "RY", "steady_financial"), ("CAD", "HUT", "gap_heavy_choppy")]
 EP_TYPES = {"a": "median_move", "b": "tail_breakout", "c": "mae_spike"}
 CELL_COLS = ["mfe_pct_p", "mae_pct_p", "mae_pct_down", "ret_pct_p", "mfe_atr", "mae_atr",
-             "mae_atr_down", "dd_before_peak_atr", "path_eff", "vel_pct_bar_p", "vel_atr_bar",
+             "mae_atr_down", "dd_before_peak_atr", "path_eff", "vel_pct_p", "vel_atr", "vel_pct_net_p", "vel_atr_net",
              "dur_peak", "dur_bottom"]
 LOGF = None
 
@@ -101,14 +101,14 @@ def write_pq(df, path):
 # ---------------------------------------------------------------- Panels A-D
 def load_h(H):
     t = DS.to_table(columns=["market", "date", "mfe_pct", "mae_pct", "ret_pct", "mfe_atr", "mae_atr",
-                             "dur_peak", "dur_bottom", "vel_pct_bar", "vel_atr_bar",
+                             "dur_peak", "dur_bottom", "vel_pct", "vel_atr", "vel_pct_net", "vel_atr_net",
                              "dd_before_peak_atr", "path_eff", "vol_reg", "trd_reg"],
                     filter=pc.field("H") == H)
     d = {"usd": np.asarray(pc.equal(t["market"], "USD").to_numpy())}
     days = np.asarray(pc.cast(t["date"], pa.int32()).to_numpy()).astype(np.int32)
     d["wd"] = ((days + 3) % 7).astype(np.int8)          # 1970-01-01 was Thu (=3), Mon=0
     d["_nonfinite"] = {}
-    for c in ["mfe_pct", "mae_pct", "ret_pct", "mfe_atr", "mae_atr", "vel_pct_bar", "vel_atr_bar",
+    for c in ["mfe_pct", "mae_pct", "ret_pct", "mfe_atr", "mae_atr", "vel_pct", "vel_atr", "vel_pct_net", "vel_atr_net",
               "dd_before_peak_atr", "path_eff"]:
         a = np.asarray(t[c].to_numpy()).astype(np.float32)
         bad = ~np.isfinite(a)                    # upstream inf (ATR=0 divisions) -> missing
@@ -124,7 +124,8 @@ def load_h(H):
     d["mae_pct_p"] = d["mae_pct"] * np.float32(100)
     d["mae_pct_down"] = -d["mae_pct_p"]                   # positive downside
     d["ret_pct_p"] = d["ret_pct"] * np.float32(100)
-    d["vel_pct_bar_p"] = d["vel_pct_bar"] * np.float32(100)
+    d["vel_pct_p"] = d["vel_pct"] * np.float32(100)
+    d["vel_pct_net_p"] = d["vel_pct_net"] * np.float32(100)
     d["mae_atr_down"] = -d["mae_atr"]
     return d
 
@@ -210,7 +211,7 @@ def process_h(H):
                 q = np.quantile(v, PAY_Q)
                 for qn, qv in zip(PAY_QN, q):
                     pay[f"payoff_{short}_{qn}"] = np.float32(qv)
-            for short, src in [("path_eff", "path_eff"), ("vel_pct", "vel_pct_bar_p"), ("vel_atr", "vel_atr_bar")]:
+            for short, src in [("path_eff", "path_eff"), ("vel_pct", "vel_pct_p"), ("vel_atr", "vel_atr")]:
                 v = srt(cell[src])
                 pay[f"payoff_{short}_mean"] = np.float32(v.mean())
                 pay[f"payoff_{short}_med"] = np.float32(np.median(v))
@@ -231,7 +232,7 @@ def process_h(H):
             rng = np.random.default_rng([H, REG_CODE[reg], MKT_CODE[mkt], 20261122])
             sel = rng.choice(n, SAMPLE_N, replace=False) if n > SAMPLE_N else np.arange(n)
             vrow = dict(rc, n_sample=int(sel.size))
-            for short, src in [("vel_pct", "vel_pct_bar_p"), ("vel_atr", "vel_atr_bar"), ("path_eff", "path_eff")]:
+            for short, src in [("vel_pct", "vel_pct_p"), ("vel_atr", "vel_atr"), ("path_eff", "path_eff")]:
                 v = cell[src][sel]
                 v = v[~np.isnan(v)]
                 b = box(v)
@@ -418,7 +419,7 @@ def write_meta(counts, eps, checks):
         "quantile_levels": {n_: l_ for n_, l_ in zip(Q_NAMES, Q_LEVELS)},
         "units": {"pct columns": "percent (x100 of source fraction)", "ATR columns": "ATR multiples",
                   "payoff mae_pct / mae_atr": "stored as-is (signed, negative); viz negates",
-                  "vel_pct_bar": "percent per bar", "path_eff": "dimensionless (Kaufman ER)"},
+                  "vel_pct_net": "percent per bar", "path_eff": "dimensionless (Kaufman ER)"},
         "candle_pivots": {"R": PIV_R, "rule": "earliest extreme of centered 2R+1 window; confirmed at i+R",
                           "piv_side": "+1 high / -1 low on pivot bar", "piv_conf_side": "same sign on confirm bar i+R",
                           "piv_src_rel": "pivot bar rel index on confirm bar"},

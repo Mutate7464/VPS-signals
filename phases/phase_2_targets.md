@@ -7,10 +7,10 @@ All numbers below are causal (entry at close `t`, forward window `t+1..t+H`, tra
 pivots confirmed at `index+R`). Universe = 1,184 symbols, 2006-10 → 2026-10, ~20.0 yrs, 5-day weeks.
 
 **Scope decision:** Phase 2 focuses on **70 / 90 / 120-bar windows** for the high/low check
-(≈3.5 / 4.5 / 6 months). In this project's convention `R` is the pivot *half*-window and the window
-length is `2R+1`, so **70/90/120-bar high/low windows ⇒ pivot R = 35 / 45 / 60**. The same three
-lengths also serve as the forward horizons `H = 70 / 90 / 120` for the MFE/MAE targets.
-**Confirmed by human (2026-11-23):** 70/90/120 are **window lengths** (→ R = 35/45/60), *not* ± spans.
+(≈3.5 / 4.5 / 6 months). The same three lengths serve as the forward horizons `H = 70 / 90 / 120`
+for the MFE/MAE targets.
+**Confirmed by human (2026-11-23):** 70/90/120 are **window lengths**, *not* ± spans.
+**Revised by human (2026-11-24):** pivot scales are **R = 34 / 45 / 55** for **all targets** (pivot windows 69/91/111; the middle window is 91 because R must be an integer). `target_eda.pivot_R` therefore carries 34/45/55, R=60 is out, and R=35 is out. The R=35/45/60 rows below are ad-hoc probe output (`src/phase2_targets_probe.py`) and are **historic**, not store scales — see `backlog.md` → "Alternative swing-leg store".
 
 ---
 
@@ -27,7 +27,7 @@ Label every confirmed leg at each window. Supply and shape (exact, whole univers
 - **Meets the <200-trades/yr budget comfortably**: thinnest full year is **528 legs (R=60, 2007)**; R=35/45 never dip below 1,354 / 900. No thin/uncovered years.
 - Monotone: wider window ⇒ fewer, longer, larger, slower legs. Up legs run ~1 bar longer than down legs.
 - **Target objects:** per leg `{dir, dur_bars, pct_chg, atr_chg, vel_atr, path_eff, vol_reg, trd_reg}` at R∈{35,45,60}.
-- **Action item (quant-coder):** add R = 35/45/60 to `target_eda.pivot_R` and rebuild `swing_legs.parquet`, so the windows are first-class in the store (the probe computed them ad-hoc).
+- **Action item — DONE 2026-11-24 (quant-coder):** `swing_legs.parquet` rebuilt at the confirmed scales **R = 34/45/55** (windows 69/91/111) → 1,906,159 rows, R = {3,5,8,13,21,34,45,55,89,144,233}. Supply per full year at the Phase-2 scales: min **1,426** (R=34, 2007) / **898** (R=45, 2007) / **640** (R=55, 2007); no full year below 200. Verified `conf_bar = i_end+R`, `dur_bars ≥ 1`, `path_eff ∈ [0,1]`, and zero same-direction adjacent legs at every R (`scripts/verify_wi01_swing_legs.py`). The R=35/45/60 rows above remain **historic probe output** (parked as a potential alternative store in `backlog.md`).
 
 ## Target B — Zone classes: 20% turning (top/bottom) vs middle 60% (up/down)
 
@@ -51,7 +51,7 @@ Forward medians by class (MFE / MAE in ATR; ret %):
 
 - **Negative result (carry forward honestly):** the 20%-turning-vs-middle-60% split does **not** separate forward MFE/MAE — the four directional classes are within ~0.3 ATR of each other at every window. Only `chop` differs (lower). ⇒ Use this classification as a **context / stratification feature**, not a standalone target gate. The real discriminator found in Phase 1 is the **heat axis** (`MAE_before_Peak`), not location.
 - **Sorting the target list** (as requested): rank candidate events by *(class, then intensity)* — keep `top_turn20`/`bot_turn20` and `mid_up`/`mid_down` as four separate ledgers, sorted by forward MFE within each; `chop` is a near-empty residual (~0.4% of bars), exclude from targets.
-- **Action item (quant-coder):** `target_eda.zone_band_pct` is now **0.20**; rebuild the store `zone` labels in the **Phase-2 store build** (the Phase-1 store still carries 0.05) so `top/bottom turn20` and `middle-60 up/down` are materialised at the active band. Keep the 5% band available too (band tuning → `backlog.md`).
+- **Action item — MEASURED 2026-11-24 (band tuning done):** bands 5/10/20/30% compared at H=70/90/120 on the full universe (`reports/02_zone_entry_notes.md`, `reports/phase2_zone_bands.csv`). Turning share moves **6.4% → 37.7%** (5% → 30%) while per-class forward MFE/MAE medians move **<0.05 ATR** and the directional spread *shrinks* with a wider band (0.275 → 0.240 ATR at H=90). **No band separates outcomes** — the Phase-1 negative result holds at the Phase-2 horizons. **20% is retained on candidate supply (48.3% of bars in turn classes), not on separation**; 5% would give 11.5%. `chop` is 0.34–0.39% at every band. Zone classes at 0.20 were materialised in the same pass (`data/processed/interim/zone_entry_h70120/`, column `z20`), so the `excursions_ext` 5%→20% relabel is now a join, not a 7.2 GB rewrite.
 
 ## Target C — MFE / MAE frontier (H = 70/90/120)
 
@@ -73,6 +73,8 @@ Forward medians by class (MFE / MAE in ATR; ret %):
 | U≥12 | 6.5% | 8.4% | 10.0% | 12.0% |
 
 (Full H=70 and H=120 matrices: `data/processed/viz_prep/phase2_targets_probe.json → frontier`.)
+
+**Probe reproduced independently (2026-11-24):** a fresh per-symbol OHLCV build (`src/phase2_zone_entry_h70120.py`, 4,300,167 complete-window bars) returns close-entry hit rates within **0.06 pp** of every cell above — H=90: 71.69 / 53.86 / 32.18 / 14.96%. The frontier is real, not a probe artifact. The same build also carries an `open(t+1)` entry variant: median impact **−0.008 ATR MFE / −0.008 ATR MAE**, hit rates **−0.09…−0.21 pp** — close-entry optimism is immaterial at H=70/90/120 (`reports/02_zone_entry_notes.md`).
 
 - **Recommended frontier test-point ladder** (Phase 2 label set, one per precision tier), e.g. at H=90:
   `(U≥3, −1.0)` 16.5% · `(U≥5, −1.5)` 21.9% · `(U≥8, −2.0)` 19.4% · `(U≥12, −3.0)` 12.0% — all ≫ 200/yr at universe level (13k–52k ev/yr), so the <200/yr portfolio budget is the model's Top-K job, not the label's.
@@ -99,6 +101,9 @@ Forward medians by class (MFE / MAE in ATR; ret %):
 10. **Known minor defect**: alternating invariant holds at pivot level, but 0.40% of *emitted* R=3 legs appear same-direction (skipped leg removed); 0% at R≥144.
 
 ## Open questions for the human (Gate 1 → Phase 2)
-**Decided 2026-11-23:** windows are 70/90/120 **lengths** → pivot R = 35/45/60; **20% band** is the active turning definition (tuning parked in `backlog.md`).
-1. Confirm the **barrier frontier ladder** for the Phase-2 label set (proposed: `(3,−1.0)`, `(5,−1.5)`, `(8,−2.0)`, `(12,−3.0)`; U/floor in ATR).
-2. Confirm **purge/embargo = 120 bars** (or the chosen max H).
+**Decided 2026-11-23:** windows are 70/90/120 **lengths**; **20% band** is the active turning definition (tuning parked in `backlog.md`).
+**Revised 2026-11-24:** pivot scale = **R 34/45/55 → windows 69/91/111, all targets** (91 confirmed); store rebuilt. 70/90/120 remain forward horizons.
+1. Barrier frontier ladder — *start point; side prior = upper/MFE, confirm/deny in WI-13.*
+2. Purge/embargo — *closed 2026-11-24: 120/120.*
+3. Target A pivot scale — *closed 2026-11-24: R=34/45/55, built.*
+4. Gating targets — *closed 2026-11-24: **A+B+C co-equal (D9 restored)**; gated BH family ≈ 2 × 3 × N_f ≤ ~1,800 tests; Target A gating requires the event-based `t1` purge.*

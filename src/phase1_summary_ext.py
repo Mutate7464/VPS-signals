@@ -13,15 +13,18 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
+import yaml
+
 ROOT = os.path.expanduser("~/projects/OHLCVchecker")
 SRC = f"{ROOT}/data/processed/excursions_ext.parquet"
-HZS = [3, 5, 8, 13, 21, 34, 55, 89, 144, 250]
+CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
+HZS = list(CFG.get("target_eda", {}).get("horizons_bars") or [3, 5, 8, 13, 21, 34, 55, 89, 144, 233])
 KEYS = [(m, H) for m in ("USD", "CAD") for H in HZS]
 THR = [1.0, 1.5, 2.0, 3.0]
 
 acc = {(m, H): {"mfe_atr": [], "mae_atr": []} for (m, H) in KEYS}
 samp = {(m, H): {c: [] for c in ["mfe_pct", "mae_pct", "ret_pct", "dur_peak",
-        "dur_bottom", "vel_pct_bar", "vel_atr_bar", "dd_before_peak_atr",
+        "dur_bottom", "vel_pct_net", "vel_atr_net", "vel_pct", "vel_atr", "dd_before_peak_atr",
         "path_eff", "piv_hi_win", "piv_lo_win", "piv_hi_conf_win",
         "piv_lo_conf_win"]} for (m, H) in KEYS}
 rsamp = {("vol", m, H, r): [] for m in ("USD", "CAD") for H in (5, 21) for r in (0, 1, 2)}
@@ -32,7 +35,7 @@ pf = pq.ParquetFile(SRC)
 CAP = 200_000
 for batch in pf.iter_batches(batch_size=1_000_000, columns=[
         "market", "H", "mfe_atr", "mae_atr", "mfe_pct", "mae_pct", "ret_pct",
-        "dur_peak", "dur_bottom", "vel_pct_bar", "vel_atr_bar",
+        "dur_peak", "dur_bottom", "vel_pct_net", "vel_atr_net", "vel_pct", "vel_atr",
         "dd_before_peak_atr", "path_eff", "piv_hi_win", "piv_lo_win",
         "piv_hi_conf_win", "piv_lo_conf_win", "vol_reg", "trd_reg"]):
     b = batch.to_pandas()
@@ -74,7 +77,7 @@ for (m, H) in KEYS:
             r[f"{nm}_{lab}"] = float(np.quantile(a, q))
     for c, nm in [("mfe_pct", "mfe_pct"), ("mae_pct", "mae_pct"), ("ret_pct", "ret"),
                   ("dur_peak", "dur_peak"), ("dur_bottom", "dur_bottom"),
-                  ("vel_pct_bar", "vel_pct_bar"), ("vel_atr_bar", "vel_atr_bar"),
+                  ("vel_pct_net", "vel_pct_net"), ("vel_atr_net", "vel_atr_net"), ("vel_pct", "vel_pct"), ("vel_atr", "vel_atr"),
                   ("dd_before_peak_atr", "dd_peak"), ("path_eff", "eff")]:
         a = s[c]
         r[f"{nm}_med"] = float(np.nanmedian(a)) if len(a) else np.nan
