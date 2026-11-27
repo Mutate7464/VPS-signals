@@ -163,3 +163,25 @@ ml_stack_2026_11_26:
   smoke_fit: "lightgbm, xgboost, catboost, torch all fit/forward OK on 2 threads (system libgomp.so.1 present, no LD_LIBRARY_PATH needed)"
   not_installed: "statsmodels (not in plan families)"
   no_manifest: "no pyproject.toml; this record is the only manifest"
+
+# 2026-11-26 (human: "confirm definition of usage edge"). Stage definition, not a trading rule.
+phase2_edge_definition_2026_11_26:
+  stage: "statistical association with the target (correlation), NOT tradability"
+  impact_rule: "feature survives the C-family gate in >=1 of 12 cells: BH q=0.10, |mean IC| > per-fold noise ceiling, sign stable >=2 of 3 thirds, >=7/10 purged folds"
+  finding: "91/92 kept and 83/83 pruned features pass in >=1 cell. The gate does not separate real from random at N~4.4M rows; size of effect is the discriminator"
+  not_measured_here: "precision@K, lift, costs, fills, capacity. Deferred to Phase 3 (ML)"
+  artifacts: "data/processed/interim/impact_table.csv, data/processed/interim/redundancy_pairs.csv, reports/viz/phase_2_redundancy_review.html"
+  pending_default: "0.90-0.95 pruned features (48): stay pending; default = keep kept partner, do not drop"
+
+phase2_split_scan_2026_11_26:
+  scan: "scripts/split_scan_lowthr.py: |ret|>=20%, integer k:1 / 1:k (k>=2), tolerance 1%, reversal within 10 bars excluded"
+  output: "config/quarantine_scan_2026_11_26.csv (201 tier1 integer moves; 114 reversing bad-print pattern; 87 quarantine candidates across 28 tickers)"
+  status: "NOT applied to config/quarantine.yaml. Awaiting human decision. Default = quarantine the 87 candidates"
+  survivorship: "out of scope per human 2026-11-26"
+
+# 2026-11-27 (human: "proceed with prun recommendations", "remove/isolate split contamination")
+phase2_decisions_2026_11_27:
+  redundancy_recommendation: "APPLIED: 47 pruned 0.90-0.95 features -> confirm_exclude (kept partner stays; excluded from screen/model; columns retained in features.parquet). cmf_144 stays pending (no-edge, not redundancy). Source: config/screen_manual_review.yaml"
+  split_contamination: "ISOLATE, not rewrite. src/quarantine.py exclusion_mask(): per quarantined split bar i, exclude the bar, feature rows t in [i, i+233], label rows t in [i-120, i). Mask: data/processed/quarantine/features_exclusion_mask.parquet (build: scripts/build_quarantine_mask.py)"
+  split_contamination_counts: "97 events / 34 symbols; 82 exact bar match, 15 unmatched (zero-volume raw bars absent from features store; mapped to next feature row, conservative). 15,211 of 4,443,416 feature rows excluded (0.342%)"
+  split_contamination_gate: "Mandatory: any Phase 3+ fit must apply training_rows(df, mask) before training. Tests: tests/test_quarantine.py"
