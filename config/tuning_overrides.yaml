@@ -67,7 +67,7 @@ phase2_plan_defaults:
   label_location: "lbl_* columns inside features.parquet, excluded by allow-list"
   zone_prox_pct: "excluded as feature (label-derived)"
   vol_trd_regime: "recomputed trailing; stored full-sample columns not used as features"
-  cross_section: "one cross-section per date over available symbols; per-market IC as context"
+  cross_section: "one cross-section per date over available symbols; per-market IC as context (SUPERSEDED 2026-11-27: separate models per market, see phase2_rebuild_2026_11_27)"
   survivorship_split_div: "unchecked; flagged in report + backlog"
 
 models:
@@ -181,7 +181,47 @@ phase2_split_scan_2026_11_26:
 
 # 2026-11-27 (human: "proceed with prun recommendations", "remove/isolate split contamination")
 phase2_decisions_2026_11_27:
-  redundancy_recommendation: "APPLIED: 47 pruned 0.90-0.95 features -> confirm_exclude (kept partner stays; excluded from screen/model; columns retained in features.parquet). cmf_144 stays pending (no-edge, not redundancy). Source: config/screen_manual_review.yaml"
+  redundancy_recommendation: "APPLIED: 47 pruned 0.90-0.95 features -> confirm_exclude (kept partner stays; excluded from screen/model; not in the ratified features.parquet store; candidate column kept in interim/features). cmf_144 stays pending (no-edge, not redundancy). Source: config/screen_manual_review.yaml"
   split_contamination: "ISOLATE, not rewrite. src/quarantine.py exclusion_mask(): per quarantined split bar i, exclude the bar, feature rows t in [i, i+233], label rows t in [i-120, i). Mask: data/processed/quarantine/features_exclusion_mask.parquet (build: scripts/build_quarantine_mask.py)"
   split_contamination_counts: "97 events / 34 symbols; 82 exact bar match, 15 unmatched (zero-volume raw bars absent from features store; mapped to next feature row, conservative). 15,211 of 4,443,416 feature rows excluded (0.342%)"
   split_contamination_gate: "Mandatory: any Phase 3+ fit must apply training_rows(df, mask) before training. Tests: tests/test_quarantine.py"
+
+# 2026-11-27 (human: "expand on open items using SCQA"; "why is 144 pending ... remove if redundant or better feature, otherwise remain"; "reconcile the ticker difference")
+# Full SCQA: reports/02_open_items_scqa_2026_11_27.md. Evidence: reports/02_jump_universe_reconcile.csv, reports/02_dual_listing_check.csv
+phase2_reconcile_2026_11_27:
+  cmf_144: "REMAIN (rule: remove only if redundant or superseded). Not redundant, no better feature. Fails C gate 0/12 (best |IC| 0.0097). Set learn_include: kept in ML sensitivity run. Reversible to confirm_exclude."
+  universe: "1,184 (market,ticker) raw = processed; 1,174 in features.parquet. 10 excluded: < 250 bars (settings min_history_bars). 1,091 unique tickers; 93 dual-listed (CAD+USD). Universe = 1,174 (market,ticker)."
+  special_bars_gt50: "658 bars / 163 (market,ticker) / 159 unique tickers on features ret1 (adopted). 637 (survivorship check) NOT reproducible: retired."
+  ret1_across_ok_false: "FIXED 2026-11-27 (phase2_rebuild_2026_11_27). Was: features.parquet excludes ok=False bars (7,349 in 7 symbols sampled), so ret1 after a removed bar spanned multiple sessions. 100 of 658 jumps affected."
+  dual_listings: "DECIDED 2026-11-27 (phase2_rebuild_2026_11_27): keep both listings; separate models per market. Was: 78 pairs same-security (corr > 0.9); 14 pairs different securities (corr < 0.5); median CAD/USD price ratio 0.01-19, unexplained."
+
+# 2026-11-27 (human: "rebuild features before next phase"; "keep listing in both, will be creating separate models for each market")
+phase2_rebuild_2026_11_27:
+  ret1_fix: "APPLIED. One-step quantities (ret1, prior close in TR/ATR/gap/Yang-Zhang/natr/vol_reg, RSI diff, MFI prior typical price) use the raw previous session incl. ok=False bars (src/phase2_features.kept_with_prev). Window statistics unchanged (kept rows). Kept row set unchanged (4,443,416 rows)."
+  store_membership: "features.parquet holds exactly the ratified kept set: interim/prune_v2.json, 92 features (compaction default; --greedy is diagnostic only). The pre-rebuild store held 98 (9 pruned-pending extras, incl. rvol_55_rk55 which was dropped 2026-11-26) and lacked 3 ratified features (ema_ratio_233, rsi_55, rvol_144). Corrects the earlier wording that pruned columns were retained in the store: only 9 of the 48 pruned at 0.90-0.95 were, and 0 of the 35 at >= 0.95."
+  verify: "scripts/verify_features_rebuild.py: keys identical to archive; ret1 vs raw max abs err 2.4e-7; |ret1|>0.5 on kept rows 643 (archive 658); store feature columns = ratified 92. pytest 43 passed, 2 skipped."
+  archive: "pre-fix interim features, features.parquet, interim meta: data/processed/archive/rebuild_pre_ret1_fix_2026_11_27/"
+  dual_listings: "DECIDED (human 2026-11-27): keep both listings. No dedupe. Separate models per market (USD, CAD)."
+  cross_section: "per-market: one cross-section per date within each market model. Supersedes phase2_plan_defaults.cross_section."
+  screen_status: "RERUN 2026-11-28 on the rebuilt store: phase2_screen_v2 (kept) + --set dropped + fwd pers/sign (±volctrl) all rc=0; gate-integrity mutant survives 10/10."
+
+# Phase 3 decisions 2026-11-28 (human, in chat). Probe detail: reports/03_model_exploration.md.
+phase3_decisions_2026_11_28:
+  k_scope: "300/yr TOTAL = 200 CAD + 100 USD. Per-market allocation; supersedes phase2_k_scope.per_year for Phase 3 (the per-market split makes a single global K undefined)."
+  volatility_control: "RUN the volatility-bucket control on the passing cell (CAD/logistic/shortlist11) BEFORE declaring C H90 U5 exhausted (option A)."
+  model_suite: "FULL multi-family suite approved (linear/regularized + XGBoost + LightGBM + CatBoost + sequence models + regime/similarity)."
+  gate2_status: "OPEN — probe verdict CONDITIONAL / borderline NO-GO (AUC ~0.50; GBDT not robust)."
+  probe_artifacts: "reports/03_probe_H90U5_{shortlist,all92}.csv, reports/viz/phase_3_model_compare.html"
+
+
+# Gate 2 (Phase 3) CLOSED 2026-12-03 by human instruction ("close phase 3 gate, restart at phase 2").
+# Closure records the verdict in reports/03_model_exploration.md; it does NOT promote any cell.
+phase3_gate2_close:
+  closed_utc: "2026-12-03"
+  verdict: "No cell promoted to production. Two CAD candidates carried to backlog as UNCONFIRMED: lbl_o_hit_70_12 (primary) and lbl_o_hit_90_12 (secondary). Both need mutant check, multiple-comparisons rule and holdout/forward confirmation before any use."
+  usd_cells: "NO-GO on current evidence (AUC < 0.58 on all but one CatBoost row; family consistency weak)."
+  h90_u5_raw: "NO-GO. Volatility proxy: raw lift 1.334 falls to 1.112 (CI includes 1.0) under volatility control."
+  sequence_models: "Not run. Not part of this closure."
+  shap: "Not installed. Native gain importance used as driver proxy."
+  open_items_moved_to: "backlog.md section 'Phase 3 — parked at gate close 2026-12-03'"
+  commit: "phase-3: close gate 2 (tabular suite, candidates parked)"

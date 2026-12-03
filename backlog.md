@@ -43,3 +43,20 @@ Deferred / tuning items. None block the current gate; picked up when relevant.
 - **Special-bar count** — the 637 in `reports/02_survivorship_check.md` is not reproduced. Current rule gives 658 bars / 163 symbols on both store and screen (`reports/02_special_bar_reconcile.md`). Source of 637 unknown.
 - **Volatility-scale effect** — the top B features are volatility measures (yz_8, natr_34, natr_3), as in the C cells. ATR-normalised labels can make these look predictive mechanically. Needs a control check (ATR-scale-matched or rank-within-volatility-bucket) before reading it as edge.
 - **`vol_reg`, `trd_reg`** — full-sample regime columns still in features.parquet, not kept. Drop on the next rebuild.
+
+## Phase 2 — parked 2026-11-27 (from ticker reconciliation; SCQA in reports/02_open_items_scqa_2026_11_27.md)
+- **[FIXED 2026-11-27] `ret1` spans removed bars (defect).** Rebuilt: one-step quantities use the raw previous session (src/phase2_features.kept_with_prev). See config phase2_rebuild_2026_11_27.
+- (superseded, kept for record) `ret1` original note: features.parquet drops `ok=False` bars (7,349 in 7 sampled symbols), so `ret1` on the row after a removed bar is a multi-session return. 100 of 658 jumps affected. Count of affected rows across all ret-based features not yet measured. Fix: compute `ret1` on raw bars before filtering, or mask rows whose prior raw bar is ok=False. Touches the feature build; needs a rebuild and re-gate.
+- **[DECIDED 2026-11-27] Dual-listed tickers (93).** Keep both listings; separate models per market. No dedupe.
+- (superseded, kept for record) dual-listing note: 78 are the same security by return correlation > 0.9 (double-count in the per-date cross-section). 14 are different securities sharing a ticker (corr < 0.5). Median CAD/USD price ratio 0.01–19, unexplained. Options: (a) keep both, dedupe the 78; (b) keep USD only for the 78 and key the 14 collisions separately. Default: keep both.
+- **[MEDIUM] 637 special-bar figure** — retired; not reproducible from any tested rule. Use 658 (features ret1).
+
+
+## Phase 3 — parked at gate close 2026-12-03 (Gate 2 closed by human; verdict in reports/03_model_exploration.md)
+- **[OPEN, required before any use] Mutant check on `lbl_o_hit_70_12` CAD and `lbl_o_hit_90_12` CAD.** A `mut_y_*` label-copy must score lift ≈ 1 under the suite. Not run.
+- **[OPEN] Multiple-comparisons rule.** 144 comparisons per arm; 68 controlled rows pass the CI clause. Choose Bonferroni or a holdout set fixed before selection.
+- **[OPEN] Holdout / forward confirmation** for `lbl_o_hit_70_12` CAD (controlled-arm CI lower bound 1.9 on linear/CatBoost). Required before GO.
+- **[OPEN] AUC threshold for the go-criterion** (proposed ≥ 0.58, not ratified).
+- **[OPEN] Sequence models (1D-CNN/TCN/GRU)** — not run. Recommendation: skip unless a candidate survives the mutant and holdout.
+- **[OPEN] SHAP** not installed; gain importance used as proxy.
+- **[NOTE] Probe LightGBM on 11 features** stopped after 1–13 trees in early probes; the suite uses fixed budgets. Treat GBDT instability as open until a robustness check is run.
