@@ -1,0 +1,25 @@
+{
+  "market": "CAD",
+  "n_windows": 10,
+  "majority_threshold": 6,
+  "triggers": {
+    "1_class_share_above_80pct": false,
+    "2_majority_survivors_fail_year_test": true,
+    "3_majority_windows_below_30_events_per_year": false,
+    "4_majority_windows_pre_filter_median_below_0.5atr": false,
+    "5_zero_windows_survive": false
+  },
+  "fired": [
+    "2_majority_survivors_fail_year_test"
+  ],
+  "verdict": "STOP",
+  "stop_summary": "2_majority_survivors_fail_year_test",
+  "counts": {
+    "surviving": 3,
+    "year_test_fail": 7,
+    "below_30_events_per_year": 0,
+    "pre_filter_median_below_0.5atr": 0,
+    "class_n": 643878,
+    "max_class_share": 0.6581184634356197
+  }
+}
