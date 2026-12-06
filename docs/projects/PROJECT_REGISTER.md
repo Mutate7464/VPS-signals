@@ -129,3 +129,18 @@ OHLCVchecker:
 - Git state checked with `git log` and `git status` on both repos, 2026-12-06.
 - Decisions and issues taken from BOARD, PM_LOG, RISKS, tuning_overrides.yaml, backlog.md and the 12-04 issues file. Not every report was read in full.
 - Not verified: WI-108..110 card locations; whether 637/658 special-bar gap was resolved elsewhere; OHLCV remote absence (inferred from empty `git remote -v`).
+
+---
+
+## 9. Status after consolidation (2026-12-06)
+
+Supersedes §1, §2 and §5 above where they conflict.
+
+- **Layout:** one git repo, `~/projects/signals` (origin: GitHub `Mutate7464/VPS-signals`). OHLCVchecker is merged into it as `ohlcvchecker/` with full history (16 commits). `~/projects/OHLCVchecker` is a symlink to `signals/ohlcvchecker` as a fallback for old paths.
+- **Commits made locally, not pushed:** signals `c3`–`c5` (config, reports, src/docs), `c1`–`c2` (ignores, holdings untrack, docs), merge `00cc976`. OHLCV `c9daa52` (ignores, catboost removal), `ecf6095` (docs/runs), `1e5bcb6` (reports), `a22f1dd` (code and config).
+- **Push blocked:** GitHub rejects the local key (`ssh-keygen -lf` fingerprint `SHA256:63dKMOtW…`). The public key is not registered on the account, or is on the wrong account. Action: add `~/.ssh/id_ed25519_github.pub` under GitHub Settings → SSH keys, then `git push origin main` in `~/projects/signals`.
+- **Deleted (regenerable):** the 40 GB cold archive; signals and OHLCV parquet, npz, pkl, gz and jsonl outputs; `features_*.parquet`; run logs (non-md); caches; catboost_info; P2-ML pick JSON and evidence payload. Tracked deletions are recoverable from git history.
+- **Kept:** all WI cards, handovers, runs, reports in md and small csv/json, configs, code, viz HTML, raw IBKR bars (`signals/data/raw_ohlcv`, 178 MB), canonical OHLCV store (`ohlcvchecker/data/processed/market=*`).
+- **Personal data:** `IBKRDownload/OldList/holdings.csv` is untracked (file kept locally). It still exists in git history. Removing it from history needs a history rewrite and force push, which is a separate decision.
+- **Not verified:** the screener needs `data/features/features_*.parquet`, which were deleted. It will fail until features are rebuilt. The feature-builder script is not confirmed (see PROCESS.md §2).
+- **References updated:** ohlcv-reports service unit (restarted, HTTP 200 on localhost:8899); Hermes cron jobs, config and skills now point to `signals/ohlcvchecker`.
