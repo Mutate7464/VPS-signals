@@ -39,3 +39,10 @@ Across the Fibonacci horizons in `targets.horizons_bars` (3–233 bars), per mar
 - Early stopping with no signal stops after a few trees. That means no convergence, not a result. Use a fixed budget per config and report the chosen iteration count.
 - Interpretable baseline first. A complex model enters the shortlist only if it beats the baseline.
 - Return report paths and key numbers only.
+
+## Precision@K pitfalls (Phase 3, learned 2026-11-28)
+- The random-ranking baseline must be random scores, never a constant: `argpartition` on a constant picks an arbitrary tied block, so baseline prec@K read 0.62 against a 0.36 base rate. Use `rng.random(n)`.
+- Report AUC beside every prec@K lift. prec@K above base rate with pooled AUC ~= 0.50 means only the extreme tail is lifted, not ranking skill — do not read it as an edge.
+- Test robustness before believing a GBDT lift: prec@K moved 1.27 -> 1.06 on changing only `max_bin`/`force_row_wise`. A number that moves that much is an artefact; a `best_iter` of 1-3 is no convergence, not a result.
+- Memory: a 92-feature LightGBM on ~2.5M train rows OOM-kills the 8 GB / no-swap host. Cap training rows per fold (seeded row subsample within train) or cut `max_bin`; the 11-feature set is safe.
+- K scope is ambiguous once models are per-market: K=200/yr fixed pre-split gives 200/yr *per market* (~400 combined). Surface it as a decision; do not silently pool.
