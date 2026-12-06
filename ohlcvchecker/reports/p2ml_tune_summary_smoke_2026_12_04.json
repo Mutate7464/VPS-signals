@@ -1,0 +1,326 @@
+{
+ "source": "/home/yycuser/.hermes/cache/scratch/p2ml_smoke.jsonl",
+ "generated": "2026_12_04",
+ "groups": [
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "lgb_huber_vnr",
+   "metric": "mean_daily_ic",
+   "configs": [
+    {
+     "config": {
+      "fixed": true
+     },
+     "val": {
+      "mean_daily_ic": 0.09882660327590406,
+      "n_days": 131,
+      "pooled_spearman": 0.07488701977370636
+     },
+     "test": {
+      "mean_daily_ic": 0.17921632072186555,
+      "n_days": 251,
+      "pooled_spearman": 0.14429335895867929
+     },
+     "selected": true
+    }
+   ]
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "lgb_tb",
+   "metric": "logloss",
+   "configs": [
+    {
+     "config": {
+      "num_leaves": 15,
+      "min_child_samples": 2000,
+      "reg_lambda": 1.0
+     },
+     "val": {
+      "logloss": 1.0037573744588124,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 15,
+      "min_child_samples": 2000,
+      "reg_lambda": 10.0
+     },
+     "val": {
+      "logloss": 1.0041742489431564,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 63,
+      "min_child_samples": 2000,
+      "reg_lambda": 1.0
+     },
+     "val": {
+      "logloss": 1.0060980485878175,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 63,
+      "min_child_samples": 2000,
+      "reg_lambda": 10.0
+     },
+     "val": {
+      "logloss": 1.0057846236906145,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 15,
+      "min_child_samples": 500,
+      "reg_lambda": 1.0
+     },
+     "val": {
+      "logloss": 1.002635123795882,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 15,
+      "min_child_samples": 500,
+      "reg_lambda": 10.0
+     },
+     "val": {
+      "logloss": 1.002198829095671,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": {
+      "logloss": 0.9413322895247199,
+      "prior_logloss": 0.9750939821443283,
+      "accuracy": 0.518508950944176,
+      "majority_acc": 0.5375345509028442,
+      "ovr_auc_macro": 0.6069548188303227,
+      "class_balance_test": [
+       0.3277,
+       0.1347,
+       0.5375
+      ]
+     },
+     "selected": true
+    },
+    {
+     "config": {
+      "num_leaves": 63,
+      "min_child_samples": 500,
+      "reg_lambda": 1.0
+     },
+     "val": {
+      "logloss": 1.0059958199357828,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "num_leaves": 63,
+      "min_child_samples": 500,
+      "reg_lambda": 10.0
+     },
+     "val": {
+      "logloss": 1.00616352388567,
+      "prior_logloss": 1.0513780168685793
+     },
+     "test": null,
+     "selected": false
+    }
+   ]
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "ridge_vnr",
+   "metric": "mean_daily_ic",
+   "configs": [
+    {
+     "config": {
+      "alpha": 0.1
+     },
+     "val": {
+      "mean_daily_ic": -0.013892436853177013,
+      "n_days": 131,
+      "pooled_spearman": -0.0975866332229874
+     },
+     "test": {
+      "mean_daily_ic": 0.09213558405875451,
+      "n_days": 251,
+      "pooled_spearman": 0.026782712842057816
+     },
+     "selected": true
+    },
+    {
+     "config": {
+      "alpha": 1.0
+     },
+     "val": {
+      "mean_daily_ic": -0.015124377496783104,
+      "n_days": 131,
+      "pooled_spearman": -0.09803164207490421
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "alpha": 10.0
+     },
+     "val": {
+      "mean_daily_ic": -0.01593877499050563,
+      "n_days": 131,
+      "pooled_spearman": -0.09828722740668236
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "alpha": 100.0
+     },
+     "val": {
+      "mean_daily_ic": -0.016051854742029307,
+      "n_days": 131,
+      "pooled_spearman": -0.09830801526529429
+     },
+     "test": null,
+     "selected": false
+    }
+   ]
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "xgb_rvol",
+   "metric": "pr_auc",
+   "configs": [
+    {
+     "config": {
+      "max_depth": 3
+     },
+     "val": {
+      "pr_auc": 0.2160169855052646,
+      "auc": 0.8220564702507721
+     },
+     "test": {
+      "pr_auc": 0.31736914388686643,
+      "auc": 0.7994601028155162,
+      "logloss": 0.2225658893585205,
+      "prior_logloss": 0.26942737823540963,
+      "test_rate": 0.07608948360931002,
+      "train_rate": 0.082915,
+      "top_decile_precision": 0.3150348747093774,
+      "top_decile_lift": 4.140320840222274
+     },
+     "selected": true
+    },
+    {
+     "config": {
+      "max_depth": 5
+     },
+     "val": {
+      "pr_auc": 0.20992860415297468,
+      "auc": 0.8231465021680162
+     },
+     "test": null,
+     "selected": false
+    }
+   ]
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "xgb_volreg",
+   "metric": "pr_auc",
+   "configs": [
+    {
+     "config": {
+      "max_depth": 3
+     },
+     "val": {
+      "pr_auc": 0.6130228917970577,
+      "auc": 0.7173343448231885
+     },
+     "test": null,
+     "selected": false
+    },
+    {
+     "config": {
+      "max_depth": 5
+     },
+     "val": {
+      "pr_auc": 0.6152836772427132,
+      "auc": 0.7193192895648131
+     },
+     "test": {
+      "pr_auc": 0.5502503247306282,
+      "auc": 0.6817961644647104,
+      "logloss": 0.6261389255523682,
+      "prior_logloss": 0.667136561200547,
+      "test_rate": 0.3838573015421973,
+      "train_rate": 0.36008,
+      "top_decile_precision": 0.6462154482045983,
+      "top_decile_lift": 1.6834783280358157
+     },
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "control_ridge_mutant",
+   "config": {
+    "alpha": 1.0
+   },
+   "val": {
+    "mean_daily_ic": 0.9995769780653938,
+    "n_days": 131,
+    "pooled_spearman": 0.9997189121039644
+   }
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "family": "control_ridge_shuffled",
+   "config": {
+    "alpha": 1.0
+   },
+   "val": {
+    "mean_daily_ic": -0.008307744915347715,
+    "n_days": 131,
+    "pooled_spearman": 0.01146066287743674
+   }
+  }
+ ]
+}

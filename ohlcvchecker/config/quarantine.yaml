@@ -1,0 +1,493 @@
+# Training quarantine (data issues). Read by any model/feature loader before fitting.
+'# note': Rows to remove from training (features and labels). Built 2026-11-25 by scripts/split_ratio_audit.py.
+status: 'tier1 approved for removal by human 2026-11-25 (''plot ratio need fix''); tier2 (167 small-integer ratios) NOT removed; CONFIRMED KEEP by human 2026-11-26; scan 2026-11-26: 87 integer-ratio events
+  added to remove_rows by human decision (''quarantine the 87'')'
+rule: tier1 = integer k:1 / 1:k (k>=2), or fraction with a term >=10 (10/3, 3/10); tolerance 3% on close/prev_close
+remove_rows:
+- market: CAD
+  ticker: DLCG
+  date: '2008-12-24'
+  ratio: 0.081481
+  rule: 12:1 split
+- market: USD
+  ticker: NWG
+  date: '2009-01-20'
+  ratio: 0.306918
+  rule: 3/10 ratio
+- market: CAD
+  ticker: ELE
+  date: '2009-04-02'
+  ratio: 3.333334
+  rule: 10/3 ratio
+- market: CAD
+  ticker: SDE
+  date: '2014-10-20'
+  ratio: 0.147061
+  rule: 7:1 split
+- market: USD
+  ticker: ICL
+  date: '2015-04-10'
+  ratio: 0.138942
+  rule: 7:1 split
+- market: USD
+  ticker: ICL
+  date: '2016-04-01'
+  ratio: 0.056351
+  rule: 18:1 split
+- market: USD
+  ticker: MTCH
+  date: '2020-07-02'
+  ratio: 0.305875
+  rule: 3/10 ratio
+- market: CAD
+  ticker: SCR
+  date: '2023-10-05'
+  ratio: 15.44593
+  rule: 1:15 reverse
+- market: USD
+  ticker: BMNR
+  date: '2025-06-30'
+  ratio: 7.957828
+  rule: 1:8 reverse
+- market: CAD
+  ticker: RFA
+  date: '2026-02-04'
+  ratio: 3.373077
+  rule: 10/3 ratio
+- market: CAD
+  ticker: AFM
+  date: '2009-12-10'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: CRON
+  date: '2014-12-02'
+  ratio: 10.0
+  rule: 1:10 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: DSV
+  date: '2009-01-07'
+  ratio: 0.333333
+  rule: 3:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: DSV
+  date: '2009-01-08'
+  ratio: 4.0
+  rule: 1:4 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: DSV
+  date: '2009-04-23'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: DSV
+  date: '2009-12-04'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ECOR
+  date: '2015-02-19'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ECOR
+  date: '2016-08-03'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ECOR
+  date: '2018-01-31'
+  ratio: 0.503209
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2019-10-23'
+  ratio: 0.500012
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2019-12-17'
+  ratio: 0.500012
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2020-01-31'
+  ratio: 0.500012
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2020-03-13'
+  ratio: 2.999952
+  rule: 1:3 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2020-05-05'
+  ratio: 0.034483
+  rule: 29:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2020-05-06'
+  ratio: 18.999663
+  rule: 1:19 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ELE
+  date: '2020-06-29'
+  ratio: 4.999904
+  rule: 1:5 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: ESI
+  date: '2020-03-09'
+  ratio: 0.503226
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: HME
+  date: '2009-04-22'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: HSLV
+  date: '2023-08-18'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: HSLV
+  date: '2023-10-03'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: PIF
+  date: '2014-09-29'
+  ratio: 1.999962
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: PIF
+  date: '2014-12-09'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: PIF
+  date: '2015-01-07'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: PIF
+  date: '2015-05-14'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: PMET
+  date: '2020-03-17'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2008-09-16'
+  ratio: 1.999445
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2008-10-01'
+  ratio: 6.99889
+  rule: 1:7 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2008-12-23'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2009-02-23'
+  ratio: 3.0
+  rule: 1:3 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2009-09-01'
+  ratio: 3.0
+  rule: 1:3 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2010-04-01'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2010-11-25'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2011-01-24'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-03-11'
+  ratio: 0.333333
+  rule: 3:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-07-08'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-09-02'
+  ratio: 0.25
+  rule: 4:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-09-08'
+  ratio: 10.000001
+  rule: 1:10 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-11-09'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2015-12-24'
+  ratio: 3.0
+  rule: 1:3 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2016-02-04'
+  ratio: 0.1
+  rule: 10:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2016-04-04'
+  ratio: 9.000001
+  rule: 1:9 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2016-05-02'
+  ratio: 0.111111
+  rule: 9:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2016-07-04'
+  ratio: 0.125
+  rule: 8:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: RIO
+  date: '2016-08-17'
+  ratio: 6.0
+  rule: 1:6 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-02-25'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-02-27'
+  ratio: 3.0
+  rule: 1:3 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-05-27'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-06-18'
+  ratio: 4.0
+  rule: 1:4 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-07-17'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-10-15'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2015-11-16'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-03-15'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-06-17'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-08-12'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-10-13'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-12-21'
+  ratio: 0.12497
+  rule: 8:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2016-12-28'
+  ratio: 12.002882
+  rule: 1:12 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2019-07-05'
+  ratio: 0.49976
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SDE
+  date: '2019-11-21'
+  ratio: 2.000961
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SKE
+  date: '2009-01-05'
+  ratio: 5.0
+  rule: 1:5 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SKE
+  date: '2012-06-05'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SVI
+  date: '2009-01-05'
+  ratio: 2.010417
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: SXGC
+  date: '2008-10-09'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: TNZ
+  date: '2009-08-12'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: TNZ
+  date: '2013-01-22'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: WCP
+  date: '2009-06-26'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: WELL
+  date: '2014-12-09'
+  ratio: 0.142857
+  rule: 7:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: CAD
+  ticker: WELL
+  date: '2014-12-11'
+  ratio: 4.0
+  rule: 1:4 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: AUGO
+  date: '2017-01-06'
+  ratio: 0.100074
+  rule: 10:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2012-08-28'
+  ratio: 0.500001
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2012-09-19'
+  ratio: 0.5
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2012-11-01'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2012-12-27'
+  ratio: 0.333334
+  rule: 3:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2013-01-31'
+  ratio: 0.2
+  rule: 5:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2013-05-28'
+  ratio: 0.125
+  rule: 8:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2014-04-23'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2014-04-29'
+  ratio: 2.0
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: BMNR
+  date: '2021-04-30'
+  ratio: 0.332226
+  rule: 3:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: CMCSA
+  date: '2017-02-21'
+  ratio: 2.012223
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: CORT
+  date: '2014-05-07'
+  ratio: 0.495025
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: CORT
+  date: '2025-12-31'
+  ratio: 0.495762
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: FTNT
+  date: '2014-01-13'
+  ratio: 4.01636
+  rule: 1:4 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: GOOG
+  date: '2014-04-03'
+  ratio: 2.009661
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: HALO
+  date: '2012-08-02'
+  ratio: 0.502336
+  rule: 2:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: ORKA
+  date: '2019-05-01'
+  ratio: 1.98643
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: SHC
+  date: '2023-01-10'
+  ratio: 1.996528
+  rule: 1:2 reverse (scan 2026-11-26 |ret|>=20%, no reversal)
+- market: USD
+  ticker: VFC
+  date: '2013-12-23'
+  ratio: 0.248017
+  rule: 4:1 split (scan 2026-11-26 |ret|>=20%, no reversal)
+n_tier1: 10
+n_scan_2026_11_26: 87

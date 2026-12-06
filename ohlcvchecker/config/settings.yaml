@@ -1,0 +1,73 @@
+# OHLCVchecker settings — all phase scripts read this file.
+paths:
+  raw_data_dir: ~/projects/signals/data/raw_ohlcv   # READ-ONLY
+  processed_dir: ~/projects/OHLCVchecker/data/processed
+  reports_dir: ~/projects/OHLCVchecker/reports
+  viz_dir: ~/projects/OHLCVchecker/reports/viz
+  src_dir: ~/projects/OHLCVchecker/src
+  logs_dir: ~/projects/OHLCVchecker/logs
+
+data:
+  markets: [CAD, USD]
+  processed_format: parquet_dataset   # partitioned by market=, zstd
+  min_history_bars: 250               # drop tickers with less from EDA/modeling
+  min_median_dollar_volume: 0.0       # Gate 1 decision: NO floor in Phase 2; revisit at Phase 3
+
+compute:
+  n_jobs: 2                           # hard rule on this host
+  dtype: float32
+  checkpoint_every: 100               # symbols between checkpoint writes
+
+target_eda:                           # Phase 1
+  horizons_bars: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]   # Fibonacci forward horizons; 233 replaced 250 (2026-11-22)
+  pivot_R: [3, 5, 8, 13, 21, 34, 45, 55, 89, 144, 233]   # L=R pivot windows; confirmation at i+R. 2026-11-24: Phase-2 label scales = 34/45/55 (pivot windows 69/91/111, "all targets"); R=35/60 withdrawn. Only R=45 is NEW — R=34 (69) and R=55 (111) already in the store.
+  mwf_alignment: analyze              # 'analyze' = report MWF vs non-MWF entry-day stats; not enforced
+  quantile_bands: [0.50, 0.75]        # middle 50% / 75% vs outer tails
+  tail_quantiles: [0.05, 0.95]        # edge definition for tails
+  atr_period: 14
+  gap_atr_threshold: 0.5               # gap_day=1 if |Open-PrevClose|/ATR14 > this
+  rvol_hi_threshold: 1.5               # rvol_hi=1 if rvol20 >= this
+  zone_R: 3                            # pivot R used for zone/zone_prox_pct
+  zone_band_pct: 0.20                  # ACTIVE turning band (Phase-2 focus, 2026-11-23). Phase-1 store still carries 0.05 labels; band tuning -> backlog.md
+  zone_trail_bars: 20                  # trailing range window for zone_prox_pct
+
+modeling:                             # Phase 2+ (provisional)
+  purge_bars: 120                     # Q2 CONFIRMED 2026-11-24: >= max window in use (H=120)
+  embargo_bars: 120
+  split_by: year                      # year-by-year OOS stability
+  labels:                             # Gate 1 decision: compute ALL THREE, compare in Phase 3
+    barrier_atr: 1.5                  # label A: triple-barrier ±ATR, time barrier at H
+    horizon_bars: 10
+    tail_atr: 3.0                     # label B: 1 if mfe_atr >= tail_atr within H=5
+    tail_horizon_bars: 5
+    velocity_horizon_bars: 10         # label C: continuous velocity
+  plotly_js: cdn                      # Gate 1 decision
+
+# P2-ML (Phase 2 restart, 2026-12-03). Human rulings: horizons N = 70/90/120 trading bars; smoke test first; 8 GB check.
+# Defaults marked DEFAULT are my choices, not ratified; revise in config/tuning_overrides.yaml if needed.
+phase2_ml:
+  horizons: [70, 90, 120]          # ratified 2026-12-03 (trading bars). purge_bars (120) >= max horizon.
+  quantile_split: [0.30, 0.70]     # DEFAULT: 30/40/30 cross-sectional buckets (+1 top / 0 middle / -1 bottom). Attachment option 1.
+  tb_atr_mult: {70: 4.0, 90: 5.0, 120: 6.0}   # RATIFIED 2026-12-03 (dataset audit): +/- k x ATR14(t) per horizon. H90=5 untested middle point.
+  atr_window: 14                   # DEFAULT
+  vol_ref_window: 60               # DEFAULT: trailing std window for the vol-regime threshold (75th pct of trailing 60-bar std)
+  vol_regime_q: 0.75
+  sigma_window: 20                 # DEFAULT: trailing std of log returns for vol-normalised return
+  rvol_window: 20                  # DEFAULT: trailing MA window for volume
+  rvol_mult: 2.0                   # attachment: forward volume > 2.0 x trailing 20-day MA
+  rvol_mode: mean                  # RATIFIED 2026-12-03: window-mean forward volume (max-window fires on 82-95% of rows)
+  winsor: [0.01, 0.99]             # regression targets: clip at train quantiles (Ridge only)
+  topk_per_year: 200               # DEFAULT picks/yr/market (R7: selectivity < 200 trades/yr)
+  meta_fast: 10                    # DEFAULT meta-label primary rule: SMA10 crosses above SMA50 at t
+  meta_slow: 50
+  meta_cost: 0.0                   # DEFAULT: net-return cost hurdle (fraction). 0 = gross.
+  smoke:
+    markets: [USD, CAD]
+    n_per_market: 12              # deterministic seeded subset
+    seed: 0
+    horizon: 70                   # smoke trains on H=70; all horizons' distributions are reported
+    train_quantile: 0.70          # date-quantile cut: train before, test after (with purge)
+    max_train_rows: 1200000       # per-market cap per 8 GB rule (Phase 3 precedent)
+    lgb:  {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, n_jobs: 2}
+    xgb:  {n_estimators: 200, learning_rate: 0.05, max_depth: 4, n_jobs: 2, tree_method: hist}
+    ridge: {alpha: 1.0}

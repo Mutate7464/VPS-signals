@@ -1,0 +1,249 @@
+# OHLCVchecker tuning overrides — leave null/commented to use script defaults.
+# Update after inspecting browser HTML charts at phase gates.
+
+cadence:
+  action_days: ["MON", "WED", "FRI"]   # display qualifier only (swing expectations) — NOT a trading cadence
+  max_trades_per_year: 200             # high-precision / low-false-positive target
+
+universe:
+  min_dollar_volume: null              # e.g. 2000000 after Phase 0 audit
+  exclude_tickers: []
+
+targets:
+  horizons_bars: [3, 5, 8, 13, 21, 34, 55, 89, 144, 233]
+  selected_horizons: null              # e.g. [8, 21, 55] after Phase 1 EDA
+  middle_50_quantiles: [0.25, 0.75]
+  middle_75_quantiles: [0.125, 0.875]
+  edge_mode: "upper_tail"              # "upper_tail" | "lower_tail" | "triple_barrier"
+
+# rev-C Gate-1 candidates (from reports/viz/phase_1_target_eda.html + 01_target_eda.md).
+# Q1 horizon length; Q2 heat gate. Set explicitly to adopt; null = script default.
+phase1_gate1:
+  selected_horizons: null              # Q1: e.g. [8, 13, 21] (peaks sit early; H=233 tail-only)
+  low_heat_mae_before_peak_atr: null   # Q2: e.g. 0.75 -> hard "low-heat" setup filter
+  precision_events_per_yr: 200         # Q2: Top-K budget target for the model tier
+
+# Phase-2 target candidates (see phases/phase_2_targets.md). null/present = proposals, adopt at Gate 1.
+phase2_targets:
+  windows_bars: [70, 90, 120]          # forward high/low check windows (lengths, NOT +/- spans)
+  horizons_bars: [70, 90, 120]         # forward MFE/MAE horizons for the targets
+  pivot_R: [34, 45, 55]                # CONFIRMED 2026-11-24: one pivot scale for ALL targets
+  pivot_windows_bars: [69, 91, 111]    # = 2R+1. Human confirmed 91 for the middle window (R must be integer).
+  # R=35/45/60 withdrawn 2026-11-24; R=60 is out entirely. Only R=45 was a new store scale — built 2026-11-24.
+  turning_band_pct: 0.20               # 20% turning zones (top/bottom); keep store 0.05 band too
+  middle_band: "prox>0.20"             # middle 60% split up/down
+  barrier_ladder:                      # MFE upper / MAE floor (ATR) frontier test points
+    - {upper_atr: 3,  floor_atr: 1.0}
+    - {upper_atr: 5,  floor_atr: 1.5}
+    - {upper_atr: 8,  floor_atr: 2.0}
+    - {upper_atr: 12, floor_atr: 3.0}
+  purge_bars: 120                      # Q2 CONFIRMED 2026-11-24; wired to modeling.purge_bars/embargo_bars in settings.yaml
+  embargo_bars: 120
+
+# Gate-1 closures recorded 2026-11-24 (Phase 2 waits on these two only).
+phase2_gate1_close:
+  q1_barrier_ladder: "starting point"  # Q1: phase2_targets.barrier_ladder is the START point, NOT locked.
+  q1_barrier_side_prior: "upper (MFE touch) carries the edge"  # HUMAN 2026-11-24: start assumption = upper
+                                       # side. WI-13 tests it in CONFIRM/DENY form (deny = floor-hold wins);
+                                       # the plan's §5 floor-side pick is overridden as prior, kept as the
+                                       # alternative hypothesis. Adopt whichever wins >=7/10 folds.
+  q1_horizon_role: "peak/bottom + pct up/down"  # H=70/90/120 label identified peak/bottom and the
+                                       # percentage up/down (middle 60% / 80%) classes — the barrier
+                                       # frontier is one consumer of H, not the only one.
+  q1_pivot_scale: "R=34/45/55 -> windows 69/91/111, all targets"   # CONFIRMED 2026-11-24 (91 bars)
+  q3_gating_targets: "A + B + C co-equal (D9 RESTORED 2026-11-24)"  # Human accepted the extra cost.
+                                       # Gated BH family = 2 metrics x 3 targets x N_f (~<=1,800 tests at
+                                       # N_f~300), BH q=0.10; +~0.5 core-h in the screen WI. Target A
+                                       # gating requires the event-based t1 purge (G1) — mandatory, not optional.
+  q2_purge_embargo_bars: 120           # CONFIRMED
+  q2_status: "closed 2026-11-24"
+
+# Plan §8 defaults ADOPTED 2026-11-24 (human: "yes") — revisit only if a fold result contradicts one.
+phase2_plan_defaults:
+  target_a_label: "leg in progress at t; dir + atr_chg + vel_atr; t1 = end pivot conf_bar"
+  target_b_role: "context stratifier at H=70/90/120; does not gate"
+  same_bar_tie: "floor-first (loss-first, conservative)"
+  direction: "long-only ladder (not mirrored for shorts)"
+  label_location: "lbl_* columns inside features.parquet, excluded by allow-list"
+  zone_prox_pct: "excluded as feature (label-derived)"
+  vol_trd_regime: "recomputed trailing; stored full-sample columns not used as features"
+  cross_section: "one cross-section per date over available symbols; per-market IC as context (SUPERSEDED 2026-11-27: separate models per market, see phase2_rebuild_2026_11_27)"
+  survivorship_split_div: "unchecked; flagged in report + backlog"
+
+models:
+  shortlist_families: []               # empty = run full planned benchmark suite
+
+# K (Top-K precision budget) scope — CONFIRMED 2026-11-24, no code change: stays PER YEAR.
+phase2_k_scope:
+  mode: "per_year"                     # K = 200 per test year, averaged over 2017-2025
+  k_per_year: 200
+  partial_year_rule: "2026 pro-rated: 200 * (bars in 2026 / full-year bars)"
+  pooled_alternative: >-
+    200 * (number of test years) shared across folds (ruling R2 / D18 alternative).
+    NOT adopted: one hot year can fill most of the 1,800 slots and hide weak years.
+    Re-open on request only.
+
+# Phase 2 screen decisions — recorded 2026-11-25 (human, in chat; see reports/02_screen_brief.md)
+phase2_screen_v2:
+  entry: "open(t+1)"                    # tradable entry; close(t) retired from gating
+  prune:
+    method: "pairwise-complete Spearman, greedy, rho_max 0.90; NaN never imputed"   # v1 median-imputed (defect)
+    log: "data/processed/interim/prune_v2.json"
+    purpose: "show why redundant features are removed; keep the simplest non-redundant member"
+  gate_targets: "C full grid: lbl_o_hit_{70,90,120}_{3,5,8,12} (12 cells)"
+  deferred_targets: "A and B: no open(t+1) variant built; context only until ratified"
+  special_cases:
+    primary: "include all rows (ruling 2026-11-25)"
+    sensitivity: "exclude rows whose label window [t,t+120] contains |ret1|>0.50"
+  compute_go: "2026-11-25 (human: 'compute'); ~1.5 core-h; 30 min idle after"
+
+# Ratifications 2026-11-25 (human, in chat)
+phase2_screen_ratified:
+  prune_set: "prune v2 (pairwise-complete, 93 kept) accepted; kept count sample-sensitive (+-3)"
+  excluded_review: "excluded elements listed for manual confirm/learn: config/screen_manual_review.yaml (decisions: pending | confirm_exclude | learn_include). 82 are redundant (pruned, never screened), 1 is no-edge (cmf_144). Viz: reports/viz/phase_2_excluded_review.html"
+  gate_scope: "12 open(t+1) C cells gated; A and B deferred (not ratified as gated) — REVISIT: 2026-11-24 ruling says co-equal; open variants not yet built (see backlog.md)"
+  shortlist_rule: "per cell: >=7/10 folds AND |mean IC| >= 0.01 (ACCEPTED 2026-11-25, human: 'accept, explain IC'). Floor is a judgement, not derived from data"
+  priority_cell: "H90 U5 (ACCEPTED 2026-11-25). 11 features pass both conditions"
+  special_bars: "primary = include all rows; exclude-special sensitivity run (ACCEPTED 2026-11-25). Count reconciled 2026-11-25: 658 bars / 163 symbols under the stated rule on both the store and the screen (reports/02_special_bar_reconcile.md); the 637 figure in reports/02_survivorship_check.md is not reproduced"
+  features_file_cleanup: "z20 dropped from features.parquet 2026-11-25 (archive: data/processed/archive/2026-11-25/). t1_date KEPT: event-based purge key for Target A, label metadata only"
+  precision_at_k: "deferred to ML stage (backlog.md), not gated in screen"
+
+# Data-issue decisions 2026-11-25 (human, in chat). Register: reports/viz/phase_2_data_issues.html
+data_decisions_2026_11_25:
+  daily_moves_gt50: "acceptable; use as SECONDARY target only (not primary gate)"
+  survivorship: "leave in; assume filter / stock selection is the universe rule (caveat stays in report)"
+  moves_gt100: "fine, keep"
+  penny_prices: "fine, keep"
+  split_ratio: "tier1 (10 events) removed from training via config/quarantine.yaml; tier2 (167) pending human review"
+
+# Close-out decisions 2026-11-26 (human, in chat). Probe: scripts/probe_causality_ab.py
+# -> data/processed/interim/causality_probe_ab.json; report: reports/02_causality_probe_ab.md
+phase2_closeout_2026_11_26:
+  redundant_exclusions:
+    drop_gt_0_95: "CONFIRMED: 35 pruned features with |rho| > 0.95 -> confirm_exclude (config/screen_manual_review.yaml). Two columns (amihud_log10_233, rvol_233) removed from features.parquet; hard-link archive in data/processed/archive/2026-11-26/"
+    leave_0_90_to_0_95: "LEFT: 47 pruned features in 0.90-0.95 stay pending (no change; not dropped)"
+    cmf_144: "UNCHANGED: pending (no-edge exclusion, not a redundancy decision)"
+  target_b_inputs: "PASS: top-3 features per target are causal (truncation invariance = 0 diff); label matches open(t+1)/ATR(t-1) definition"
+  target_a_label: "FAIL: lbl_a{R}_dir uses full-sample pivot compression (strict_alternation keeps a LATER more-extreme same-type pivot). R34 14.3%, R45 14.6%, R55 15.0% of label rows disagree with the direction knowable from pivots confirmed <= t. A stays NO-GO; A IC is not usable as edge until the label is rebuilt causally"
+  # 2026-11-26 follow-up decisions (human)
+  redundant_pair_rule: "rvol_55_rk55 DROPPED (pair with rvol_34): prioritisation = keep lowest window/duration. Kept set now 92. Prune prev: data/processed/interim/prune_v2.pre_2026-11-26.json"
+  redundant_0_90_0_95: "47 features stay pending; revisit only if Phase 3 probe needs a larger set"
+  split_tier2: "CONFIRMED KEEP (167 events stay in training). Tier1 removal unchanged"
+  target_a_action: "REBUILD causal (see reports/02_causality_probe_ab.md). Label = causal leg state from pivots confirmed <= t"
+  b_control_action: "RUN: volatility-bucket rank control (natr_34 quintile x date)"
+  phase3_probe: "APPROVED with proposed go criterion (>=7/10 folds lift; bootstrap CI excludes 0). Run after gate close per handover; compute run now at human request"
+  # 2026-11-26 execution status (see reports/02_closeout_2026_11_26.md)
+  target_a_status: "CAUSAL REBUILD RUN: nowcast gate 76/77/54 survivors; leaky-label mutant survives; forward A target still undefined"
+  b_control_status: "RUN: survivors 71/64/65 -> 20/21/18; residual = don_width_* (range within vol bucket) + yz_8"
+  phase3_probe_status: "RUN: logistic 7/10 folds + CI>0 (passes proposal); LightGBM 5/10 (early stop iter 1-13, not converged); AUC ~0.5. Not a clear go"
+
+# Phase 2 GATE CLOSED 2026-11-26 (human: "close out p2 gate first"). Verdict as recommended in
+# reports/02_gate_summary.md, with the close-out conditions now satisfied (mutant + B control run).
+phase2_gate_close_2026_11_26:
+  status: "CLOSED 2026-11-26"
+  C: "CONDITIONAL GO. Phase-3 probe on C H90 U5 run (logistic + LightGBM, retune in reports/03_probe_retune.csv)"
+  A: "NO-GO as edge. Causal label is a nowcast of swing state; legacy lbl_a labels retired as evidence (mutant leaks)"
+  B: "NO-GO standalone. Volatility proxy; residual don_width_*, yz_8 not shown to be edge"
+  rvol_pair: "rvol_55_rk55 dropped; rvol_34 kept (prune v2, 92 kept)"
+  redundant_82: "pending. Default unchanged: not dropped, not kept-by-decision (config/screen_manual_review.yaml)"
+  probe_go_criterion: "proposal, NOT ratified (>=7/10 folds lift; CI excludes 0). Applies to forward-A screens too"
+  carried_forward:
+    - "658 events / 159 vs 163 symbols: symbol filter not traced"
+    - "637 special-bar figure (reports/02_survivorship_check.md) not reproduced"
+    - "survivorship and listing / split-dividend checks unverified"
+    - "3 kept features missing from features.parquet (rsi_55, rvol_144, ema_ratio_233); merged from interim by screen"
+    - "vol_reg, trd_reg still in features.parquet (not kept)"
+  forward_A:
+    built_2026_11_26: "option 1 persistence (lbl_fp{R}_{H}) and option 2 price sign (lbl_fs_{H}); H=70/90/120; src/phase2_labels_fwd.py; tests/test_phase2_fwd_labels.py"
+    gate: "src/phase2_screen_fwd.py pers|sign; same fold gate as screen ab; HAC lag 120; mutant mut_y_{target} must survive"
+    note: "per-date rank IC already removes date-level drift, so the binary sign label needs no extra demean"
+
+ml_stack_2026_11_26:
+  installed_into_venv: "xgboost 3.4.1, catboost 1.2.10, torch 2.15.0+cpu (CPU wheel). Already present: lightgbm 4.7.0, scikit-learn 1.9.1, scipy 1.18.1"
+  smoke_fit: "lightgbm, xgboost, catboost, torch all fit/forward OK on 2 threads (system libgomp.so.1 present, no LD_LIBRARY_PATH needed)"
+  not_installed: "statsmodels (not in plan families)"
+  no_manifest: "no pyproject.toml; this record is the only manifest"
+
+# 2026-11-26 (human: "confirm definition of usage edge"). Stage definition, not a trading rule.
+phase2_edge_definition_2026_11_26:
+  stage: "statistical association with the target (correlation), NOT tradability"
+  impact_rule: "feature survives the C-family gate in >=1 of 12 cells: BH q=0.10, |mean IC| > per-fold noise ceiling, sign stable >=2 of 3 thirds, >=7/10 purged folds"
+  finding: "91/92 kept and 83/83 pruned features pass in >=1 cell. The gate does not separate real from random at N~4.4M rows; size of effect is the discriminator"
+  not_measured_here: "precision@K, lift, costs, fills, capacity. Deferred to Phase 3 (ML)"
+  artifacts: "data/processed/interim/impact_table.csv, data/processed/interim/redundancy_pairs.csv, reports/viz/phase_2_redundancy_review.html"
+  pending_default: "0.90-0.95 pruned features (48): stay pending; default = keep kept partner, do not drop"
+
+phase2_split_scan_2026_11_26:
+  scan: "scripts/split_scan_lowthr.py: |ret|>=20%, integer k:1 / 1:k (k>=2), tolerance 1%, reversal within 10 bars excluded"
+  output: "config/quarantine_scan_2026_11_26.csv (201 tier1 integer moves; 114 reversing bad-print pattern; 87 quarantine candidates across 28 tickers)"
+  status: "NOT applied to config/quarantine.yaml. Awaiting human decision. Default = quarantine the 87 candidates"
+  survivorship: "out of scope per human 2026-11-26"
+
+# 2026-11-27 (human: "proceed with prun recommendations", "remove/isolate split contamination")
+phase2_decisions_2026_11_27:
+  redundancy_recommendation: "APPLIED: 47 pruned 0.90-0.95 features -> confirm_exclude (kept partner stays; excluded from screen/model; not in the ratified features.parquet store; candidate column kept in interim/features). cmf_144 stays pending (no-edge, not redundancy). Source: config/screen_manual_review.yaml"
+  split_contamination: "ISOLATE, not rewrite. src/quarantine.py exclusion_mask(): per quarantined split bar i, exclude the bar, feature rows t in [i, i+233], label rows t in [i-120, i). Mask: data/processed/quarantine/features_exclusion_mask.parquet (build: scripts/build_quarantine_mask.py)"
+  split_contamination_counts: "97 events / 34 symbols; 82 exact bar match, 15 unmatched (zero-volume raw bars absent from features store; mapped to next feature row, conservative). 15,211 of 4,443,416 feature rows excluded (0.342%)"
+  split_contamination_gate: "Mandatory: any Phase 3+ fit must apply training_rows(df, mask) before training. Tests: tests/test_quarantine.py"
+
+# 2026-11-27 (human: "expand on open items using SCQA"; "why is 144 pending ... remove if redundant or better feature, otherwise remain"; "reconcile the ticker difference")
+# Full SCQA: reports/02_open_items_scqa_2026_11_27.md. Evidence: reports/02_jump_universe_reconcile.csv, reports/02_dual_listing_check.csv
+phase2_reconcile_2026_11_27:
+  cmf_144: "REMAIN (rule: remove only if redundant or superseded). Not redundant, no better feature. Fails C gate 0/12 (best |IC| 0.0097). Set learn_include: kept in ML sensitivity run. Reversible to confirm_exclude."
+  universe: "1,184 (market,ticker) raw = processed; 1,174 in features.parquet. 10 excluded: < 250 bars (settings min_history_bars). 1,091 unique tickers; 93 dual-listed (CAD+USD). Universe = 1,174 (market,ticker)."
+  special_bars_gt50: "658 bars / 163 (market,ticker) / 159 unique tickers on features ret1 (adopted). 637 (survivorship check) NOT reproducible: retired."
+  ret1_across_ok_false: "FIXED 2026-11-27 (phase2_rebuild_2026_11_27). Was: features.parquet excludes ok=False bars (7,349 in 7 symbols sampled), so ret1 after a removed bar spanned multiple sessions. 100 of 658 jumps affected."
+  dual_listings: "DECIDED 2026-11-27 (phase2_rebuild_2026_11_27): keep both listings; separate models per market. Was: 78 pairs same-security (corr > 0.9); 14 pairs different securities (corr < 0.5); median CAD/USD price ratio 0.01-19, unexplained."
+
+# 2026-11-27 (human: "rebuild features before next phase"; "keep listing in both, will be creating separate models for each market")
+phase2_rebuild_2026_11_27:
+  ret1_fix: "APPLIED. One-step quantities (ret1, prior close in TR/ATR/gap/Yang-Zhang/natr/vol_reg, RSI diff, MFI prior typical price) use the raw previous session incl. ok=False bars (src/phase2_features.kept_with_prev). Window statistics unchanged (kept rows). Kept row set unchanged (4,443,416 rows)."
+  store_membership: "features.parquet holds exactly the ratified kept set: interim/prune_v2.json, 92 features (compaction default; --greedy is diagnostic only). The pre-rebuild store held 98 (9 pruned-pending extras, incl. rvol_55_rk55 which was dropped 2026-11-26) and lacked 3 ratified features (ema_ratio_233, rsi_55, rvol_144). Corrects the earlier wording that pruned columns were retained in the store: only 9 of the 48 pruned at 0.90-0.95 were, and 0 of the 35 at >= 0.95."
+  verify: "scripts/verify_features_rebuild.py: keys identical to archive; ret1 vs raw max abs err 2.4e-7; |ret1|>0.5 on kept rows 643 (archive 658); store feature columns = ratified 92. pytest 43 passed, 2 skipped."
+  archive: "pre-fix interim features, features.parquet, interim meta: data/processed/archive/rebuild_pre_ret1_fix_2026_11_27/"
+  dual_listings: "DECIDED (human 2026-11-27): keep both listings. No dedupe. Separate models per market (USD, CAD)."
+  cross_section: "per-market: one cross-section per date within each market model. Supersedes phase2_plan_defaults.cross_section."
+  screen_status: "RERUN 2026-11-28 on the rebuilt store: phase2_screen_v2 (kept) + --set dropped + fwd pers/sign (±volctrl) all rc=0; gate-integrity mutant survives 10/10."
+
+# Phase 3 decisions 2026-11-28 (human, in chat). Probe detail: reports/03_model_exploration.md.
+phase3_decisions_2026_11_28:
+  k_scope: "300/yr TOTAL = 200 CAD + 100 USD. Per-market allocation; supersedes phase2_k_scope.per_year for Phase 3 (the per-market split makes a single global K undefined)."
+  volatility_control: "RUN the volatility-bucket control on the passing cell (CAD/logistic/shortlist11) BEFORE declaring C H90 U5 exhausted (option A)."
+  model_suite: "FULL multi-family suite approved (linear/regularized + XGBoost + LightGBM + CatBoost + sequence models + regime/similarity)."
+  gate2_status: "OPEN — probe verdict CONDITIONAL / borderline NO-GO (AUC ~0.50; GBDT not robust)."
+  probe_artifacts: "reports/03_probe_H90U5_{shortlist,all92}.csv, reports/viz/phase_3_model_compare.html"
+
+
+# Gate 2 (Phase 3) CLOSED 2026-12-03 by human instruction ("close phase 3 gate, restart at phase 2").
+# Closure records the verdict in reports/03_model_exploration.md; it does NOT promote any cell.
+phase3_gate2_close:
+  closed_utc: "2026-12-03"
+  verdict: "No cell promoted to production. Two CAD candidates carried to backlog as UNCONFIRMED: lbl_o_hit_70_12 (primary) and lbl_o_hit_90_12 (secondary). Both need mutant check, multiple-comparisons rule and holdout/forward confirmation before any use."
+  usd_cells: "NO-GO on current evidence (AUC < 0.58 on all but one CatBoost row; family consistency weak)."
+  h90_u5_raw: "NO-GO. Volatility proxy: raw lift 1.334 falls to 1.112 (CI includes 1.0) under volatility control."
+  sequence_models: "Not run. Not part of this closure."
+  shap: "Not installed. Native gain importance used as driver proxy."
+  open_items_moved_to: "backlog.md section 'Phase 3 — parked at gate close 2026-12-03'"
+  commit: "phase-3: close gate 2 (tabular suite, candidates parked)"
+
+# P2-ML decisions 2026-12-03 (human, in chat, on reports/handover_p2ml_2026_12_03.md rev 2 §12)
+p2ml_decisions_2026_12_03:
+  opencode: "APPROVED: opencode may edit tests/*, scripts/*, docs/kanban/* (opencode.json). WIs live in docs/kanban/ (token-lean cards, <=400-token body)."
+  train_cap: "LARGEST DATASET within host limits: no subsample cap (all purged train rows; USD fold2023 ~2.0M rows). Ridge via chunked normal equations (no float64 copy of X). Run under MemoryMax=6.5G; on OOM fall back to cap 1.6M and log it in the summary (never silent)."
+  compute: "Long runs ALLOWED. Sustained CPU <= 60% of 2 vCPU: systemd-run --user --scope CPUQuota=110% (scripts/run_throttled.sh). One heavy job at a time."
+  purge: "Label-end-date purge (t1 = date of bar t+H per ticker), purge = H per horizon. Supersedes fixed 120-bar purge for P2-ML."
+  weighting: "Classifiers train UNWEIGHTED by default (R1). |R| weighting only as an explicit variant scored with weighted metrics vs weighted prior."
+  grid: "Section 7 grid of the handover approved (lgb_tb lambda fixed 10, 400 trees; + xs_rank, baselines, precision@K at 200 picks/yr/market)."
+
+# P2-ML RUN-2 rulings (human, 2026-12-05: "proceed with recommendations; okay with marginally useful models").
+# Recorded after the verdict rev 3 + leak verification. Nothing is promoted; the gate stays open.
+p2ml_gate_2026_12_05:
+  human_ruling: "Proceed with the verdict recommendations. Marginally useful models are acceptable: keep them on file (Tier B), do not promote any to a candidate."
+  tier_a_carry: "lgb_xs (primary, xs_rank_H) with CAD first; lgb_huber_vnr carried as the secondary regression family."
+  usd: "DROPPED from the P2-ML carry. lgb_xs best_iter=1 on H70 and H120 (no convergence) and USD IC ~ 0; CAD is the model market for this thread."
+  ext_targets: "ALL kept as Tier B on file (marginal accepted): lvol_H (forward realised vol; GATED -> RESOLVED by WI-009 2026-12-06: lgb_huber_lvol beats the base_lvol trailing-vol baseline in 20/20 cells, mean +0.113 USD / +0.070 CAD; ridge_lvol 92-feat is worse than the baseline; still a volatility target, NOT a return edge), dist_ext_H, lmfemae_H (weak-positive, ~0.02-0.06), meta_H (USD only; PR-AUC lift +0.006 over base), tb_H up-vs-down (NOT an edge: AUC ~ 0.5; PR-AUC is class imbalance)."
+  k_scope: "200 picks/yr PER MARKET for P2-ML (unchanged). Phase-3's 300/yr total (200 CAD + 100 USD) governs the Phase-3 gate only; reconcile only if a P2-ML candidate is promoted."
+  preconditions_open: "Before any use of a P2-ML signal: (1) DONE - mutant check on the candidate's own label xs_rank_H PASSED 2026-12-06 (mutant IC +1.0000 on all 8 cells, shuffled within +/-0.05; reports/p2ml_mutant_check_2026_12_06.json); (2) multiple-comparisons rule (Bonferroni or a pre-registered holdout) - OPEN; (3) holdout / forward confirmation - OPEN; (4) AUC threshold (proposed >= 0.58, unratified) - OPEN."
+  caveats: "Survivors-only universe (all sampled last bars 2026-11-20); no clean holdout (walk-forward, every year a test year); overlapping forward windows (adjacent rows share H bars)."
+  evidence: "reports/02_p2ml_verdict_2026_12_04.md (rev 3), reports/02_p2ml_leak_verify_2026_12_05.md, reports/viz/phase_2_p2ml_evidence.html"
+  commit: "PENDING (gate open; one phase-N commit at close)"

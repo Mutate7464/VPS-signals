@@ -1,0 +1,103 @@
+{
+ "generated": "2026-12-05T23:56:57Z",
+ "target": "xs_rank_H",
+ "rows": [
+  {
+   "market": "USD",
+   "fold": 2019,
+   "H": 70,
+   "n_train": 1303278,
+   "n_val": 108434,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.0107,
+   "ic_real": -0.0301,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "USD",
+   "fold": 2019,
+   "H": 120,
+   "n_train": 1273922,
+   "n_val": 78105,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.016,
+   "ic_real": -0.0222,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "USD",
+   "fold": 2023,
+   "H": 70,
+   "n_train": 1941652,
+   "n_val": 127954,
+   "ic_mutant": 1.0,
+   "ic_shuffled": 0.0507,
+   "ic_real": 0.0425,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "USD",
+   "fold": 2023,
+   "H": 120,
+   "n_train": 1907488,
+   "n_val": 92344,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.0512,
+   "ic_real": 0.0507,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 70,
+   "n_train": 605955,
+   "n_val": 54202,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.0128,
+   "ic_real": -0.01,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "CAD",
+   "fold": 2019,
+   "H": 120,
+   "n_train": 591140,
+   "n_val": 38854,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.0504,
+   "ic_real": -0.0256,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "CAD",
+   "fold": 2023,
+   "H": 70,
+   "n_train": 916981,
+   "n_val": 62339,
+   "ic_mutant": 1.0,
+   "ic_shuffled": 0.0213,
+   "ic_real": 0.028,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  },
+  {
+   "market": "CAD",
+   "fold": 2023,
+   "H": 120,
+   "n_train": 900621,
+   "n_val": 44353,
+   "ic_mutant": 1.0,
+   "ic_shuffled": -0.0129,
+   "ic_real": 0.0177,
+   "mutant_ok": true,
+   "shuffled_ok": true
+  }
+ ],
+ "all_ok": true
+}
