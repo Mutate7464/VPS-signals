@@ -2,7 +2,7 @@
 import json
 import os
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 VIZ = f"{ROOT}/reports/viz"
 PLOTLY = "https://cdn.plot.ly/plotly-2.35.2.min.js"
 

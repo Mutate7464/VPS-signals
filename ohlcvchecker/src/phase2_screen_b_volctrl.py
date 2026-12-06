@@ -19,7 +19,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 import phase2_screen_ab as ab  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 BUCKET_FEAT = "natr_34"
 N_BUCKETS = 5

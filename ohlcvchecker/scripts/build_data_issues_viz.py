@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 OUT = f"{ROOT}/reports/viz/phase_2_data_issues.html"
 CLASS_COLORS = {"penny": "#9aa0a6", "split_like": "#7b61ff", "spike": "#e8710a",

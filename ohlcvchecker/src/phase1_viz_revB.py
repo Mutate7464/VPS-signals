@@ -6,7 +6,7 @@ import json, os, time
 import numpy as np, pandas as pd
 import pyarrow as pa, pyarrow.compute as pc, pyarrow.dataset as ds
 
-ROOT=os.path.expanduser("~/projects/OHLCVchecker"); PROC=f"{ROOT}/data/processed"
+ROOT=os.path.expanduser("~/projects/signals/ohlcvchecker"); PROC=f"{ROOT}/data/processed"
 EXT=f"{PROC}/excursions_ext.parquet"; VIZ=f"{ROOT}/reports/viz"; OUT=f"{PROC}/viz_prep/revB"
 HZ=[3,5,8,13,21,34,55,89,144,233]; DS=ds.dataset(EXT); PLOTLY="https://cdn.plot.ly/plotly-2.35.2.min.js"
 SAMPLE_N=400_000; RNG=np.random.default_rng(20261122)

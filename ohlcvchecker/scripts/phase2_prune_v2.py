@@ -18,7 +18,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 PARTS = f"{PROC}/interim/features"
 MAN = f"{PROC}/interim/feature_manifest.yaml"

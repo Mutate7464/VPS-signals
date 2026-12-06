@@ -14,7 +14,7 @@ from plotly.subplots import make_subplots
 
 import pyarrow.parquet as pq  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 sys.path.insert(0, f"{ROOT}/src")
 from phase1_target_eda_ext import atr14, pivot_flags  # noqa: E402
 

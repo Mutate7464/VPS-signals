@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 res = pd.read_parquet(f"{ROOT}/data/processed/excursions.parquet")
 res = res.replace([np.inf, -np.inf], np.nan).dropna(subset=["mfe_atr", "mae_atr"])
 res["mwf"] = res["wd"].isin([0, 2, 4])

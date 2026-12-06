@@ -15,7 +15,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 LB = CFG["modeling"]["labels"]

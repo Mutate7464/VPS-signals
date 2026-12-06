@@ -16,7 +16,7 @@ from phase1_metrics import (
     zone_series,
 )
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 STORE = f"{PROC}/excursions_ext.parquet"
 LEGS = f"{PROC}/swing_legs.parquet"

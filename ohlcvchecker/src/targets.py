@@ -36,7 +36,7 @@ import pandas as pd
 import yaml
 from numpy.lib.stride_tricks import sliding_window_view
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 P2ML = CFG["phase2_ml"]
 HORIZONS = list(P2ML["horizons"])

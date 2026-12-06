@@ -31,7 +31,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 import lightgbm as lgb
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 FEAT = f"{PROC}/features.parquet"
 FOLDS = f"{PROC}/interim/folds.json"

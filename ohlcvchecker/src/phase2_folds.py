@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-PROC = os.path.expanduser("~/projects/OHLCVchecker/data/processed")
+PROC = os.path.expanduser("~/projects/signals/ohlcvchecker/data/processed")
 FEAT = f"{PROC}/features.parquet"
 OUT = f"{PROC}/interim/folds.json"
 YEARS = list(range(2017, 2027))

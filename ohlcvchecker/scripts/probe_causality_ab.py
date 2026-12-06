@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 sys.path.insert(0, f"{ROOT}/src")
 from phase1_metrics import pivot_flags  # noqa: E402
 from phase2_features import build_features, clean_frame  # noqa: E402

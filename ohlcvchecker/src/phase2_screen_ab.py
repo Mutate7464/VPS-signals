@@ -40,7 +40,7 @@ from phase2_screen_v2 import (  # noqa: E402
     mi_and_g, rank_by_date, clean,
 )
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 FEAT = f"{PROC}/features.parquet"
 PRUNE = f"{PROC}/interim/prune_v2.json"

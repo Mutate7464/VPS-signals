@@ -2,7 +2,7 @@
 # Rerun the Phase-2 screen suite on the rebuilt (ret1-fixed) features store.
 # Checkpoints under data/processed/interim/ic_series_* resume automatically.
 set -u
-cd ~/projects/OHLCVchecker
+cd ~/projects/signals/ohlcvchecker
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG=logs/rerun_screen_rebuilt_2026_11_27.log
 echo "=== rerun start $(date -u) ===" > "$LOG"

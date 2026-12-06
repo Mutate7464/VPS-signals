@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np, pandas as pd, pyarrow.compute as pc, pyarrow.parquet as pq
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 sys.path.insert(0, str(ROOT / "src"))
 import phase3_loader as L  # noqa: E402
 

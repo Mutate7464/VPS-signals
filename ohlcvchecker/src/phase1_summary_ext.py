@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 SRC = f"{ROOT}/data/processed/excursions_ext.parquet"
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 HZS = list(CFG.get("target_eda", {}).get("horizons_bars") or [3, 5, 8, 13, 21, 34, 55, 89, 144, 233])

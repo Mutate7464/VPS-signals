@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 df = pd.read_parquet(f"{ROOT}/data/processed/features_labels.parquet")
 FEATS = ["ret_1", "ret_5", "ret_10", "ret_21", "vol_21", "atr_ratio", "rsi14",
          "sma50_ratio", "sma200_ratio", "pos_52w", "dv_z63", "gap", "vol_ratio"]

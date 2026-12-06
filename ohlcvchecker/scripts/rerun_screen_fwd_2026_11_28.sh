@@ -4,7 +4,7 @@
 # already completed; only the 4 fwd stages run here. Resumable: phase2_screen_ab
 # skips any feature whose ic_series_fwd_<tag>/<feature>.npz already exists.
 set -u
-cd ~/projects/OHLCVchecker
+cd ~/projects/signals/ohlcvchecker
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG=logs/rerun_screen_fwd_2026_11_28.log
 echo "=== fwd rerun start $(date -u) ===" > "$LOG"

@@ -31,7 +31,7 @@ import pyarrow.parquet as pq
 sys.path.insert(0, os.path.dirname(__file__))
 from phase2_features import MINB, clean_frame  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 LAB_CAUSAL = f"{PROC}/interim/labels_a_causal"
 OUT_DIR = f"{PROC}/interim/labels_fwd"

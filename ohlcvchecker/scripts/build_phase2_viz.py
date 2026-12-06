@@ -20,7 +20,7 @@ import numpy as np
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 OUT = f"{ROOT}/reports/viz/phase_2_features_regimes.html"
 H_OPTS = [70, 90, 120]

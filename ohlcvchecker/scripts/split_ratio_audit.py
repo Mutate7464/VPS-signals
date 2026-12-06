@@ -18,7 +18,7 @@ import os
 
 import pandas as pd
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 EV = f"{ROOT}/data/processed/jump_events.parquet"
 OUT_CSV = f"{ROOT}/data/processed/quarantine/split_ratio_candidates.csv"
 OUT_MD = f"{ROOT}/reports/02_split_ratio_audit.md"

@@ -4,7 +4,7 @@
 # so raw lifts are comparable evidence. Waits for the raw suite to finish first, then runs
 # sequentially, resumable, checkpointed.
 set -u
-cd /home/yycuser/projects/OHLCVchecker
+cd /home/yycuser/projects/signals/ohlcvchecker
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG=logs/phase3_suite_volctrl_2026_11_28.log
 echo "=== volctrl suite: waiting for the raw suite $(date -u) ===" > "$LOG"

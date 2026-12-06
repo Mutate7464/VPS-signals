@@ -15,12 +15,12 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-PROC = os.path.expanduser("~/projects/OHLCVchecker/data/processed")
+PROC = os.path.expanduser("~/projects/signals/ohlcvchecker/data/processed")
 FEAT = f"{PROC}/features.parquet"
 FOLDS = f"{PROC}/interim/folds.json"
 PRUNE = f"{PROC}/interim/prune_log.json"
 OUT = f"{PROC}/viz_prep/phase2_thresholds.json"
-OUT_CSV = os.path.expanduser("~/projects/OHLCVchecker/reports/phase2_thresholds.csv")
+OUT_CSV = os.path.expanduser("~/projects/signals/ohlcvchecker/reports/phase2_thresholds.csv")
 LABEL = "lbl_c_hit_90_5"
 BH_Q = 0.10
 N_THIRDS = 3

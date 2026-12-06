@@ -6,7 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 aud = pd.read_csv(f"{ROOT}/reports/phase0_audit_summary.csv", parse_dates=["date_min", "date_max"])
 aud["span_years"] = (aud["date_max"] - aud["date_min"]).dt.days / 365.25
 

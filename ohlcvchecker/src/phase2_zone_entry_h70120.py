@@ -34,7 +34,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from phase1_metrics import atr14, zone_series  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 MINB = int(CFG["data"]["min_history_bars"])

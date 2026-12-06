@@ -19,7 +19,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 PRUNE = f"{PROC}/interim/prune_v2.json"
 V2 = f"{PROC}/viz_prep/phase2_screen_v2.json"

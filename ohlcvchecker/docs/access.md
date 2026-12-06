@@ -19,7 +19,7 @@ URLs (after the tunnel is up):
 
 Notes:
 - plotly.js loads from CDN — the tunnel must stay open while viewing.
-- Restart the server if the VPS reboots: `cd ~/projects/OHLCVchecker/reports &&
+- Restart the server if the VPS reboots: `cd ~/projects/signals/ohlcvchecker/reports &&
   python3 -m http.server 8811 --bind 127.0.0.1 &` (or ask Hermes).
 - **Always redirect the server's stdout/stderr to a real file**
   (`>> logs/reports_server.log 2>&1`). If it is launched under a manager whose

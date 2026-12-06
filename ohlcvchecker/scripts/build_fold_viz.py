@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 FEAT = f"{ROOT}/data/processed/features.parquet"
 FOLDS = f"{ROOT}/data/processed/interim/folds.json"
 OUT = f"{ROOT}/reports/viz/phase_2_folds.html"

@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import pytest
 
-PROC = os.path.expanduser("~/projects/OHLCVchecker/data/processed")
+PROC = os.path.expanduser("~/projects/signals/ohlcvchecker/data/processed")
 SCREEN = f"{PROC}/viz_prep/phase2_screen.json"
 SIDE = f"{PROC}/viz_prep/phase2_barrier_side.json"
 THRESH = f"{PROC}/viz_prep/phase2_thresholds.json"

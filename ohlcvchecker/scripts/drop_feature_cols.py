@@ -18,7 +18,7 @@ import time
 
 import pyarrow.parquet as pq
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 LIVE = f"{ROOT}/data/processed/features.parquet"
 
 

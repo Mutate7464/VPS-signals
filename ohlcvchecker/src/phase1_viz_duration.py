@@ -13,7 +13,7 @@ import json, os
 import numpy as np, pandas as pd
 import pyarrow.compute as pc, pyarrow.dataset as ds
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"; VIZ = f"{ROOT}/reports/viz"
 OUTD = f"{PROC}/viz_prep/duration"; PLOTLY = "https://cdn.plot.ly/plotly-2.35.2.min.js"
 HZ = [8, 13, 21, 34, 55, 89, 144, 233]

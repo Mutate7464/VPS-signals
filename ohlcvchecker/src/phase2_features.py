@@ -36,7 +36,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(__file__))
 from phase1_metrics import yang_zhang  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 MINB = CFG["data"]["min_history_bars"]

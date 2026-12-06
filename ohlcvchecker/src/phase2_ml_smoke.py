@@ -27,7 +27,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 sys.path.insert(0, str(ROOT / "src"))
 import targets as T  # noqa: E402
 from phase2_features import clean_frame, MINB  # noqa: E402

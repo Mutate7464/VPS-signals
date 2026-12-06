@@ -28,12 +28,12 @@ import pandas as pd
 import pyarrow.parquet as pq
 from scipy import signal, stats
 
-PROC = os.path.expanduser("~/projects/OHLCVchecker/data/processed")
+PROC = os.path.expanduser("~/projects/signals/ohlcvchecker/data/processed")
 FEAT = f"{PROC}/features.parquet"
 FOLDS = f"{PROC}/interim/folds.json"
 PRUNE = f"{PROC}/interim/prune_log.json"
 OUT = f"{PROC}/viz_prep/phase2_screen.json"
-OUT_CSV = os.path.expanduser("~/projects/OHLCVchecker/reports/phase2_screen_summary.csv")
+OUT_CSV = os.path.expanduser("~/projects/signals/ohlcvchecker/reports/phase2_screen_summary.csv")
 TARGETS = {"C_primary": "lbl_c_hit_90_5", "B_context": "lbl_b_mfe_pre_90", "A_context": "lbl_a45_atr"}
 HAC_LAG = 90
 BH_Q = 0.10

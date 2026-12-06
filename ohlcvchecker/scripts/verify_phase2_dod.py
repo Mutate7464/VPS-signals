@@ -12,7 +12,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 FEAT = f"{ROOT}/data/processed/features.parquet"
 MAN = f"{ROOT}/data/processed/interim/feature_manifest.yaml"
 PRUNE = f"{ROOT}/data/processed/interim/prune_v2.json"  # ratified prune v2 (2026-11-25)

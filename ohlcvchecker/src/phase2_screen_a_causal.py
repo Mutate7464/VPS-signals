@@ -24,7 +24,7 @@ import pyarrow.parquet as pq
 sys.path.insert(0, os.path.dirname(__file__))
 import phase2_screen_ab as ab  # noqa: E402
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 LAB = f"{PROC}/interim/labels_a_causal"
 RS = [34, 45, 55]

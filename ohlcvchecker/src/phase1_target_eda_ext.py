@@ -29,7 +29,7 @@ from phase1_metrics import (
     zone_series,
 )
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 HZ = list(CFG.get("target_eda", {}).get("horizons_bars") or [3, 5, 8, 13, 21, 34, 55, 89, 144, 233])

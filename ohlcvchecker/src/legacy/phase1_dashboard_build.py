@@ -23,7 +23,7 @@ import pyarrow.parquet as pq
 
 from phase1_metrics import pivot_flags, atr14
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 EXT = f"{PROC}/excursions_ext.parquet"
 VIZ = f"{ROOT}/reports/viz"

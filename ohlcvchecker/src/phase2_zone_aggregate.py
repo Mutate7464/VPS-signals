@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.dataset as ds
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PARTS = f"{ROOT}/data/processed/interim/zone_entry_h70120"
 BANDS = (5, 10, 20, 30)
 HORIZONS = (70, 90, 120)

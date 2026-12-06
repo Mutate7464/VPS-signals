@@ -17,7 +17,7 @@ Rebuild Phase 1 (target EDA) so every metric in the attached spec is computed fr
 
 ## Current context (verified read-only on 2026-11-22)
 
-- Repo: `~/projects/OHLCVchecker`, branch `main`, HEAD `97a9c9c`. Only untracked file: `opencode.json` (do not touch).
+- Repo: `~/projects/signals/ohlcvchecker`, branch `main`, HEAD `97a9c9c`. Only untracked file: `opencode.json` (do not touch).
 - No `pyproject.toml`, no `tests/`, no `pytest` in `.venv`. Python is `.venv/bin/python` (uv-managed).
 - Raw bars: `~/projects/signals/data/raw_ohlcv/market={CAD,USD}/symbol=*.parquet` (read-only). Columns: `date, open, high, low, close, volume, average, barCount`. 1,184 symbols (417 CAD, 767 USD). AAPL and RY end 2026-11-20.
 - Processed store `data/processed/market=*/symbol=*.parquet` adds `dollar_volume`, `ok`. `data/processed/` is gitignored. AAPL: all 5,048 rows have `ok=True`, none with `volume<=0`.
@@ -75,13 +75,13 @@ Derived in prep, not stored: `log_mfe = ln(1+mfe_pct)`, `log_mae = ln(1+mae_pct)
 
 **0.1** Confirm clean state.
 ```bash
-cd ~/projects/OHLCVchecker && git status --short && git log --oneline -1
+cd ~/projects/signals/ohlcvchecker && git status --short && git log --oneline -1
 ```
 Expected: `?? opencode.json` and `97a9c9c docs: Mac access via SSH tunnel + local reports server (port 8811)`. If any other change is listed, stop and ask.
 
 **0.2** Confirm which files depend on the store.
 ```bash
-cd ~/projects/OHLCVchecker && grep -rln "excursions_ext\|vel_atr_bar\|vel_pct_bar" src/ tests/ 2>/dev/null
+cd ~/projects/signals/ohlcvchecker && grep -rln "excursions_ext\|vel_atr_bar\|vel_pct_bar" src/ tests/ 2>/dev/null
 ```
 Expected (set to be migrated in Steps E–G): `src/phase1_summary_ext.py`, `src/phase1_viz_prep_ext.py`, `src/phase1_viz_build_ext.py`, `src/phase1_viz_candles.py`, `src/phase1_viz_ext.py`, `src/phase1_viz_slim.py`, `src/phase1_viz_verify_ext.py`. `src/phase2_features_labels.py` must NOT appear in the `excursions_ext` results. If it does, stop and ask.
 
@@ -93,18 +93,18 @@ Expected (set to be migrated in Steps E–G): `src/phase1_summary_ext.py`, `src/
 
 **A1** Create folders.
 ```bash
-cd ~/projects/OHLCVchecker && mkdir -p reports/archive/2026-11-22 data/processed/archive/2026-11-22
+cd ~/projects/signals/ohlcvchecker && mkdir -p reports/archive/2026-11-22 data/processed/archive/2026-11-22
 ```
 Expected: no output, exit 0.
 
 **A2** Copy small artifacts (reports and viz).
 ```bash
-cd ~/projects/OHLCVchecker && cp -a reports/01_target_eda.md reports/phase1_*.csv reports/index.html reports/archive/2026-11-22/ && cp -a reports/viz/phase_1_*.html reports/archive/2026-11-22/
+cd ~/projects/signals/ohlcvchecker && cp -a reports/01_target_eda.md reports/phase1_*.csv reports/index.html reports/archive/2026-11-22/ && cp -a reports/viz/phase_1_*.html reports/archive/2026-11-22/
 ```
 
 **A3** Move the big parquet and copy viz_prep (same filesystem, so `mv` is instant).
 ```bash
-cd ~/projects/OHLCVchecker && mv data/processed/excursions_ext.parquet data/processed/archive/2026-11-22/ && cp -a data/processed/viz_prep data/processed/archive/2026-11-22/
+cd ~/projects/signals/ohlcvchecker && mv data/processed/excursions_ext.parquet data/processed/archive/2026-11-22/ && cp -a data/processed/viz_prep data/processed/archive/2026-11-22/
 ```
 
 **A4** Write `reports/archive/2026-11-22/README.md` with exactly this content:
@@ -119,7 +119,7 @@ Known defect in this archive: path_eff was dimensionally inconsistent (fraction 
 
 **A5** Verify.
 ```bash
-cd ~/projects/OHLCVchecker && ls reports/archive/2026-11-22/ && du -sh data/processed/archive/2026-11-22/ && test ! -e data/processed/excursions_ext.parquet && echo MOVED_OK
+cd ~/projects/signals/ohlcvchecker && ls reports/archive/2026-11-22/ && du -sh data/processed/archive/2026-11-22/ && test ! -e data/processed/excursions_ext.parquet && echo MOVED_OK
 ```
 Expected: the listing includes `01_target_eda.md`, `index.html`, `phase_1_candles_extrema.html`, `phase_1_target_eda.html`, the `phase1_*.csv` files and `README.md`; `du` reports about 2.2G; the last line is `MOVED_OK`.
 
@@ -129,7 +129,7 @@ Expected: the listing includes `01_target_eda.md`, `index.html`, `phase_1_candle
 
 **B1** Install pytest into the project venv.
 ```bash
-cd ~/projects/OHLCVchecker && uv pip install --python .venv/bin/python pytest && .venv/bin/python -m pytest --version
+cd ~/projects/signals/ohlcvchecker && uv pip install --python .venv/bin/python pytest && .venv/bin/python -m pytest --version
 ```
 Expected: the last line starts with `pytest 8.` (or later major). Do not add pytest to any manifest; there is none.
 
@@ -246,7 +246,7 @@ def test_trailing_bar_metrics_shapes_and_warmup():
 
 **B4** Run — expected RED.
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python -m pytest tests/test_phase1_metrics.py -q 2>&1 | tail -3
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python -m pytest tests/test_phase1_metrics.py -q 2>&1 | tail -3
 ```
 Expected: collection error `ModuleNotFoundError: No module named 'phase1_metrics'`. Do not proceed unless this happens.
 
@@ -452,7 +452,7 @@ def fwd_window_metrics(o, h, l, c, v, atr, H, sma_vol20, yz_H):
 
 **C2** Run — expected GREEN.
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python -m pytest tests/test_phase1_metrics.py -q 2>&1 | tail -3
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python -m pytest tests/test_phase1_metrics.py -q 2>&1 | tail -3
 ```
 Expected: `7 passed` (the file has 7 test functions; the output must contain no `failed` or `error`). If `test_fwd_window_hand_checked_t0` fails on one assertion, fix the kernel, not the expected value, unless the hand calculation in the test comment is wrong. Recheck the arithmetic before editing a test.
 
@@ -491,7 +491,7 @@ from phase1_metrics import (
     yang_zhang,
 )
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 HZ = [3, 5, 8, 13, 21, 34, 55, 89, 144, 250]
@@ -612,13 +612,13 @@ if __name__ == "__main__":
 
 **D2** Benchmark on 20 symbols, scratch output only.
 ```bash
-cd ~/projects/OHLCVchecker && time .venv/bin/python src/phase1_target_eda_ext.py --limit 20 --out /home/yycuser/.hermes/cache/scratch/bench.parquet
+cd ~/projects/signals/ohlcvchecker && time .venv/bin/python src/phase1_target_eda_ext.py --limit 20 --out /home/yycuser/.hermes/cache/scratch/bench.parquet
 ```
 Expected: final log line `END_UTC=... rows=<N> <T>s -> /home/yycuser/.hermes/cache/scratch/bench.parquet`, with N > 0. Pacing rule: extrapolate `T * 1184 / 20`. If the extrapolation exceeds 15 minutes, stop and ask the user before the full run (credit pacing). Delete the scratch file after the benchmark: `rm /home/yycuser/.hermes/cache/scratch/bench.parquet`.
 
 **D3** Full run (≈ same order as the old 130 s if the benchmark agrees; single process, so one core).
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python src/phase1_target_eda_ext.py
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python src/phase1_target_eda_ext.py
 ```
 Expected final line: `END_UTC=... rows=43,608,192 ... -> .../data/processed/excursions_ext.parquet`. If `rows` differs, the cause must be explained (Step 0.3 zero-volume filter) before continuing. If the run exceeds 30 min, pause and report.
 
@@ -632,7 +632,7 @@ import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 import pytest
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 STORE = f"{PROC}/excursions_ext.parquet"
 
@@ -674,13 +674,13 @@ def test_path_eff_is_dimensionless_and_decays_with_horizon():
 ```
 Run:
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python -m pytest tests/test_store_bruteforce.py -q 2>&1 | tail -3
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python -m pytest tests/test_store_bruteforce.py -q 2>&1 | tail -3
 ```
 Expected: `4 passed`. Also run the demonstration that the old store was wrong (once, read-only, against the archived file): `.venv/bin/python -c "import pyarrow.dataset as ds, pyarrow.compute as pc; t=ds.dataset('data/processed/archive/2026-11-22/excursions_ext.parquet').to_table(columns=['H','path_eff'], filter=ds.field('H')==3); import numpy as np; print(np.median(t['path_eff'].to_numpy()))"` Expected: a value near 0.014 (matches the old EDA report). This confirms the bug diagnosis.
 
 **D5** Store sanity (read-only).
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python -c "
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python -c "
 import pyarrow.dataset as ds, pyarrow.compute as pc
 t=ds.dataset('data/processed/excursions_ext.parquet')
 print('rows', t.count_rows())
@@ -705,7 +705,7 @@ Expected: `rows 43608192` (or the explained count), `cols 50`, and `mfe_atr null
 
 Verify:
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python src/phase1_summary_ext.py && head -3 reports/phase1_metrics_summary.csv && wc -l reports/phase1_metrics_summary.csv
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python src/phase1_summary_ext.py && head -3 reports/phase1_metrics_summary.csv && wc -l reports/phase1_metrics_summary.csv
 ```
 Expected: the CSV header line includes `mae_before_peak_atr` and `boundary_rate`; line count = 1 + (2 markets × 10 H × 9 regimes) = 181 rows plus header (i.e. `wc -l` prints 181 if the market set is exactly USD and CAD with all rows present; otherwise state the actual count and why).
 
@@ -736,7 +736,7 @@ Scale keys: `pct` (`mfe_pct`, `mae_pct`), `atr` (`mfe_atr`, `mae_atr`), `yz` (`m
 
 Verification (must pass before Step G):
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python src/phase1_viz_prep_ext.py --force && .venv/bin/python -c "
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python src/phase1_viz_prep_ext.py --force && .venv/bin/python -c "
 import pyarrow.parquet as pq
 for f in ['liquidity','hist','quantiles','rates','dur','vel','candle_slices','episodes']:
     t=pq.read_table(f'data/processed/viz_prep/{f}.parquet'); print(f, t.num_rows, t.num_columns)
@@ -776,11 +776,11 @@ Overlays: anchor Close[t], Peak_H and Bottom_H markers, dashed duration connecto
 
 **G4 — Verify.** Update `src/phase1_viz_verify_ext.py` expectations to the new dropdown sets (10 H × 3 scales × 6 regimes × 3 liquidity × 3 markets). Then:
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python src/phase1_viz_build_ext.py && .venv/bin/python src/phase1_viz_verify_ext.py && ls -la reports/viz/phase_1_*.html
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python src/phase1_viz_build_ext.py && .venv/bin/python src/phase1_viz_verify_ext.py && ls -la reports/viz/phase_1_*.html
 ```
 Expected: the verify script ends with `PASS` (no `FAIL` lines); two HTML files listed, each under 2.5 MB.
 
-**G5 — Browser render check.** Use `browser_exec` with `new_tab('file:///home/yycuser/projects/OHLCVchecker/reports/viz/phase_1_dashboard.html')`, then `wait_for_load()`, then `capture_screenshot()`. Check `js('document.querySelectorAll(".plotly").length')` ≥ 4 for the dashboard (four panels) and ≥ 2 for the candle file. Check `js('window.__errors || []')` is empty after switching H to 250 via the dropdown (`js` to call `Plotly.relayout` or equivalent). Expected: screenshots show four charts and the dropdowns; no blank panels.
+**G5 — Browser render check.** Use `browser_exec` with `new_tab('file:///home/yycuser/projects/signals/ohlcvchecker/reports/viz/phase_1_dashboard.html')`, then `wait_for_load()`, then `capture_screenshot()`. Check `js('document.querySelectorAll(".plotly").length')` ≥ 4 for the dashboard (four panels) and ≥ 2 for the candle file. Check `js('window.__errors || []')` is empty after switching H to 250 via the dropdown (`js` to call `Plotly.relayout` or equivalent). Expected: screenshots show four charts and the dropdowns; no blank panels.
 
 ---
 
@@ -804,7 +804,7 @@ Every number in that file must come from `reports/phase1_*.csv` or `reports/phas
 
 **H4** Final test run.
 ```bash
-cd ~/projects/OHLCVchecker && .venv/bin/python -m pytest -q 2>&1 | tail -3
+cd ~/projects/signals/ohlcvchecker && .venv/bin/python -m pytest -q 2>&1 | tail -3
 ```
 Expected: `11 passed` = 7 unit tests (B3) + 4 store tests (D4, one test function parametrized over 3 cases plus the dimension test), no failures. The store tests skip only if the store is absent.
 
@@ -812,7 +812,7 @@ Expected: `11 passed` = 7 unit tests (B3) + 4 store tests (D4, one test function
 
 After approval only:
 ```bash
-cd ~/projects/OHLCVchecker && git status --short && git add src/phase1_metrics.py src/phase1_target_eda_ext.py src/phase1_summary_ext.py src/phase1_viz_prep_ext.py src/phase1_viz_build_ext.py src/phase1_viz_candles.py src/phase1_viz_verify_ext.py tests pytest.ini reports docs config && git commit -m "phase-1: spec alignment (v2 metrics, path_eff unit fix, dashboard split)"
+cd ~/projects/signals/ohlcvchecker && git status --short && git add src/phase1_metrics.py src/phase1_target_eda_ext.py src/phase1_summary_ext.py src/phase1_viz_prep_ext.py src/phase1_viz_build_ext.py src/phase1_viz_candles.py src/phase1_viz_verify_ext.py tests pytest.ini reports docs config && git commit -m "phase-1: spec alignment (v2 metrics, path_eff unit fix, dashboard split)"
 ```
 Expected: git shows the commit; `opencode.json` and `.hermes/plans/` are NOT staged. Check with `git status --short` after the commit (only `?? opencode.json` and `?? .hermes/`).
 

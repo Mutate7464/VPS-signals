@@ -21,7 +21,7 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 VP = f"{ROOT}/data/processed/viz_prep"
 PROC = f"{ROOT}/data/processed"
 OUT_IMP = f"{PROC}/interim/impact_table.csv"

@@ -18,7 +18,7 @@ import numpy as np, pandas as pd, pyarrow.parquet as pq
 sys.path.insert(0, os.path.dirname(__file__))
 from phase1_metrics import atr14, fwd_window_metrics, swing_legs_for_symbol, zone_series
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 OUT = f"{PROC}/viz_prep/phase2_targets_probe.json"
 MINB = 250

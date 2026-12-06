@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 sys.path.insert(0, str(ROOT / "src"))
 import phase2_ml_tune as M  # noqa: E402
 import phase3_loader as L  # noqa: E402

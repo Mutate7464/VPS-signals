@@ -4,7 +4,7 @@
 #   B) 92-feature arm on the priority cell (H90 U5)
 # Sequence models (1D-CNN/TCN/GRU) are a separate stage and are NOT in this run.
 set -u
-cd /home/yycuser/projects/OHLCVchecker
+cd /home/yycuser/projects/signals/ohlcvchecker
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG=logs/phase3_suite_2026_11_28.log
 echo "=== phase3 suite start $(date -u) ===" > "$LOG"

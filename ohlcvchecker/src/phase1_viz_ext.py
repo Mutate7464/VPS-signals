@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 h = pd.read_csv(f"{ROOT}/reports/phase1_horizon_summary_ext.csv")
 rg = pd.read_csv(f"{ROOT}/reports/phase1_regime_summary_ext.csv")
 pv = pd.read_csv(f"{ROOT}/reports/phase1_pivot_summary_ext.csv")

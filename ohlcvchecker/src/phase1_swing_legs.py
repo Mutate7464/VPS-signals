@@ -17,7 +17,7 @@ import yaml
 
 from phase1_metrics import atr14, swing_legs_for_symbol
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 CFG = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 PROC = os.path.expanduser(CFG["paths"]["processed_dir"])
 MINB = CFG["data"]["min_history_bars"]

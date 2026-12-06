@@ -1,7 +1,7 @@
 # OHLCVchecker — Master Index (`idea.md`)
 
 ## Core Context & Constraints
-- **Root:** `~/projects/OHLCVchecker/` | **Raw OHLCV (Read-Only):** `~/projects/signals/data/raw_ohlcv/` (500+ tickers, ~10 yrs).
+- **Root:** `~/projects/signals/ohlcvchecker/` | **Raw OHLCV (Read-Only):** `~/projects/signals/data/raw_ohlcv/` (500+ tickers, ~10 yrs).
 - **Cadence & Selectivity:** Swing trading — Mon/Wed/Fri is a **display qualifier only** (shows where swing expectations sit), **not** a trading cadence; target **< 200 trades/yr** (~top 0.15% of ticker-days; prioritize **high precision / minimal false positives**, accepting higher false negatives).
 - **Human-in-the-Loop (HITL):** Every phase outputs fast pre-aggregated/sampled browser HTML charts (`reports/viz/`) for human visual confirmation before advancing; parameter edits live in `config/tuning_overrides.yaml` and review logs in `data/hitl_reviews.csv`.
 - **Token Hygiene:** Load only the active phase doc below; write full outputs to `reports/` and `src/`. Use Hermes for batch data/modeling and OpenCode via file-path handoffs for multi-file code/UI refactoring.

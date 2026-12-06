@@ -14,7 +14,7 @@ import os
 
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PROC = f"{ROOT}/data/processed"
 CFG = f"{ROOT}/config/tuning_overrides.yaml"
 

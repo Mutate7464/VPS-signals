@@ -6,15 +6,15 @@
 # Detached start (survives Hermes / session end) — recommended:
 #   systemd-run --user --unit=p2ml-continuous --collect \
 #     -p CPUQuota=110% -p MemoryMax=6.5G -p MemorySwapMax=0 \
-#     bash ~/projects/OHLCVchecker/scripts/p2ml_continuous.sh
+#     bash ~/projects/signals/ohlcvchecker/scripts/p2ml_continuous.sh
 # Status / stop:
 #   systemctl --user status p2ml-continuous ; systemctl --user stop p2ml-continuous
 # Logs:
-#   tail -f ~/projects/OHLCVchecker/logs/p2ml_continuous_$(date -u +%Y%m%d).log
+#   tail -f ~/projects/signals/ohlcvchecker/logs/p2ml_continuous_$(date -u +%Y%m%d).log
 #
 # Env: SLEEP (retry backoff s, 60) · MAX_ATTEMPTS (1000)
 set -uo pipefail
-cd "$HOME/projects/OHLCVchecker" || exit 3
+cd "$HOME/projects/signals/ohlcvchecker" || exit 3
 
 PY=".venv/bin/python"
 LOG="logs/p2ml_continuous_$(date -u +%Y%m%d).log"

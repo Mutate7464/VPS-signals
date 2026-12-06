@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 PY = str(ROOT / ".venv/bin/python")
 
 STEP_A = r'''

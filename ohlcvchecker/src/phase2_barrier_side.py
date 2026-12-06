@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-PROC = os.path.expanduser("~/projects/OHLCVchecker/data/processed")
+PROC = os.path.expanduser("~/projects/signals/ohlcvchecker/data/processed")
 FEAT = f"{PROC}/features.parquet"
 FOLDS = f"{PROC}/interim/folds.json"
 SCREEN = f"{PROC}/viz_prep/phase2_screen.json"

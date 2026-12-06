@@ -18,7 +18,7 @@ import collections, glob, json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd, pyarrow.parquet as pq
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 PROC = ROOT / "data/processed"
 REP = ROOT / "reports"
 VIZ = REP / "viz"

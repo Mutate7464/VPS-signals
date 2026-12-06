@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np, pandas as pd, pyarrow.compute as pc, pyarrow.parquet as pq, yaml
 
-ROOT = Path(os.path.expanduser("~/projects/OHLCVchecker"))
+ROOT = Path(os.path.expanduser("~/projects/signals/ohlcvchecker"))
 sys.path.insert(0, str(ROOT / "src"))
 import targets as T, phase3_loader as L  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402

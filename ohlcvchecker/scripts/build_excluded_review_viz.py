@@ -19,7 +19,7 @@ from collections import Counter
 
 import yaml
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 PRUNE = f"{ROOT}/data/processed/interim/prune_v2.json"
 SCREEN = f"{ROOT}/data/processed/viz_prep/phase2_screen_v2.json"
 REVIEW = f"{ROOT}/config/screen_manual_review.yaml"

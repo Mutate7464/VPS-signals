@@ -3,7 +3,7 @@
 # Strips the degenerate tb_bin rows from the ext JSONLs so the resumable runner recomputes
 # them, runs USD then CAD, then regenerates the ext summaries. Detached via systemd-run.
 set -uo pipefail
-cd "$HOME/projects/OHLCVchecker" || exit 3
+cd "$HOME/projects/signals/ohlcvchecker" || exit 3
 PY=.venv/bin/python
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG="logs/p2ml_ext_tbbin_$(date -u +%Y%m%d).log"

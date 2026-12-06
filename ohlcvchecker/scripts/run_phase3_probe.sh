@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phase 3 probe: Precision@K on the gated C cell (H90 U5), both feature arms.
 set -u
-cd ~/projects/OHLCVchecker
+cd ~/projects/signals/ohlcvchecker
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 LOG=logs/phase3_probe_2026_11_28.log
 echo "=== phase3 probe start $(date -u) ===" > "$LOG"

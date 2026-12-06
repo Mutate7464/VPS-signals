@@ -11,7 +11,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
-ROOT = "/home/yycuser/projects/OHLCVchecker"
+ROOT = "/home/yycuser/projects/signals/ohlcvchecker"
 cfg = yaml.safe_load(open(f"{ROOT}/config/settings.yaml"))
 want = cfg["target_eda"]["pivot_R"]
 p2 = yaml.safe_load(open(f"{ROOT}/config/tuning_overrides.yaml"))["phase2_targets"]["pivot_R"]

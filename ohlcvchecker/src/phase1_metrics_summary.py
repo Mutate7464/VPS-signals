@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = os.path.expanduser("~/projects/OHLCVchecker")
+ROOT = os.path.expanduser("~/projects/signals/ohlcvchecker")
 SRC = f"{ROOT}/data/processed/excursions_ext.parquet"
 OUT = f"{ROOT}/reports/phase1_metrics_summary.csv"
 CAP = 200_000
