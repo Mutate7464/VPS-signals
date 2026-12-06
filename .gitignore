@@ -1,5 +1,13 @@
+# generated data: regenerable from raw bars + scripts (see ../PROCESS.md)
 data/processed/
 logs/
-runs/
+catboost_info/
 .venv/
 __pycache__/
+.pytest_cache/
+.hermes/locks.json
+# large generated run outputs
+*.jsonl
+*.pretbbin.bak
+reports/p2ml_picks_*.json
+reports/**/*_payload.json
