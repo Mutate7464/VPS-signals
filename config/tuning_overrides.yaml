@@ -225,3 +225,25 @@ phase3_gate2_close:
   shap: "Not installed. Native gain importance used as driver proxy."
   open_items_moved_to: "backlog.md section 'Phase 3 — parked at gate close 2026-12-03'"
   commit: "phase-3: close gate 2 (tabular suite, candidates parked)"
+
+# P2-ML decisions 2026-12-03 (human, in chat, on reports/handover_p2ml_2026_12_03.md rev 2 §12)
+p2ml_decisions_2026_12_03:
+  opencode: "APPROVED: opencode may edit tests/*, scripts/*, docs/kanban/* (opencode.json). WIs live in docs/kanban/ (token-lean cards, <=400-token body)."
+  train_cap: "LARGEST DATASET within host limits: no subsample cap (all purged train rows; USD fold2023 ~2.0M rows). Ridge via chunked normal equations (no float64 copy of X). Run under MemoryMax=6.5G; on OOM fall back to cap 1.6M and log it in the summary (never silent)."
+  compute: "Long runs ALLOWED. Sustained CPU <= 60% of 2 vCPU: systemd-run --user --scope CPUQuota=110% (scripts/run_throttled.sh). One heavy job at a time."
+  purge: "Label-end-date purge (t1 = date of bar t+H per ticker), purge = H per horizon. Supersedes fixed 120-bar purge for P2-ML."
+  weighting: "Classifiers train UNWEIGHTED by default (R1). |R| weighting only as an explicit variant scored with weighted metrics vs weighted prior."
+  grid: "Section 7 grid of the handover approved (lgb_tb lambda fixed 10, 400 trees; + xs_rank, baselines, precision@K at 200 picks/yr/market)."
+
+# P2-ML RUN-2 rulings (human, 2026-12-05: "proceed with recommendations; okay with marginally useful models").
+# Recorded after the verdict rev 3 + leak verification. Nothing is promoted; the gate stays open.
+p2ml_gate_2026_12_05:
+  human_ruling: "Proceed with the verdict recommendations. Marginally useful models are acceptable: keep them on file (Tier B), do not promote any to a candidate."
+  tier_a_carry: "lgb_xs (primary, xs_rank_H) with CAD first; lgb_huber_vnr carried as the secondary regression family."
+  usd: "DROPPED from the P2-ML carry. lgb_xs best_iter=1 on H70 and H120 (no convergence) and USD IC ~ 0; CAD is the model market for this thread."
+  ext_targets: "ALL kept as Tier B on file (marginal accepted): lvol_H (forward realised vol; GATED -> RESOLVED by WI-009 2026-12-06: lgb_huber_lvol beats the base_lvol trailing-vol baseline in 20/20 cells, mean +0.113 USD / +0.070 CAD; ridge_lvol 92-feat is worse than the baseline; still a volatility target, NOT a return edge), dist_ext_H, lmfemae_H (weak-positive, ~0.02-0.06), meta_H (USD only; PR-AUC lift +0.006 over base), tb_H up-vs-down (NOT an edge: AUC ~ 0.5; PR-AUC is class imbalance)."
+  k_scope: "200 picks/yr PER MARKET for P2-ML (unchanged). Phase-3's 300/yr total (200 CAD + 100 USD) governs the Phase-3 gate only; reconcile only if a P2-ML candidate is promoted."
+  preconditions_open: "Before any use of a P2-ML signal: (1) DONE - mutant check on the candidate's own label xs_rank_H PASSED 2026-12-06 (mutant IC +1.0000 on all 8 cells, shuffled within +/-0.05; reports/p2ml_mutant_check_2026_12_06.json); (2) multiple-comparisons rule (Bonferroni or a pre-registered holdout) - OPEN; (3) holdout / forward confirmation - OPEN; (4) AUC threshold (proposed >= 0.58, unratified) - OPEN."
+  caveats: "Survivors-only universe (all sampled last bars 2026-11-20); no clean holdout (walk-forward, every year a test year); overlapping forward windows (adjacent rows share H bars)."
+  evidence: "reports/02_p2ml_verdict_2026_12_04.md (rev 3), reports/02_p2ml_leak_verify_2026_12_05.md, reports/viz/phase_2_p2ml_evidence.html"
+  commit: "PENDING (gate open; one phase-N commit at close)"

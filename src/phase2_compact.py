@@ -1,6 +1,8 @@
 """Phase 2 WI-10: collinearity prune (train <= 2015 sample) and compaction into features.parquet.
 
-Prune: |Spearman| >= 0.90 on a ~300k-row sample of bars dated <= 2015-12-31, which is the
+Kept set: the ratified interim/prune_v2.json list (default). `--greedy` runs the diagnostic
+greedy prune instead; its output is NOT the stored set (it kept 101 of 175 on 2026-11-27).
+Greedy prune: |Spearman| >= 0.90 on a ~300k-row sample of bars dated <= 2015-12-31, which is the
 earliest fold's training set and a subset of every later fold's training set (leak-free for all
 folds). Greedy keep: features ordered by window ascending then family; a feature is dropped if its
 |rho| with any already-kept feature is >= 0.90. Metafeatures are not pruned.
@@ -32,6 +34,7 @@ LABA = f"{PROC}/interim/labels_a"
 ZONE = f"{PROC}/interim/zone_entry_h70120"
 OUT = f"{PROC}/features.parquet"
 PRUNE_LOG = f"{PROC}/interim/prune_log.json"
+PRUNE_V2 = f"{PROC}/interim/prune_v2.json"
 R_SET = [34, 45, 55]
 XS_KEYS = ["rvol_21", "natr_21", "don_pos_55", "cmf_21", "ret1", "rsi_13", "heat_21", "sma_ratio_55"]
 FAM_ORDER = {"bar": 0, "trend": 1, "momentum": 2, "volatility": 3, "location": 4, "volume": 5,
@@ -159,11 +162,26 @@ def build_symbol_table(mkt, sym, kept):
     return pd.DataFrame(out)
 
 
+def ratified_kept(man):
+    """Ratified kept set = interim/prune_v2.json (pairwise-complete prune, accepted 2026-11-25;
+    rvol_55_rk55 drop 2026-11-26). The store must hold exactly the features the screen gated on."""
+    kept_set = set(json.load(open(PRUNE_V2))["kept"])
+    names = [m["name"] for m in man]
+    missing = sorted(kept_set - set(names))
+    if missing:
+        raise ValueError(f"ratified kept features missing from manifest: {missing}")
+    return [n for n in names if n in kept_set]
+
+
 def main():
     t0 = time.time()
     man = feature_names()
-    kept = prune(man)
-    print(f"prune: candidates={len(man)} kept={len(kept)} ({time.time() - t0:.0f}s)", flush=True)
+    if "--greedy" in sys.argv:  # diagnostic only: the greedy prune is NOT the ratified set
+        kept = prune(man)
+        print(f"greedy prune (diagnostic): candidates={len(man)} kept={len(kept)}", flush=True)
+    else:
+        kept = ratified_kept(man)
+    print(f"kept features={len(kept)} ({time.time() - t0:.0f}s)", flush=True)
     tmp = OUT + ".tmp"
     writer = None
     n_rows = 0

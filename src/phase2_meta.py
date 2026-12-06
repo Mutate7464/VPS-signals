@@ -25,18 +25,19 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, os.path.dirname(__file__))
 from phase1_metrics import atr14  # noqa: E402
-from phase2_features import PROC, FULL_DIR, clean_frame  # noqa: E402
+from phase2_features import PROC, FULL_DIR, kept_with_prev  # noqa: E402
 
 OUT_DIR = f"{PROC}/interim/meta"
 DONE = f"{OUT_DIR}/_done.txt"
 
 
-def meta_for(df, feat):
-    """df: clean frame (date, open, high, low, close, volume). feat: feature frame rows aligned to df."""
+def meta_for(df, feat, prev_c=None):
+    """df: kept frame (date, open, high, low, close, volume). feat: feature frame rows aligned to df.
+    prev_c: raw-sequence prior-session close per kept row (see phase2_features.kept_with_prev)."""
     c = df["close"].to_numpy(float)
     h = df["high"].to_numpy(float)
     l = df["low"].to_numpy(float)
-    atr = atr14(h, l, c)
+    atr = atr14(h, l, c, prev_c=prev_c)
     atr = np.where(atr > 0, atr, np.nan)
     vol20 = pd.Series(atr / c).rolling(20, min_periods=10).mean()
     q1 = vol20.expanding(min_periods=10).quantile(1 / 3)
@@ -75,13 +76,13 @@ def main():
             with open(DONE, "a") as fh:
                 fh.write(key + "\n")
             continue
-        df = clean_frame(pq.read_table(f).to_pandas())
+        df, prev_c, _ = kept_with_prev(pq.read_table(f).to_pandas())
         if len(df) < 250:
             with open(DONE, "a") as fh:
                 fh.write(key + "\n")
             continue
         feat = pq.read_table(fp, columns=["rvol_21", "gap_atr"]).to_pandas()
-        m = meta_for(df, feat)
+        m = meta_for(df, feat, prev_c=prev_c)
         m.insert(0, "ticker", sym)
         m.insert(0, "market", mkt)
         m["mkt_usd"] = np.int8(1 if mkt == "USD" else 0)

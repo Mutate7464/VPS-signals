@@ -64,10 +64,17 @@ def _hma(c, W):
     return _wma(raw, sq)
 
 
-def build_features(o, h, l, c, v):
-    """Return (dict name -> pd.Series float64, dict name -> (family, window, normaliser))."""
+def build_features(o, h, l, c, v, prev_c=None, prev_tp=None):
+    """Return (dict name -> pd.Series float64, dict name -> (family, window, normaliser)).
+
+    prev_c / prev_tp: prior-session close and typical price per bar, taken from the raw
+    sequence (including ok=False bars). A one-step quantity then spans one real session even
+    when flagged bars were dropped from the rows passed in. Default (None): the previous row.
+    Window statistics always run on the rows passed in.
+    """
     O, H, L, C, V = (pd.Series(np.asarray(x, np.float64)) for x in (o, h, l, c, v))
-    prev_c = C.shift(1)
+    prev_c = C.shift(1) if prev_c is None else pd.Series(np.asarray(prev_c, np.float64))
+    tp_prev = ((H + L + C) / 3).shift(1) if prev_tp is None else pd.Series(np.asarray(prev_tp, np.float64))
     tr = pd.concat([H - L, (H - prev_c).abs(), (L - prev_c).abs()], axis=1).max(axis=1)
     tr.iloc[0] = (H - L).iloc[0]
     atr = tr.ewm(alpha=1 / 14, adjust=False).mean()
@@ -89,14 +96,14 @@ def build_features(o, h, l, c, v):
         put(f"hma_slope_{W}", (hma - hma.shift(1)) / atrn, "trend", W, "atr")
         natr = tr.rolling(W, min_periods=W).mean() / C
         put(f"natr_{W}", natr, "volatility", W, "ratio")
-        yz = pd.Series(yang_zhang(o, h, l, c, W))
+        yz = pd.Series(yang_zhang(o, h, l, c, W, prev_c=prev_c.to_numpy()))
         put(f"yz_{W}", yz, "volatility", W, "log")
         hi = H.rolling(W, min_periods=W).max()
         lo = L.rolling(W, min_periods=W).min()
         put(f"don_pos_{W}", (C - lo) / (hi - lo).where(hi > lo), "location", W, "unit")
         put(f"don_width_{W}", (hi - lo) / atrn, "location", W, "atr")
         put(f"roc_{W}", C / C.shift(W) - 1, "momentum", W, "pct")
-        d = C.diff()
+        d = C - prev_c
         up = d.clip(lower=0).ewm(alpha=1 / W, adjust=False, min_periods=W).mean()
         dn = (-d).clip(lower=0).ewm(alpha=1 / W, adjust=False, min_periods=W).mean()
         put(f"rsi_{W}", 100 * up / (up + dn).where((up + dn) > 0), "momentum", W, "0-100")
@@ -107,8 +114,8 @@ def build_features(o, h, l, c, v):
             "volume", W, "unit")
         tp = (H + L + C) / 3
         mf = tp * V
-        pos = mf.where(tp > tp.shift(1), 0.0).rolling(W, min_periods=W).sum()
-        neg = mf.where(tp < tp.shift(1), 0.0).rolling(W, min_periods=W).sum()
+        pos = mf.where(tp > tp_prev, 0.0).rolling(W, min_periods=W).sum()
+        neg = mf.where(tp < tp_prev, 0.0).rolling(W, min_periods=W).sum()
         put(f"mfi_{W}", 100 * pos / (pos + neg).where((pos + neg) > 0), "volume", W, "0-100")
         amihud = (ret.abs() / (C * V).where((C * V) > 0)).rolling(W, min_periods=W).mean()
         put(f"amihud_log10_{W}", np.log10(amihud.where(amihud > 0)), "liquidity", W, "log")
@@ -132,13 +139,35 @@ def clean_frame(df):
     return df.sort_values("date").reset_index(drop=True)
 
 
+def kept_with_prev(df):
+    """Kept rows plus raw-sequence prior-session close and typical price, aligned to the kept rows.
+
+    Prior values come from the full raw sequence (ok=False bars included, non-positive prices set
+    to NaN). Keep rule is clean_frame's (ok==True, positive OHLC). Returns (frame, prev_c, prev_tp).
+    """
+    raw = df.sort_values("date").reset_index(drop=True)
+    rawpos = (raw[["open", "high", "low", "close"]] > 0).all(axis=1)
+    rc = raw["close"].where(rawpos)
+    tp = (raw["high"] + raw["low"] + raw["close"]) / 3
+    prev_c = rc.shift(1).to_numpy()
+    prev_tp = tp.where(rawpos).shift(1).to_numpy()
+    keep = ((raw["ok"] == True) & rawpos).to_numpy()  # noqa: E712 (same rule as clean_frame)
+    return raw.loc[keep].reset_index(drop=True), prev_c[keep], prev_tp[keep]
+
+
 def symbol_features(df):
-    """df: raw processed frame (date, open, high, low, close, volume, ok). Returns feature frame."""
-    df = clean_frame(df)
+    """df: raw processed frame (date, open, high, low, close, volume, ok). Returns feature frame.
+
+    One-step quantities (ret1, prior close in TR/ATR/gap/Yang-Zhang, RSI diff, MFI prior typical
+    price) use the raw previous session, including ok=False bars (see kept_with_prev).
+    Window statistics run on kept rows. Ref: ohlcv-data-hygiene step 2 (returns before any filter).
+    """
+    df, prev_c, prev_tp = kept_with_prev(df)
     n = len(df)
     if n < MINB:
         return None
-    f, _ = build_features(df["open"], df["high"], df["low"], df["close"], df["volume"])
+    f, _ = build_features(df["open"], df["high"], df["low"], df["close"], df["volume"],
+                          prev_c=prev_c, prev_tp=prev_tp)
     out = pd.DataFrame({k: v.to_numpy(np.float32) for k, v in f.items()})
     out.insert(0, "date", pd.to_datetime(df["date"]).to_numpy())
     return out

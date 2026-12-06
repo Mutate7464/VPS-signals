@@ -100,18 +100,26 @@ def fold_splits(
     purge: int | None = None,
     folds_path: Path = FOLDS_PATH,
     embargo: int | None = None,
+    t1: np.ndarray | None = None,
 ) -> list[tuple[dict, np.ndarray, np.ndarray, np.ndarray]]:
     """Return [(fold_meta, train_idx, val_idx, test_idx)] with calendar purge/embargo.
 
     Indices are positional into `df` (which must be one market, one row per date).
     Purge = `purge` bars (default settings.modeling.purge_bars) removed before the
     validation and test windows; embargo uses the same length by default.
+
+    `t1` (optional, aligned to `df`) is each row's label end date. When given, a
+    train row is kept only if t1 < the validation start date and a val row only if
+    t1 < the test start date; NaT t1 rows are dropped. This closes the leak where a
+    gappy ticker's label window reaches past a bar-counted purge boundary.
     """
     p = purge_bars() if purge is None else int(purge)
     e = p if embargo is None else int(embargo)
     udates = np.sort(df["date"].unique())
     di = np.searchsorted(udates, df["date"].to_numpy())
     folds = json.loads(Path(folds_path).read_text())["folds"]
+    if t1 is not None and np.asarray(t1).shape[0] != len(df):
+        raise ValueError("t1 must be aligned to df")
 
     def idx(ts, side="left"):
         return int(np.searchsorted(udates, np.datetime64(pd.Timestamp(ts)), side=side))
@@ -127,8 +135,18 @@ def fold_splits(
         m_tr = (di >= tr_lo) & (di <= tr_hi)
         m_va = (di >= va_lo) & (di <= va_hi)
         m_te = (di >= te_lo) & (di <= te_hi)
+        n_dropped_t1 = 0
+        if t1 is not None:
+            t1v = np.asarray(t1)
+            va_cut = udates[va_lo] if va_lo < len(udates) else None
+            te_cut = udates[te_lo] if te_lo < len(udates) else None
+            keep_tr = (t1v < va_cut) if va_cut is not None else ~pd.isna(t1v)
+            keep_va = (t1v < te_cut) if te_cut is not None else ~pd.isna(t1v)
+            n_dropped_t1 = int((m_tr & ~keep_tr).sum() + (m_va & ~keep_va).sum())
+            m_tr &= keep_tr
+            m_va &= keep_va
         meta = {"fold": f["fold"], "purge": p, "embargo": e,
-                "tr_hi": tr_hi, "va_lo": va_lo, "te_lo": te_lo,
+                "tr_hi": tr_hi, "va_lo": va_lo, "te_lo": te_lo, "n_dropped_t1": n_dropped_t1,
                 "n_train": int(m_tr.sum()), "n_val": int(m_va.sum()), "n_test": int(m_te.sum())}
         out.append((meta, np.flatnonzero(m_tr), np.flatnonzero(m_va), np.flatnonzero(m_te)))
     return out

@@ -17,12 +17,12 @@ RVOL_HI_THRESHOLD = 1.5
 ZONE_BAND = 0.05
 
 
-def atr14(h, l, c):
-    """Wilder ATR(14), causal."""
+def atr14(h, l, c, prev_c=None):
+    """Wilder ATR(14), causal. prev_c: prior-session close per bar (default: previous element of c)."""
     h = np.asarray(h, np.float64)
     l = np.asarray(l, np.float64)
     c = np.asarray(c, np.float64)
-    prev = np.roll(c, 1)
+    prev = np.roll(c, 1) if prev_c is None else np.asarray(prev_c, np.float64)
     tr = np.maximum(h - l, np.maximum(np.abs(h - prev), np.abs(l - prev)))
     tr[0] = h[0] - l[0]
     a = tr.copy()
@@ -63,13 +63,20 @@ def confirmed_pivot_cumsums(h, l, R):
     return np.cumsum(f_hi), np.cumsum(f_lo), np.cumsum(cf_hi), np.cumsum(cf_lo)
 
 
-def yang_zhang(o, h, l, c, w):
-    """Yang-Zhang volatility per bar over the w bars ending at t (NaN during warm-up)."""
+def yang_zhang(o, h, l, c, w, prev_c=None):
+    """Yang-Zhang volatility per bar over the w bars ending at t (NaN during warm-up).
+
+    prev_c: prior-session close per bar (e.g. from the raw sequence before any bar filter).
+    Default: the previous element of c.
+    """
     o = np.asarray(o, np.float64)
     h = np.asarray(h, np.float64)
     l = np.asarray(l, np.float64)
     c = np.asarray(c, np.float64)
-    prev_c = np.concatenate([[np.nan], c[:-1]])
+    if prev_c is None:
+        prev_c = np.concatenate([[np.nan], c[:-1]])
+    else:
+        prev_c = np.asarray(prev_c, np.float64)
     ovn = pd.Series(np.log(o / prev_c))
     opc = pd.Series(np.log(c / o))
     rs = pd.Series(np.log(h / c) * np.log(h / o) + np.log(l / c) * np.log(l / o))
