@@ -8,9 +8,9 @@ Recorded 2026-12-06 before deleting the OHLCV venv. Both venvs use CPython 3.14 
 - **Rebuild:** `cd ~/projects/signals && uv sync`
 - **Direct dependencies (pyproject):** numpy, pandas, pyarrow, pyyaml, psutil, pytest, scikit-learn, statsmodels, xgboost-cpu, matplotlib, ib_async, pandas_market_calendars, torch, lightgbm, catboost, dash, plotly, gunicorn.
 - **Used by:** the daily screener (`scripts/wi014_screener.py`), research scripts, tests, IBKR ingest (`ib_async`), and the visualizer dashboard (`gunicorn src.visualizer.app:server`, port 8050).
-- **Not removable yet:** the visualizer runs from this venv (gunicorn, PIDs started 2026-11-21). Stop it before deleting `.venv`, or rebuild the venv first.
+- **Status 2026-12-06:** `.venv` removed. The visualizer (gunicorn on 127.0.0.1:8050) was stopped first; it is not running. To restart: `uv sync`, then `uv run gunicorn --workers 1 --threads 2 --bind 127.0.0.1:8050 --timeout 120 --access-logfile - src.visualizer.app:server`.
 
-## 2. OHLCVchecker (`signals/ohlcvchecker/.venv`)
+## 2. OHLCVchecker (`signals/ohlcvchecker/.venv`) — removed 2026-12-06
 
 - **Source of truth:** none. The repo has no `pyproject.toml` or `uv.lock`. The exact versions below were captured from the installed venv (43 packages) before deletion. This list is the only record.
 - **Rebuild (approximate, verify with tests):**
