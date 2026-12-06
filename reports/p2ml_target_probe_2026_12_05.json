@@ -1,0 +1,1125 @@
+{
+ "generated": "2026-12-05T20:33:22Z",
+ "horizons": [
+  70,
+  90,
+  120
+ ],
+ "results": [
+  {
+   "symbol": "A",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "A",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "A",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 5047,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AA",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AA",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AA",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 2537,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AAL",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AAL",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AAL",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 3241,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "USD"
+  },
+  {
+   "symbol": "AAPL",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAPL",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAPL",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 1316,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAUC",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAUC",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAUC",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 804,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAV",
+   "H": 70,
+   "cols": {
+    "fwd_ret_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_70": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAV",
+   "H": 90,
+   "cols": {
+    "fwd_ret_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_90": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  },
+  {
+   "symbol": "AAV",
+   "H": 120,
+   "cols": {
+    "fwd_ret_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "tb_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "volreg_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "rvol_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "vnr_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lvol_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "dist_ext_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "lmfemae_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    },
+    "meta_120": {
+     "n": 4836,
+     "max_abs_diff": 0.0,
+     "nan_mismatch": 0,
+     "ok": true
+    }
+   },
+   "market": "CAD"
+  }
+ ],
+ "xs": [
+  {
+   "market": "USD",
+   "n_dates": 40,
+   "min_rho": 1.0,
+   "max_rho": 1.0,
+   "all_one": true
+  },
+  {
+   "market": "CAD",
+   "n_dates": 40,
+   "min_rho": 1.0,
+   "max_rho": 1.0,
+   "all_one": true
+  }
+ ],
+ "all_ok": true
+}

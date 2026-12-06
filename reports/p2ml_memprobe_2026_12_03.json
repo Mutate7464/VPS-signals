@@ -1,0 +1,26 @@
+[
+  {
+    "step": "A_read_market_USD",
+    "rows": 2979966,
+    "cols": 92,
+    "maxrss_mb": 4387.38671875
+  },
+  {
+    "step": "A_read_market_CAD",
+    "rows": 1463450,
+    "cols": 92,
+    "maxrss_mb": 2503.62890625
+  },
+  {
+    "step": "A2_stream_market_USD",
+    "rows": 2979966,
+    "row_groups": 1174,
+    "maxrss_mb": 2496.25390625
+  },
+  {
+    "step": "B_ridge_1.2M_x92_float64",
+    "rows": 1200000,
+    "cols": 92,
+    "maxrss_mb": 3141.94921875
+  }
+]
