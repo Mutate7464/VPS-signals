@@ -78,3 +78,16 @@ reports/**/_pass*_v*/
 reports/**/_ind_store.npz
 reports/**/_rand_precision.csv
 data/*.backup-*.csv
+
+# ── combined-repo hygiene (2026-12-06) ──
+# personal positions / cost basis: never commit
+IBKRDownload/OldList/holdings.csv
+config/holdings.csv
+# regenerable research outputs (see docs/projects/PROCESS.md)
+reports/**/*.parquet
+reports/**/*.npz
+reports/**/*.gz
+reports/**/*.pkl
+logs/*
+!logs/*.md
+state/

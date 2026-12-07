@@ -1,0 +1,11 @@
+ts_utc,stage,config_id,status,metric_name,metric_value,note
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N3:v21,EXCLUDE,events_per_year,13575.790907019144,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N5:v21,EXCLUDE,events_per_year,8541.36736554239,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N8:v21,EXCLUDE,events_per_year,5490.514357338196,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N13:v21,EXCLUDE,events_per_year,3408.77803099362,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N21:v21,EXCLUDE,events_per_year,2095.0544667274385,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N34:v21,EXCLUDE,events_per_year,1263.1146308113036,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N55:v21,EXCLUDE,events_per_year,761.1317228805834,verdict=exclude; reasons=year_chi2_p<0.01; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N89:v21,OK,events_per_year,457.2561531449408,verdict=keep; reasons=none; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N144:v21,OK,events_per_year,248.99373290793076,verdict=keep; reasons=none; universe=full; span_years=18.021
+2026-11-21T04:06:08+00:00,A-census,A-census:CAD:N233:v21,OK,events_per_year,133.84731084776664,verdict=keep; reasons=none; universe=full; span_years=18.021

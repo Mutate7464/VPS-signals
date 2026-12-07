@@ -1,0 +1,257 @@
+# Manual review of EXCLUDED features (phase 2 screen). Edit a decision, then rerun scripts/build_screen_viz.py.
+# decision: pending | confirm_exclude (accept exclusion) | learn_include (override: include in ML sensitivity run)
+# note: free text, for the reason
+allowed:
+- pending
+- confirm_exclude
+- learn_include
+decisions:
+  cmf_144:
+    decision: learn_include
+    note: "remain (rule 2026-11-27: remove only if redundant or superseded). Not redundant: prune_v2 kept it, not in redundancy_pairs. No better feature. Fails C gate 0/12 cells (best |IC| 0.0097 < 0.01 floor). Kept in feature set; included in ML sensitivity run. Reversible: set confirm_exclude to drop from ML."
+  heat_3:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  sma_ratio_3:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_3:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_5:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  natr_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_5:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_5:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_8:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_8:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_8:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_8:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rvol_8:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  sma_ratio_8:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_13:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_13:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_13:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rsi_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_13:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_13:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_21:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  hma_slope_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  roc_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rvol_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  sma_ratio_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_21:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_34:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_34:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  roc_34:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rsi_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_34:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_34:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_45:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  heat_45:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  hma_slope_45:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_45:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rvol_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_45:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_45:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  amihud_log10_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  cmf_55:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  don_pos_55:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_55:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_55:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_55:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_55:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  roc_89:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rsi_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  rvol_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  sma_ratio_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  yz_89:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_144:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  don_pos_144:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  ema_ratio_144:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_144:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  roc_144:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_144_rk144:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  sma_ratio_144:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  amihud_log10_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  heat_233:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  natr_233:
+    decision: confirm_exclude
+    note: "human 2026-11-27 (proceed with prun recommendations): kept partner stays; pruned feature excluded from screen and model; not in the ratified features.parquet store (candidate column still in interim/features parts)"
+  roc_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  rvol_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  sma_ratio_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'
+  yz_233:
+    decision: confirm_exclude
+    note: 'rho>0.95 vs kept partner (prune v2); dropped 2026-11-26 per human: drop >.95, leave the rest'

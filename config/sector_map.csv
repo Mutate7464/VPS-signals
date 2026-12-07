@@ -1,1073 +1,932 @@
 symbol,market,sector,industry,sub_group,company_name,tc_rating
-AAPL,CAD,Technology,Hardware,Consumer electronics,APPLE INC,0
-AAUC,CAD,Basic Materials,Metals and mining,Gold,ALLIED GOLD CORP,0
-AAV,CAD,Oil & Gas,,,Advantage Energy Ltd,47
-ABT,CAD,Medical Devices & Instruments,,,Abbott Laboratories CDR (CAD Hedged),46
-ABX,CAD,Basic Materials,Metals and mining,Gold,BARRICK MINING CORPORATION,0
-AC,CAD,Transportation,,,Air Canada,42
-ACO.X,CAD,Utilities,Utilities: regulated,Utilities - Diversified,ATCO LTD,0
-AD.UN,CAD,Asset Management,,,Alaris Equity Partners Income Trust,64
-ADBE,CAD,Software,,,Adobe Inc CDR (CAD Hedged),62
-ADEN,CAD,Industrial Distribution,,,Adentra Inc,55
-AEM,CAD,Metals & Mining,Metals and mining,Gold,Agnico Eagle Mines Ltd,64
-AFM,CAD,,,,,
-AG,CAD,Basic Materials,Metals and mining,Silver,FIRST MAJESTIC SILVER CORP,0
-AGF.B,CAD,Asset Management,,,AGF Management Ltd,58
-AGI,CAD,Basic Materials,Metals and mining,Gold,ALAMOS GOLD INC,0
-ALA,CAD,Oil & Gas,Oil and gas,Oil and gas midstream,AltaGas Ltd,44
-ALS,CAD,Metals & Mining,,,Altius Minerals Corp,59
-ALV,CAD,,,,,
-AMAT,CAD,Semiconductors,,,Applied Materials Inc CDR (CAD Hedged),50
-AMD,CAD,Semiconductors,,,Advanced Micro Devices Inc CDR (CAD Hedged),49
-AMZN,CAD,Consumer Cyclical,Retail - Cyclical,Internet retail,AMAZON COM INC,0
-ANET,CAD,Hardware,,,Arista Networks Inc CDR (CAD Hedged),51
-APM,CAD,Metals & Mining,,,Andean Precious Metals Corp,55
-APR.UN,CAD,REITs,,,Automotive Properties Real Estate Investment Trust,60
-AQN,CAD,Utilities - Regulated,,,Algonquin Power & Utilities Corp,42
-ARE,CAD,Industrials,Construction,Engineering and construction,AECON GROUP INC,0
-ARG,CAD,Metals & Mining,,,Amerigo Resources Ltd,75
-ARIS,CAD,Basic Materials,Metals and mining,Gold,ARIS MINING CORPORATION,0
-ASM,CAD,Metals & Mining,,,Avino Silver & Gold Mines Ltd,61
-ASML,CAD,Semiconductors,,,ASML Holding NV CDR (CAD Hedged),57
-ATD,CAD,Retail - Cyclical,Retail - Cyclical,Specialty retail,Alimentation Couche-Tard Inc,53
-ATH,CAD,Energy,Oil and gas,Oil and gas E&P,ATHABASCA OIL CORP,0
-ATRL,CAD,Industrials,Construction,Engineering and construction,ATKINSREALIS GROUP INC,0
-ATS,CAD,Industrials,Industrial products,Specialty industrial machinery,ATS CORPORATION (CANADA),0
-ATZ,CAD,Consumer Cyclical,Retail - Cyclical,Apparel retail,ARITZIA INC,0
-AVGO,CAD,Semiconductors,,,Broadcom Inc CDR (CAD Hedged),62
-AYA,CAD,Metals & Mining,Metals and mining,Silver,Aya Gold & Silver Inc,71
-BAM,CAD,Asset Management,Asset management,Asset management,Brookfield Asset Management Ltd,56
-BB,CAD,Technology,Software,Software - Infrastructure,BLACKBERRY LTD,0
-BBD.B,CAD,Industrials,Aerospace and defense,Aerospace and defense,BOMBARDIER INC,0
-BBUC,CAD,Conglomerates,,,Brookfield Business Corp,40
-BCE,CAD,Telecommunication Services,,,BCE Inc,54
-BDGI,CAD,Construction,,,Badger Infrastructure Solutions Ltd,41
-BDT,CAD,Construction,,,Bird Construction Inc,49
-BEP.UN,CAD,Utilities - Independent Power Producers,,,Brookfield Renewable Partners LP,46
-BHC,CAD,Healthcare,Drug manufacturers,Drug manufacturers - Specialty and generic,BAUSCH HEALTH COMPANIES INC,0
-BIP.UN,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Diversified,Brookfield Infrastructure Partners LP,55
-BIPC,CAD,Utilities - Regulated,,,Brookfield Infrastructure Corp,51
-BIR,CAD,Energy,Oil and gas,Oil and gas E&P,BIRCHCLIFF ENERGY,0
-BK,CAD,Asset Management,,,Canadian Banc Corp,56
-BKNG,CAD,Travel & Leisure,,,Booking Holdings Inc CDR (CAD Hedged),42
-BMO,CAD,Financial Services,Banks,Banks - Diversified,BANK OF MONTREAL,0
-BN,CAD,Financial Services,Asset management,Asset management,BROOKFIELD CORPORATION,0
-BNS,CAD,Banks,,,Bank of Nova Scotia,52
-BOFA,CAD,Banks,,,Bank of America Corp CDR (CAD Hedged),54
-BPF.UN,CAD,Restaurants,,,Boston Pizza Royalties Income Fund,48
-BRK,CAD,Insurance,,,Berkshire Hathaway Inc CDR (CAD Hedged),59
-BTB.UN,CAD,REITs,,,BTB Real Estate Investment Trust,55
-BTE,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Baytex Energy Corp,60
-BTO,CAD,Basic Materials,Metals and mining,Gold,B2GOLD CORP,0
-BX,CAD,Asset Management,,,Blackstone Inc CDR (CAD Hedged),52
-BYD,CAD,Vehicles & Parts,,,Boyd Group Services Inc,41
-CAE,CAD,Aerospace & Defense,,,CAE Inc,42
-CAR.UN,CAD,Real Estate,REITs,REIT - Residential,CANADIAN APARTMENT PROPERTIES REAL,0
-CAS,CAD,Packaging & Containers,,,Cascades Inc,64
-CATR,CAD,Farm & Heavy Construction Machinery,,,Caterpillar Inc CDR (CAD Hedged),48
-CCL.B,CAD,Packaging & Containers,,,CCL Industries Inc,52
-CCO,CAD,Energy,Other energy sources,Uranium,CAMECO CORP,0
-CDE,CAD,Metals & Mining,,,Coeur Mining Inc,55
-CEU,CAD,Energy,Oil and gas,Oil and gas equipment and services,CES ENERGY SOLUTIONS CORP,0
-CF,CAD,Capital Markets,,,Canaccord Genuity Group Inc,48
-CFP,CAD,Basic Materials,Forest products,Lumber and wood production,CANFOR CORP NEW,0
-CFW,CAD,Oil & Gas,,,Calfrac Well Services Ltd,69
-CG,CAD,Metals & Mining,,,Centerra Gold Inc,64
-CGG,CAD,Metals & Mining,,,China Gold International Resources Corp Ltd,72
-CGO,CAD,Telecommunication Services,,,COGECO Inc,41
-CGX,CAD,Media - Diversified,,,Cineplex Inc,46
-CGY,CAD,Aerospace & Defense,,,Calian Group Ltd,61
-CHE.UN,CAD,Chemicals,,,Chemtrade Logistics Income Fund,64
-CHP.UN,CAD,Real Estate,REITs,REIT - Retail,CHOICE PROPERTIES REIT,0
-CHR,CAD,Transportation,,,Chorus Aviation Inc,50
-CIA,CAD,Basic Materials,Metals and mining,Other industrial metals and mining,CHAMPION IRON LTD,0
-CIGI,CAD,Real Estate,,,Colliers International Group Inc,46
-CJ,CAD,Oil & Gas,,,Cardinal Energy Ltd,57
-CJT,CAD,Transportation,,,Cargojet Inc,41
-CLS,CAD,Technology,Hardware,Electronic components,CELESTICA INC,0
-CM,CAD,Banks,Banks,Banks - Diversified,Canadian Imperial Bank of Commerce,48
-CNQ,CAD,Oil & Gas,,,Canadian Natural Resources Ltd,63
-CNR,CAD,Transportation,,,Canadian National Railway Co,47
-COST,CAD,Retail - Defensive,,,Costco Wholesale Corp CDR (CAD Hedged),45
-CPKR,CAD,Consumer Packaged Goods,,,Canada Packers Inc,40
-CPX,CAD,Utilities,Utilities: independent power producers,Utilities - Independent power producers,CAPITAL POWER CORPORATION,0
-CRM,CAD,Software,,,Salesforce Inc CDR (CAD Hedged),52
-CRON,CAD,Drug Manufacturers,,,Cronos Group Inc,71
-CRR.UN,CAD,REITs,,,Crombie Real Estate Investment Trust,40
-CRT.UN,CAD,REITs,,,CT Real Estate Investment Trust,59
-CRWD,CAD,Software,,,CrowdStrike Holdings Inc CDR (CAD Hedged),40
-CS,CAD,Metals & Mining,,,Capstone Copper Corp,70
-CSCO,CAD,Hardware,,,Cisco Systems Inc CDR (CAD Hedged),51
-CSH.UN,CAD,Real Estate,REITs,REIT - Healthcare facilities,CHARTWELL RETIREMENT RESIDENCES,0
-CSU,CAD,Software,,,Constellation Software Inc,58
-CTC.A,CAD,Retail - Cyclical,Retail - Cyclical,Specialty retail,Canadian Tire Corp Ltd,54
-CU,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Diversified,Canadian Utilities Ltd,42
-CURA,CAD,Healthcare,Drug manufacturers,Drug manufacturers - Specialty and generic,CURALEAF HOLDINGS  INC,0
-CVE,CAD,Energy,Oil and gas,Oil and gas integrated,CENOVUS ENERGY INC,0
-CVVY,CAD,Oil & Gas,,,Cavvy Energy Ltd,68
-DBM,CAD,Industrial Distribution,,,Doman Building Materials Group Ltd,54
-DCBO,CAD,Software,,,Docebo Inc,47
-DF,CAD,Asset Management,,,Dividend 15 Split Corp II,68
-DFY,CAD,Insurance,,,Definity Financial Corp,49
-DHT.UN,CAD,Drug Manufacturers,,,DRI Healthcare Trust,64
-DIR.UN,CAD,REITs,REITs,REIT - Industrial,Dream Industrial Real Estate Investment Trust,44
-DIS,CAD,Media - Diversified,,,The Walt Disney Co CDR (CAD Hedged),44
-DML,CAD,Energy,Other energy sources,Uranium,DENISON MINES CORPORATION,0
-DNG,CAD,Metals & Mining,,,Dynacor Group Inc,53
-DOL,CAD,Consumer Defensive,Retail: defensive,Discount stores,DOLLARAMA INC,0
-DPM,CAD,Basic Materials,Metals and mining,Gold,DPM METALS INC,0
-DSG,CAD,Software,,,The Descartes Systems Group Inc,57
-DSV,CAD,Basic Materials,Metals and mining,Silver,DISCOVERY MINING LTD,0
-DXT,CAD,Business Services,,,Dexterra Group Inc,44
-ECOR,CAD,Metals & Mining,,,Ecora Royalties PLC,57
-EDR,CAD,Basic Materials,Metals and mining,Silver,ENDEAVOUR SILVER CORP,0
-EDV,CAD,Metals & Mining,Metals and mining,Gold,Endeavour Mining PLC,66
-EFN,CAD,Business Services,,,Element Fleet Management Corp,46
-EFR,CAD,Energy,Other energy sources,Uranium,ENERGY FUELS INC,0
-EFX,CAD,Energy,Oil and gas,Oil and gas equipment and services,ENERFLEX LTD,0
-EIF,CAD,Transportation,,,Exchange Income Corp,47
-ELD,CAD,Basic Materials,Metals and mining,Gold,ELDORADO GOLD CORP,0
-ELE,CAD,Metals & Mining,,,Elemental Royalty Corp,45
-ELF,CAD,Insurance,,,E-L Financial Corp Ltd,73
-EMA,CAD,Utilities,Utilities: regulated,Utilities - Regulated electric,EMERA INC,0
-EMP.A,CAD,Retail - Defensive,,,Empire Co Ltd,44
-ENB,CAD,Energy,Oil and gas,Oil and gas midstream,ENBRIDGE INC,0
-ENGH,CAD,Software,,,Enghouse Systems Ltd,57
-ENS,CAD,Asset Management,,,E Split Corp,59
-EPRX,CAD,Biotechnology,,,Eupraxia Pharmaceuticals Inc,57
-EQX,CAD,Metals & Mining,Metals and mining,Gold,Equinox Gold Corp,55
-ERO,CAD,Basic Materials,Metals and mining,Copper,ERO COPPER CORP,0
-ESI,CAD,Oil & Gas,,,Ensign Energy Services Inc,49
-ET,CAD,Hardware,,,Evertz Technologies Ltd,42
-EXE,CAD,Healthcare Providers & Services,,,Extendicare Inc,45
-F,CAD,Vehicles & Parts,,,Ford Motor Co CDR (CAD Hedged),63
-FCR.UN,CAD,REITs,REITs,REIT - Retail,First Capital REIT,47
-FDY,CAD,Metals & Mining,,,Faraday Copper Corp,44
-FEC,CAD,Oil & Gas,,,Frontera Energy Corp,54
-FFH,CAD,Insurance,,,Fairfax Financial Holdings Ltd,44
-FFN,CAD,Asset Management,,,North American Financial 15 Split Corp,69
-FISV,CAD,Software,,,Fiserv Inc CDR (CAD Hedged),53
-FM,CAD,Metals & Mining,,,First Quantum Minerals Ltd,60
-FNV,CAD,Basic Materials,Metals and mining,Gold,FRANCO NEVADA CORP,0
-FRU,CAD,Oil & Gas,,,Freehold Royalties Ltd,59
-FSV,CAD,Real Estate,,,FirstService Corp,43
-FSZ,CAD,Asset Management,,,Fiera Capital Corp,40
-FTG,CAD,Aerospace & Defense,,,Firan Technology Group Corp,62
-FTN,CAD,Asset Management,,,Financial 15 Split Corp,68
-FTS,CAD,Utilities - Regulated,,,Fortis Inc,43
-FTT,CAD,Industrials,Industrial distribution,Industrial distribution,FINNING INTERNATIONAL INC,0
-FVI,CAD,Metals & Mining,Metals and mining,Gold,Fortuna Mining Corp,77
-GAU,CAD,Metals & Mining,,,Galiano Gold Inc,73
-GDV,CAD,Asset Management,,,Global Dividend Growth Split Corp,63
-GE,CAD,Aerospace & Defense,,,GE Aerospace CDR (CAD Hedged),52
-GEI,CAD,Oil & Gas,,,Gibson Energy Inc,50
-GEV,CAD,Industrial Products,,,GE Vernova Inc CDR (CAD Hedged),49
-GFL,CAD,Industrials,Waste management,Waste management,GFL ENVIRONMENTAL INC.,0
-GFR,CAD,Oil & Gas,,,Greenfire Resources Ltd,42
-GGD,CAD,Metals & Mining,,,GoGold Resources Inc,65
-GIB.A,CAD,Software,Software,Information technology services,CGI Inc,57
-GMIN,CAD,Basic Materials,Metals and mining,Gold,G MINING VENTURES CORP,0
-GOOG,CAD,Communication Services,Interactive media,Internet content and information,ALPHABET INC,0
-GOOS,CAD,Manufacturing - Apparel & Accessories,,,Canada Goose Holdings Inc,48
-GRGD,CAD,Retail - Cyclical,,,Groupe Dynamite Inc,61
-GRT.UN,CAD,REITs,,,Granite Real Estate Investment Trust,50
-GS,CAD,Capital Markets,,,The Goldman Sachs Group Inc CDR (CAD Hedged),66
-GSY,CAD,Credit Services,,,goeasy Ltd,43
-GUD,CAD,Drug Manufacturers,,,KNIGHT THERAPEUTICS Inc,64
-GWO,CAD,Insurance,,,Great-West Lifeco Inc,50
-H,CAD,Utilities - Regulated,,,Hydro One Ltd,46
-HBM,CAD,Basic Materials,Metals and mining,Copper,HUDBAY MINERALS INC,0
-HD,CAD,Retail - Cyclical,,,The Home Depot Inc CDR (CAD Hedged),45
-HLF,CAD,,,,,
-HME,CAD,,,,,
-HMMC,CAD,Metals & Mining,,,Hemlo Mining Corp,55
-HON,CAD,Conglomerates,,,Honeywell International Inc CDR (CAD Hedged),65
-HPS.A,CAD,,,,,
-HR.UN,CAD,REITs,REITs,REIT - Diversified,H&R Real Estate Investment Trust,44
-HSLV,CAD,Metals & Mining,,,Highlander Silver Corp,52
-HSTR,CAD,Metals & Mining,,,Heliostar Metals Ltd,61
-HUT,CAD,Capital Markets,,,Hut 8 Corp,42
-HWX,CAD,Oil & Gas,,,Headwater Exploration Inc,57
-IAG,CAD,Insurance,,,iA Financial Corp Inc,57
-IBM,CAD,Software,,,International Business Machines Corp CDR (CAD Hedged),48
-IE,CAD,Metals & Mining,,,Ivanhoe Electric Inc,41
-IFC,CAD,Financial Services,Insurance,Insurance - Property and casualty,INTACT FINANCIAL CORPORATION,0
-IGM,CAD,Asset Management,,,IGM Financial Inc,51
-III,CAD,Metals & Mining,,,Imperial Metals Corp,50
-IMG,CAD,Basic Materials,Metals and mining,Gold,IAMGOLD CORP,0
-IMO,CAD,Oil & Gas,,,Imperial Oil Ltd,56
-IPO,CAD,Oil & Gas,,,InPlay Oil Corp,49
-ISO,CAD,Other Energy Sources,,,IsoEnergy Ltd,41
-ISRG,CAD,Medical Devices & Instruments,,,Intuitive Surgical Inc CDR (CAD Hedged),61
-ITH,CAD,Metals & Mining,,,International Tower Hill Mines Ltd,50
-IVN,CAD,Basic Materials,Metals and mining,Other industrial metals and mining,IVANHOE MINES LTD,0
-JPM,CAD,Banks,,,JPMorgan Chase & Co CDR (CAD Hedged),54
-JWEL,CAD,Consumer Packaged Goods,,,Jamieson Wellness Inc,58
-K,CAD,Basic Materials,Metals and mining,Gold,KINROSS GOLD CORP,0
-KEL,CAD,Oil & Gas,,,Kelt Exploration Ltd,52
-KEY,CAD,Oil & Gas,,,Keyera Corp,42
-KMP.UN,CAD,REITs,,,Killam Apartment Real Estate Investment Trust,46
-KNT,CAD,Metals & Mining,,,K92 Mining Inc,69
-KXS,CAD,Software,,,Kinaxis Inc,60
-L,CAD,Retail - Defensive,Retail: defensive,Grocery stores,Loblaw Companies Ltd,48
-LAC,CAD,Metals & Mining,Metals and mining,Other industrial metals and mining,Lithium Americas Corp,42
-LAR,CAD,Metals & Mining,,,Lithium Argentina AG,45
-LBS.PR.A,CAD,Asset Management,,,Life & Banc Split Corp,58
-LCFS,CAD,Chemicals,,,Tidewater Renewables Ltd,47
-LFE,CAD,Asset Management,,,Canadian Life Companies Split Corp,71
-LGD,CAD,,,,,
-LIF,CAD,Basic Materials,Steel,Steel,LABRADOR IRON ORE RTY CORPORATION,0
-LLY,CAD,Drug Manufacturers,,,Eli Lilly and Co CDR (CAD Hedged),55
-LNF,CAD,Retail - Cyclical,,,Leon's Furniture Ltd,55
-LNR,CAD,Vehicles & Parts,,,Linamar Corp,66
-LSPD,CAD,Software,Software,Software - Application,Lightspeed Commerce Inc,42
-LUG,CAD,Metals & Mining,Metals and mining,Gold,Lundin Gold Inc,70
-LULU,CAD,Retail - Cyclical,,,Lululemon Athletica Inc CDR (CAD Hedged),52
-LUN,CAD,Metals & Mining,Metals and mining,Copper,Lundin Mining Corp,61
-MA,CAD,Credit Services,,,Mastercard Inc CDR (CAD Hedged),55
-MAL,CAD,Aerospace & Defense,,,Magellan Aerospace Corp,53
-MARI,CAD,Metals & Mining,,,Marimaca Copper Corp,44
-MATR,CAD,Oil & Gas,,,Mattr Corp,43
-MAU,CAD,Metals & Mining,,,Montage Gold Corp,40
-MCD,CAD,,,,,
-MDA,CAD,Industrials,Aerospace and defense,Aerospace and defense,MDA SPACE LTD,0
-MDI,CAD,Metals & Mining,,,Major Drilling Group International Inc,57
-MER,CAD,Oil & Gas,,,Meren Energy Inc,60
-META,CAD,Interactive Media,,,Meta Platforms Inc CDR (CAD Hedged),41
-MFC,CAD,Insurance,Insurance,Insurance - Life,Manulife Financial Corp,56
-MFI,CAD,Consumer Defensive,Consumer packaged goods,Packaged foods,MAPLE LEAF FOODS,0
-MG,CAD,Vehicles & Parts,,,Magna International Inc,54
-MKP,CAD,Banks,,,MCAN Financial Group,50
-MNO,CAD,Metals & Mining,,,Meridian Mining PLC,50
-MRE,CAD,Vehicles & Parts,,,Martinrea International Inc,55
-MRG.UN,CAD,REITs,,,Morguard North American Residential Real Estate Investment Trust,43
-MRU,CAD,Consumer Defensive,Retail: defensive,Grocery stores,METRO INC,0
-MSA,CAD,Metals & Mining,,,Mineros SA,57
-MSFT,CAD,Technology,Software,Software - Infrastructure,MICROSOFT CDR (CAD HEDGED),0
-MTL,CAD,Industrials,Transportation,Trucking,MULLEN GROUP LTD,0
-MTY,CAD,Restaurants,,,MTY Food Group Inc,57
-MU,CAD,Technology,Semiconductors,Semiconductors,MICRON TECHNOLOGY INC CIBC CDR CAD HEDGED REG S,0
-MUX,CAD,Metals & Mining,,,McEwen Inc,59
-MX,CAD,Basic Materials,Chemicals,Chemicals,METHANEX CORP,0
-NA,CAD,Banks,Banks,Banks - Diversified,National Bank of Canada,49
-NEO,CAD,Chemicals,,,Neo Performance Materials Inc,55
-NFI,CAD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,NFI GROUP INC,0
-NFLX,CAD,Communication Services,Media - Diversified,Entertainment,NETFLIX INC CIBC CDR CAD HEDGED REG S,0
-NG,CAD,Basic Materials,Metals and mining,Gold,NOVAGOLD RESOURCES INC,0
-NGEX,CAD,Metals & Mining,,,NGEx Minerals Ltd,46
-NOA,CAD,Oil & Gas,,,North American Construction Group Ltd,46
-NOWS,CAD,Software,,,ServiceNow Inc CDR (CAD Hedged),48
-NPI,CAD,Utilities - Independent Power Producers,Utilities: independent power producers,Utilities - Renewable,Northland Power Inc,45
-NTR,CAD,Agriculture,,,Nutrien Ltd,55
-NUAG,CAD,Metals & Mining,,,New Pacific Metals Corp,53
-NVDA,CAD,Technology,Semiconductors,Semiconductors,NVIDIA CORP,0
-NWC,CAD,Retail - Defensive,,,The North West Co Inc,50
-NXE,CAD,Energy,Other energy sources,Uranium,NEXGEN ENERGY LTD,0
-NXR.UN,CAD,REITs,,,Nexus Industrial REIT,51
-OBE,CAD,Oil & Gas,,,Obsidian Energy Ltd,67
-OGC,CAD,Metals & Mining,,,OceanaGold Corp,72
-ONEX,CAD,Asset Management,,,Onex Corp,40
-OR,CAD,Basic Materials,Metals and mining,Gold,OR ROYALTIES INC,0
-ORAC,CAD,Software,,,Oracle Corp CDR (CAD Hedged),55
-ORE,CAD,Metals & Mining,,,Orezone Gold Corp,74
-OTEX,CAD,Software,Software,Software - Application,Open Text Corp,68
-OVV,CAD,Oil & Gas,,,Ovintiv Inc,58
-PAAS,CAD,Basic Materials,Metals and mining,Gold,PAN AMERICAN SILVER CORP,0
-PBH,CAD,Consumer Packaged Goods,Consumer packaged goods,Packaged foods,Premium Brands Holdings Corp,45
-PEP,CAD,Beverages - Non-Alcoholic,,,PepsiCo Inc,43
-PET,CAD,Consumer Cyclical,Retail - Cyclical,Specialty retail,PET VALU HOLDINGS LTD,0
-PEY,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Peyto Exploration & Development Corp,58
-PFE,CAD,Drug Manufacturers,,,Pfizer Inc CDR (CAD Hedged),44
-PHX,CAD,Oil & Gas,,,PHX Energy Services Corp,53
-PIC.A,CAD,Asset Management,,,Premium Income Corp,67
-PIF,CAD,Utilities - Independent Power Producers,,,Polaris Renewable Energy Inc,53
-PLTR,CAD,Technology,Software,Software - Infrastructure,PALANTIR TECH INC CIBC CDR CAD HEDGED REG S,0
-PLZ.UN,CAD,REITs,,,Plaza Retail REIT,65
-PMET,CAD,Metals & Mining,,,PMET Resources Inc,40
-PMZ.UN,CAD,REITs,,,Primaris REIT,51
-POU,CAD,Oil & Gas,,,Paramount Resources Ltd,53
-POW,CAD,Insurance,,,Power Corporation of Canada,45
-PPL,CAD,Oil & Gas,Oil and gas,Oil and gas midstream,Pembina Pipeline Corp,45
-PRL,CAD,Credit Services,Credit services,Credit services,Propel Holdings Inc,49
-PRQ,CAD,Oil & Gas,,,Petrus Resources Ltd,44
-PRU,CAD,Metals & Mining,,,Perseus Mining Ltd,55
-PRV.UN,CAD,REITs,,,PRO Real Estate Investment Trust,46
-PSI,CAD,Oil & Gas,,,Pason Systems Inc,44
-PSK,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,PrairieSky Royalty Ltd,52
-PSLV,CAD,Financial Services,Asset management,Asset management,SPROTT ASSET MANAGEMENT LP,0
-PXT,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Parex Resources Inc,74
-PYPL,CAD,Credit Services,,,PayPal Holdings Inc CDR (CAD Hedged),49
-PZA,CAD,Restaurants,,,Pizza Pizza Royalty Corp,54
-QBR.B,CAD,Telecommunication Services,,,Quebecor Inc,57
-QCOM,CAD,Semiconductors,,,Qualcomm Inc CDR (CAD Hedged),45
-QSR,CAD,Restaurants,Restaurants,Restaurants,Restaurant Brands International Inc,60
-RAY,CAD,Media - Diversified,,,Stingray Group Inc,45
-RBA,CAD,Business Services,,,RB Global Inc,44
-RCH,CAD,Industrial Products,,,Richelieu Hardware Ltd,50
-RCI.B,CAD,Telecommunication Services,,,Rogers Communications Inc,57
-REI.UN,CAD,REITs,,,Riocan Real Estate Investment Trust,46
-RFA,CAD,Real Estate,,,RFA Financial Inc,42
-RGSI,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Regulated gas,Rockpoint Gas Storage Inc,54
-RIO,CAD,Metals & Mining,,,Rio2 Ltd,51
-RSI,CAD,Consumer Packaged Goods,,,Rogers Sugar Inc,47
-RUS,CAD,Industrials,Industrial distribution,Industrial distribution,RUSSEL METALS INC,0
-RY,CAD,Banks,Banks,Banks - Diversified,Royal Bank of Canada,45
-SAP,CAD,Consumer Defensive,Consumer packaged goods,Packaged foods,SAPUTO GROUP INC,0
-SBC,CAD,Asset Management,,,Brompton Split Banc Corp,69
-SCR,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Strathcona Resources Ltd,51
-SCZ,CAD,Metals & Mining,,,Santacruz Silver Mining Ltd,48
-SDE,CAD,Oil & Gas,,,Spartan Delta Corp,49
-SEA,CAD,Metals & Mining,,,Seabridge Gold Inc,57
-SFC,CAD,Insurance,,,Sagicor Financial Co Ltd,68
-SGR.UN,CAD,REITs,,,Slate Grocery REIT,55
-SGY,CAD,Oil & Gas,,,Surge Energy Inc,61
-SHOP,CAD,Technology,Software,Software - Application,SHOPIFY INC,0
-SIA,CAD,Healthcare Providers & Services,Healthcare providers and services,Medical care facilities,Sienna Senior Living Inc,54
-SII,CAD,Asset Management,,,Sprott Inc,60
-SIS,CAD,Industrial Products,,,Savaria Corp,56
-SJ,CAD,Forest Products,,,Stella-Jones Inc,42
-SKE,CAD,Basic Materials,Metals and mining,Other industrial metals and mining,SKEENA RESOURCES LIMITED,0
-SLF,CAD,Insurance,,,Sun Life Financial Inc,53
-SMCI,CAD,Hardware,,,Super Micro Computer Inc CDR (CAD Hedged),68
-SOBO,CAD,Oil & Gas,,,South Bow Corp,52
-SOIL,CAD,Oil & Gas,,,Saturn Oil & Gas Inc,63
-SPB,CAD,Utilities,Utilities: regulated,Utilities - Regulated gas,SUPERIOR PLUS CORP,0
-SPCX,CAD,Industrials,Aerospace and defense,Aerospace and defense,SPACE EXPLORATION TECHNOLOGIES CORP CIBC CDR CAD HEDGED REG S,0
-SSRM,CAD,Basic Materials,Metals and mining,Gold,SSR MINING INC,0
-STC,CAD,,,,,
-STN,CAD,Industrials,Construction,Engineering and construction,STANTEC INC,0
-SU,CAD,Oil & Gas,,,Suncor Energy Inc,65
-SVI,CAD,Real Estate,Real estate,Real estate services,STORAGEVAULT CANADA INC,0
-SVM,CAD,Basic Materials,Metals and mining,Silver,SILVERCORP METALS INC,0
-SXGC,CAD,Metals & Mining,,,Southern Cross Gold Consolidated Ltd,48
-T,CAD,Communication Services,Telecommunication services,Telecom services,TELUS CORP,0
-TA,CAD,Utilities,Utilities: independent power producers,Utilities - Independent power producers,TRANSALTA CORP,0
-TCL.A,CAD,Packaging & Containers,,,Transcontinental Inc,61
-TD,CAD,Banks,Banks,Banks - Diversified,The Toronto-Dominion Bank,49
-TECK.B,CAD,Metals & Mining,,,Teck Resources Ltd,69
-TFII,CAD,Transportation,,,TFI International Inc,47
-TFPM,CAD,Metals & Mining,,,Triple Flag Precious Metals Corp,62
-TIH,CAD,Industrials,Industrial distribution,Industrial distribution,TOROMONT INDUSTRIES LTD,0
-TKO,CAD,Metals & Mining,,,Trekor Metals Ltd,57
-TNZ,CAD,Energy,Oil and gas,Oil and gas E&P,TENAZ ENERGY CORP,0
-TOT,CAD,Oil & Gas,,,Total Energy Services Inc,56
-TOU,CAD,Energy,Oil and gas,Oil and gas E&P,TOURMALINE OIL CORP,0
-TOY,CAD,Travel & Leisure,,,Spin Master Corp,51
-TPZ,CAD,Oil & Gas,,,Topaz Energy Corp,52
-TRI,CAD,Industrials,Business services,Specialty business services,THOMSON-REUTERS CORP,0
-TSLA,CAD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,TESLA INC,0
-TSU,CAD,Insurance,,,Trisura Group Ltd,45
-TVE,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Tamarack Valley Energy Ltd,56
-TVK,CAD,Oil & Gas,,,TerraVest Industries Inc,46
-TXG,CAD,Metals & Mining,Metals and mining,Gold,Torex Gold Resources Inc,66
-UBER,CAD,Software,,,Uber Technologies Inc CDR (CAD Hedged),59
-UNH,CAD,Healthcare Plans,,,UnitedHealth Group Inc CDR (CAD Hedged),50
-USA,CAD,Metals & Mining,,,Americas Gold And Silver Corp,49
-VET,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Vermilion Energy Inc,51
-VFV,CAD,,,,VANGUARD INVESTMENTS CANADA INC S&P 500 INDEX ETF,0
-VISA,CAD,Credit Services,,,Visa Inc CDR (CAD Hedged),52
-VITL.UN,CAD,Real Estate,REITs,REIT - Healthcare facilities,VITAL INFRASTRUCTURE PROPERTY TRUST,0
-VLE,CAD,Oil & Gas,,,Valeura Energy Inc,70
-VMET,CAD,Metals & Mining,,,Versamet Royalties Corp,61
-VNP,CAD,Basic Materials,Chemicals,Specialty chemicals,5N PLUS INC,0
-VZ,CAD,Telecommunication Services,,,Verizon Communications Inc CDR (CAD Hedged),62
-VZLA,CAD,Metals & Mining,,,Vizsla Silver Corp,41
-WCN,CAD,Industrials,Waste management,Waste management,WASTE CONNECTIONS INC (CA),0
-WCP,CAD,Oil & Gas,,,Whitecap Resources Inc,63
-WDO,CAD,Basic Materials,Metals and mining,Gold,WESDOME GOLD MINES LTD,0
-WELL,CAD,Healthcare Providers & Services,Healthcare providers and services,Medical care facilities,WELL Health Technologies Corp,52
-WGX,CAD,Metals & Mining,,,Westgold Resources Ltd,54
-WJX,CAD,Industrial Distribution,,,Wajax Corp,60
-WPK,CAD,Packaging & Containers,,,Winpak Ltd,54
-WPM,CAD,Basic Materials,Metals and mining,Gold,WHEATON PRECIOUS METALS CORP,0
-WTE,CAD,Transportation,,,Westshore Terminals Investment Corp,44
-X,CAD,Financial Services,Capital markets,Financial data and stock exchanges,TMX GROUP LIMITED,0
-XDIV,CAD,Benchmark,,,XDIV,0
-XEG,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX CAPPED ENERGY INDEX ETF,0
-XGD,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX GLOBAL GOLD INDEX ETF,0
-XIC,CAD,Benchmark,,,XIC,0
-XIU,CAD,Benchmark,,,XIU,0
-XOM,CAD,Oil & Gas,,,Exxon Mobil Corp CDR (CAD Hedged),54
-XRE,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX CAPPED REIT INDEX ETF,0
-XSP,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES CORE S&P 500 INDEX ETF (CAD-HEDG,0
-ZAG,CAD,,,,BMO ASSET MANAGEMENT INC AGGREGATE BOND INDEX ETF,0
-ZCN,CAD,,,,BMO ASSET MANAGEMENT INC S&P/TSX CAPPED COMPOSITE INDEX ETF,0
-ZEB,CAD,,,,BMO ASSET MANAGEMENT INC EQUAL WEIGHT BANKS INDEX ETF,0
-A,USD,Medical Diagnostics & Research,,,Agilent Technologies Inc,50
-AA,USD,Metals & Mining,Metals and mining,Aluminum,Alcoa Corp,59
-AAL,USD,,,,,
-AAOI,USD,,,,,
-AAPL,USD,Hardware,Hardware,Consumer electronics,Apple Inc,52
-ABBV,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,AbbVie Inc,58
-ABEV,USD,Beverages - Alcoholic,,,Ambev SA,62
-ABNB,USD,Travel & Leisure,Travel and leisure,Travel services,Airbnb Inc,52
+A,USD,Medical Diagnostics & Research,,,Agilent Technologies Inc,51
+AA,USD,Metals & Mining,,,Alcoa Corp,59
+AAPL,USD,Technology,Hardware,Consumer electronics,APPLE INC,0
+ABBV,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,AbbVie Inc,62
+ABEV,USD,Beverages - Alcoholic,,,Ambev SA,57
+ABNB,USD,Travel & Leisure,Travel and leisure,Travel services,Airbnb Inc,55
 ABT,USD,Healthcare,Medical devices and instruments,Medical devices,ABBOTT LABORATORIES,0
-ACGL,USD,Insurance,,,Arch Capital Group Ltd,52
-ACIW,USD,Software,,,ACI Worldwide Inc,56
-ACN,USD,Software,,,Accenture PLC,62
-ADBE,USD,Software,,,Adobe Inc,62
-ADI,USD,Semiconductors,,,Analog Devices Inc,61
+ACGL,USD,Insurance,,,Arch Capital Group Ltd,54
+ACN,USD,Software,Software,Information technology services,Accenture PLC,62
+ADBE,USD,Software,Software,Software - Application,Adobe Inc,61
+ADC,USD,REITs,,,Agree Realty Corp,51
+ADI,USD,Semiconductors,Semiconductors,Semiconductors,Analog Devices Inc,62
 ADM,USD,Consumer Packaged Goods,,,Archer-Daniels-Midland Co,61
 ADP,USD,Software,,,Automatic Data Processing Inc,58
 ADSK,USD,Software,,,Autodesk Inc,61
-ADT,USD,Business Services,,,ADT Inc,55
-AEG,USD,Insurance,,,Aegon Ltd,64
-AEM,USD,Metals & Mining,,,Agnico Eagle Mines Ltd,64
-AER,USD,Business Services,,,AerCap Holdings NV,51
-AES,USD,Utilities - Regulated,,,The AES Corp,68
-AFL,USD,Insurance,,,Aflac Inc,52
-AFRM,USD,Credit Services,Credit services,Credit services,Affirm Holdings Inc,58
-AG,USD,Metals & Mining,Metals and mining,Silver,First Majestic Silver Corp,65
-AGI,USD,Metals & Mining,,,Alamos Gold Inc,64
-AGNC,USD,REITs,,,AGNC Investment Corp,66
-AKAM,USD,Technology,Software,Software - Infrastructure,AKAMAI TECHNOLOGIES,0
-ALAB,USD,Semiconductors,,,Astera Labs Inc,56
-ALB,USD,Chemicals,Chemicals,Specialty chemicals,Albemarle Corp,52
-ALGN,USD,Medical Devices & Instruments,,,Align Technology Inc,53
-ALL,USD,Insurance,,,Allstate Corp,62
-ALLE,USD,Business Services,,,Allegion PLC,51
-ALLY,USD,Credit Services,,,Ally Financial Inc,54
-ALNY,USD,Biotechnology,,,Alnylam Pharmaceuticals Inc,55
-AMAT,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Applied Materials Inc,50
-AMCR,USD,Packaging & Containers,,,Amcor PLC,58
-AMD,USD,Technology,Semiconductors,Semiconductors,ADVANCED MICRO DEVICES INC,0
-AMGN,USD,Drug Manufacturers,,,Amgen Inc,60
-AMH,USD,REITs,,,American Homes 4 Rent,51
-AMKR,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Amkor Technology Inc,52
-AMRX,USD,Drug Manufacturers,,,Amneal Pharmaceuticals Inc,61
-AMT,USD,REITs,,,American Tower Corp,60
-AMTM,USD,Construction,,,Amentum Holdings Inc,55
-AMX,USD,Telecommunication Services,,,America Movil SAB de CV,58
-AMZN,USD,Retail - Cyclical,Retail - Cyclical,Internet retail,Amazon.com Inc,62
-ANET,USD,Hardware,,,Arista Networks Inc,51
-ANF,USD,Retail - Cyclical,,,Abercrombie & Fitch Co,64
-APA,USD,Oil & Gas,Oil and gas,Oil and gas E&P,APA Corp,64
-APH,USD,Hardware,Hardware,Electronic components,Amphenol Corp,53
+ADT,USD,Business Services,,,ADT Inc,57
+AEE,USD,Utilities - Regulated,,,Ameren Corp,50
+AEG,USD,Insurance,,,Aegon Ltd,60
+AEM,USD,Metals & Mining,Metals and mining,Gold,Agnico Eagle Mines Ltd,61
+AER,USD,Business Services,,,AerCap Holdings NV,50
+AES,USD,Utilities - Regulated,,,The AES Corp,56
+AFRM,USD,Credit Services,,,Affirm Holdings Inc,54
+AG,USD,Metals & Mining,,,First Majestic Silver Corp,64
+AIG,USD,Insurance,,,American International Group Inc,58
+ALAB,USD,Semiconductors,,,Astera Labs Inc,55
+ALC,USD,Medical Devices & Instruments,,,Alcon Inc,52
+ALGM,USD,Semiconductors,,,Allegro Microsystems Inc,51
+ALGN,USD,Medical Devices & Instruments,,,Align Technology Inc,64
+ALL,USD,Insurance,,,Allstate Corp,51
+ALLE,USD,Business Services,,,Allegion PLC,50
+ALLY,USD,Credit Services,,,Ally Financial Inc,53
+AM,USD,Oil & Gas,,,Antero Midstream Corp,54
+AMAT,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Applied Materials Inc,51
+AMCR,USD,Packaging & Containers,,,Amcor PLC,51
+AMD,USD,Semiconductors,Semiconductors,Semiconductors,Advanced Micro Devices Inc,54
+AMGN,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Amgen Inc,55
+AMKR,USD,Semiconductors,,,Amkor Technology Inc,50
+AMRX,USD,Drug Manufacturers,,,Amneal Pharmaceuticals Inc,52
+AMX,USD,Telecommunication Services,,,America Movil SAB de CV,59
+AMZN,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,AMAZON COM INC,0
+ANET,USD,Hardware,Hardware,Computer hardware,Arista Networks Inc,58
+ANF,USD,Retail - Cyclical,,,Abercrombie & Fitch Co,63
+APA,USD,Oil & Gas,,,APA Corp,66
+APH,USD,Hardware,,,Amphenol Corp,54
 APO,USD,Financial Services,Asset management,Asset management,APOLLO GLOBAL MANAGEMENT INC,0
-APP,USD,Media - Diversified,Media - Diversified,Advertising agencies,AppLovin Corp,55
-AR,USD,Oil & Gas,,,Antero Resources Corp,57
-ARM,USD,,,,,
+APP,USD,Media - Diversified,Media - Diversified,Advertising agencies,AppLovin Corp,58
+AR,USD,Oil & Gas,,,Antero Resources Corp,65
+ARM,USD,Technology,Semiconductors,Semiconductors,ARM HOLDINGS PLC SPON ADS EACH REP 1 ORD SHS,0
 AS,USD,Travel & Leisure,,,Amer Sports Inc,51
-ASML,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,ASML Holding NV,57
-ASTS,USD,Technology,Hardware,Communication equipment,AST SPACEMOBILE INC,0
-ASX,USD,Semiconductors,,,ASE Technology Holding Co Ltd,57
-AU,USD,Metals & Mining,,,Anglogold Ashanti PLC,73
-AUB,USD,Banks,,,Atlantic Union Bankshares Corp,56
+ASB,USD,Banks,,,Associated Banc-Corp,51
+ASML,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,ASML Holding NV,61
+ASX,USD,Semiconductors,,,ASE Technology Holding Co Ltd,61
+ATAT,USD,Travel & Leisure,,,Atour Lifestyle Holdings Ltd,59
+ATI,USD,Industrial Products,,,ATI Inc,52
+AU,USD,Metals & Mining,,,Anglogold Ashanti PLC,66
+AUB,USD,Banks,,,Atlantic Union Bankshares Corp,57
 AUGO,USD,Metals & Mining,,,Aura Minerals Inc,75
-AUR,USD,Consumer Cyclical,Vehicles and parts,Auto parts,AURORA INNOVATION INC,0
-AVGO,USD,Semiconductors,Semiconductors,Semiconductors,Broadcom Inc,62
-AVT,USD,Hardware,,,Avnet Inc,55
-AVTR,USD,Medical Devices & Instruments,,,Avantor Inc,50
-AXON,USD,Industrials,Aerospace and defense,Aerospace and defense,AXON ENTERPRISE INC,0
+AVGO,USD,Semiconductors,Semiconductors,Semiconductors,Broadcom Inc,60
+AVT,USD,Hardware,,,Avnet Inc,57
+AVTR,USD,Medical Devices & Instruments,,,Avantor Inc,59
 AXP,USD,Financial Services,Credit services,Credit services,AMERICAN EXPRESS CO,0
-B,USD,Metals & Mining,,,Barrick Mining Corp,71
-BA,USD,,,,,
-BABA,USD,,,,,
-BAC,USD,Banks,Banks,Banks - Diversified,Bank of America Corp,54
-BALL,USD,Packaging & Containers,,,Ball Corp,52
-BAM,USD,Asset Management,,,Brookfield Asset Management Ltd,56
-BB,USD,Software,,,BlackBerry Ltd,54
-BBD,USD,Banks,,,Bank Bradesco SA,63
-BBVA,USD,Banks,,,Banco Bilbao Vizcaya Argentaria SA,58
-BBY,USD,Retail - Cyclical,,,Best Buy Co Inc,63
-BCE,USD,Telecommunication Services,,,BCE Inc,54
-BCS,USD,Banks,,,Barclays PLC,61
-BDX,USD,Medical Devices & Instruments,,,Becton Dickinson & Co,59
-BE,USD,Industrial Products,Industrial products,Electrical equipment and parts,Bloom Energy Corp,62
-BEKE,USD,Real Estate,,,KE Holdings Inc,60
-BEN,USD,Asset Management,,,Franklin Templeton Inc,55
-BG,USD,Consumer Packaged Goods,,,Bunge Global SA,59
-BHP,USD,Metals & Mining,,,BHP Group Ltd,54
-BILI,USD,Interactive Media,,,Bilibili Inc,57
-BIP,USD,Utilities - Regulated,,,Brookfield Infrastructure Partners LP,55
-BIRK,USD,Manufacturing - Apparel & Accessories,,,Birkenstock Holding PLC,50
-BJ,USD,Retail - Defensive,,,BJ's Wholesale Club Holdings Inc,55
-BKH,USD,Utilities - Regulated,,,Black Hills Corp,50
-BKNG,USD,Travel & Leisure,,,Booking Holdings Inc,52
-BMNR,USD,Financial Services,Capital markets,Capital markets,BITMINE IMMERSION TECHNOLOGIES INC,0
+AZN,USD,Drug Manufacturers,,,AstraZeneca PLC,53
+B,USD,Metals & Mining,Metals and mining,Gold,Barrick Mining Corp,67
+BA,USD,Industrials,Aerospace and defense,Aerospace and defense,BOEING CO,0
+BABA,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,ALIBABA GROUP HOLDING LTD SPON ADS EACH REP 8 ORD SHS,0
+BAC,USD,Financial Services,Banks,Banks - Diversified,BANK OF AMERICA CORPORATION,0
+BAM,USD,Asset Management,,,Brookfield Asset Management Ltd,60
+BAX,USD,Medical Devices & Instruments,,,Baxter International Inc,50
+BBD,USD,Banks,,,Bank Bradesco SA,56
+BBVA,USD,Banks,,,Banco Bilbao Vizcaya Argentaria SA,60
+BBY,USD,Retail - Cyclical,,,Best Buy Co Inc,62
+BCE,USD,Telecommunication Services,,,BCE Inc,50
+BCS,USD,Banks,,,Barclays PLC,57
+BDX,USD,Medical Devices & Instruments,,,Becton Dickinson & Co,57
+BE,USD,Industrial Products,,,Bloom Energy Corp,60
+BEKE,USD,Real Estate,,,KE Holdings Inc,59
+BEN,USD,Asset Management,,,Franklin Templeton Inc,56
+BG,USD,Consumer Packaged Goods,,,Bunge Global SA,52
+BGC,USD,Capital Markets,,,BGC Group Inc,52
+BHP,USD,Metals & Mining,,,BHP Group Ltd,52
+BILL,USD,Software,,,BILL Holdings Inc,57
+BIP,USD,Utilities - Regulated,,,Brookfield Infrastructure Partners LP,51
+BIPC,USD,Utilities - Regulated,,,Brookfield Infrastructure Corp,52
+BJ,USD,Retail - Defensive,,,BJ's Wholesale Club Holdings Inc,52
 BMRN,USD,Biotechnology,,,Biomarin Pharmaceutical Inc,51
-BMY,USD,Drug Manufacturers,,,Bristol-Myers Squibb Co,70
+BMY,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Bristol-Myers Squibb Co,57
+BN,USD,Asset Management,,,Brookfield Corp,50
 BNS,USD,Banks,,,Bank of Nova Scotia,52
-BNTX,USD,Biotechnology,,,BioNTech SE,52
-BNY,USD,Banks,,,Bank of New York Mellon Corp,51
+BNTX,USD,Biotechnology,,,BioNTech SE,56
 BOX,USD,Software,,,Box Inc,51
-BP,USD,Oil & Gas,,,BP PLC,67
-BR,USD,Software,,,Broadridge Financial Solutions Inc,58
-BRK B,USD,,,,,
-BRZE,USD,Technology,Software,Software - Application,BRAZE INC,0
-BSBR,USD,Banks,,,Banco Santander (Brasil) SA,52
-BSX,USD,Medical Devices & Instruments,,,Boston Scientific Corp,61
-BSY,USD,Software,,,Bentley Systems Inc,51
-BTG,USD,Metals & Mining,,,B2Gold Corp,72
+BP,USD,Oil & Gas,Oil and gas,Oil and gas integrated,BP PLC,69
+BRX,USD,REITs,,,Brixmor Property Group Inc,53
+BSX,USD,Medical Devices & Instruments,Medical devices and instruments,Medical devices,Boston Scientific Corp,51
+BSY,USD,Software,,,Bentley Systems Inc,56
+BTG,USD,Metals & Mining,,,B2Gold Corp,74
 BTSG,USD,Healthcare Providers & Services,,,BrightSpring Health Services Inc,60
-BUD,USD,Beverages - Alcoholic,,,Anheuser-Busch InBev SA/NV,65
-BURL,USD,Retail - Cyclical,,,Burlington Stores Inc,54
-BVN,USD,Metals & Mining,,,Compania De Minas Buenaventura SAA,73
-BWA,USD,Vehicles & Parts,,,BorgWarner Inc,54
-BX,USD,Asset Management,,,Blackstone Inc,52
-BZ,USD,Interactive Media,,,Kanzhun Ltd,68
+BUD,USD,Beverages - Alcoholic,,,Anheuser-Busch InBev SA/NV,66
+BVN,USD,Metals & Mining,,,Compania De Minas Buenaventura SAA,68
+BWA,USD,Vehicles & Parts,,,BorgWarner Inc,51
+BX,USD,Financial Services,Asset management,Asset management,BLACKSTONE INC,0
+BZ,USD,Interactive Media,,,Kanzhun Ltd,67
 C,USD,Banks,Banks,Banks - Diversified,Citigroup Inc,56
-CAI,USD,Biotechnology,,,Caris Life Sciences Inc,64
-CAKE,USD,Restaurants,,,The Cheesecake Factory Inc,52
-CART,USD,Retail - Cyclical,,,Maplebear Inc,55
-CAT,USD,Industrials,Farm and heavy construction machinery,Farm and heavy construction machinery,CATERPILLAR INC,0
-CAVA,USD,Consumer Cyclical,Restaurants,Restaurants,CAVA GROUP INC,0
-CBOE,USD,Capital Markets,,,Cboe Global Markets Inc,57
-CCEP,USD,Beverages - Non-Alcoholic,,,Coca-Cola Europacific Partners PLC,54
-CCJ,USD,Energy,Other energy sources,Uranium,CAMECO CORP,0
-CCK,USD,Packaging & Containers,,,Crown Holdings Inc,65
-CCL,USD,Travel & Leisure,Travel and leisure,Travel services,Carnival Corporation Ltd,52
-CDE,USD,Metals & Mining,Metals and mining,Gold,Coeur Mining Inc,55
-CDNS,USD,Software,,,Cadence Design Systems Inc,56
-CELH,USD,Consumer Defensive,Beverages: non-alcoholic,Beverages - Non-alcoholic,CELSIUS HOLDINGS INC,0
-CF,USD,Agriculture,,,CF Industries Holdings Inc,66
+CAKE,USD,Restaurants,,,The Cheesecake Factory Inc,55
+CART,USD,Retail - Cyclical,,,Maplebear Inc,58
+CAT,USD,Farm & Heavy Construction Machinery,Farm and heavy construction machinery,Farm and heavy construction machinery,Caterpillar Inc,51
+CBOE,USD,Capital Markets,,,Cboe Global Markets Inc,54
+CCEP,USD,Beverages - Non-Alcoholic,,,Coca-Cola Europacific Partners PLC,55
+CCK,USD,Packaging & Containers,,,Crown Holdings Inc,57
+CCL,USD,Travel & Leisure,,,Carnival Corporation Ltd,52
+CDW,USD,Software,,,CDW Corp,51
+CEG,USD,Utilities,Utilities: independent power producers,Utilities - Independent power producers,CONSTELLATION ENERGY CORPORATION,0
+CF,USD,Agriculture,,,CF Industries Holdings Inc,62
 CFG,USD,Banks,,,Citizens Financial Group Inc,52
-CGNX,USD,Hardware,,,Cognex Corp,52
-CGON,USD,Biotechnology,,,CG Oncology Inc,52
-CHDN,USD,Travel & Leisure,,,Churchill Downs Inc,50
-CHKP,USD,Software,,,Check Point Software Technologies Ltd,53
-CHTR,USD,Telecommunication Services,,,Charter Communications Inc,63
-CHYM,USD,Software,Software,Software - Application,Chime Financial Inc,50
-CI,USD,Healthcare Plans,,,The Cigna Group,57
+CGNX,USD,Hardware,,,Cognex Corp,54
+CGON,USD,Biotechnology,,,CG Oncology Inc,53
+CHYM,USD,Software,,,Chime Financial Inc,59
+CI,USD,Healthcare Plans,Healthcare plans,Healthcare plans,The Cigna Group,52
 CIEN,USD,Hardware,,,Ciena Corp,57
-CIG,USD,Utilities - Regulated,,,Cia Energetica DE Minas Gerais - Cemig,55
-CLS,USD,Hardware,Hardware,Electronic components,Celestica Inc,60
-CLX,USD,Consumer Defensive,Consumer packaged goods,Household and personal products,CLOROX CO,0
-CMBT,USD,Oil & Gas,,,CMB.Tech NV,70
-CMC,USD,Industrial Products,,,Commercial Metals Co,63
-CMCSA,USD,,,,,
-CME,USD,Capital Markets,,,CME Group Inc,50
-CMG,USD,Consumer Cyclical,Restaurants,Restaurants,CHIPOTLE MEXICAN GRILL,0
-CNC,USD,Healthcare Plans,Healthcare plans,Healthcare plans,Centene Corp,62
-CNO,USD,Insurance,,,CNO Financial Group Inc,53
-CNP,USD,Utilities,Utilities: regulated,Utilities - Regulated electric,CENTERPOINT ENERGY INC,0
-CNQ,USD,Oil & Gas,,,Canadian Natural Resources Ltd,63
-COF,USD,Credit Services,,,Capital One Financial Corp,59
-COGT,USD,Biotechnology,,,Cogent Biosciences Inc,51
-COHR,USD,Hardware,Hardware,Scientific and technical instruments,Coherent Corp,54
-COIN,USD,Financial Services,Capital markets,Financial data and stock exchanges,COINBASE GLOBAL INC,0
-COMP,USD,Real Estate,Real estate,Real estate services,COMPASS INC,0
-CON,USD,Healthcare Providers & Services,,,Concentra Group Holdings Parent Inc,56
+CIG,USD,Utilities - Regulated,,,Cia Energetica DE Minas Gerais - Cemig,54
+CL,USD,Consumer Defensive,Consumer packaged goods,Household and personal products,COLGATE-PALMOLIVE CO,0
+CLS,USD,Hardware,,,Celestica Inc,50
+CLX,USD,Consumer Packaged Goods,,,Clorox Co,54
+CMC,USD,Industrial Products,,,Commercial Metals Co,61
+CMCSA,USD,Telecommunication Services,Telecommunication services,Telecom services,Comcast Corp,56
+CME,USD,Capital Markets,,,CME Group Inc,53
+CMI,USD,Industrial Products,,,Cummins Inc,53
+CNC,USD,Healthcare Plans,,,Centene Corp,59
+CNQ,USD,Oil & Gas,Oil and gas,Oil and gas E&P,Canadian Natural Resources Ltd,61
+COF,USD,Credit Services,Credit services,Credit services,Capital One Financial Corp,54
+COHR,USD,Hardware,,,Coherent Corp,52
+COLB,USD,Banks,,,Columbia Banking System Inc,53
+CON,USD,Healthcare Providers & Services,,,Concentra Group Holdings Parent Inc,54
 COO,USD,Medical Devices & Instruments,,,The Cooper Companies Inc,59
-COP,USD,Oil & Gas,Oil and gas,Oil and gas E&P,ConocoPhillips,58
-CORT,USD,Biotechnology,,,Corcept Therapeutics Inc,53
+COP,USD,Oil & Gas,Oil and gas,Oil and gas E&P,ConocoPhillips,56
 COST,USD,Consumer Defensive,Retail: defensive,Discount stores,COSTCO WHOLESALE CORP,0
-CPB,USD,,,,,
-CPNG,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,COUPANG INC,0
-CPRT,USD,,,,,
-CRCL,USD,Financial Services,Capital markets,Capital markets,CIRCLE INTERNET GROUP INC.,0
-CRDO,USD,Semiconductors,Semiconductors,Semiconductors,Credo Technology Group Holding Ltd,50
-CRGY,USD,Oil & Gas,,,Crescent Energy Co,66
-CRM,USD,Software,Software,Software - Application,Salesforce Inc,62
-CROX,USD,Manufacturing - Apparel & Accessories,,,Crocs Inc,67
-CRWD,USD,,,,,
-CRWV,USD,Technology,Software,Software - Infrastructure,COREWEAVE INC,0
+CPT,USD,REITs,,,Camden Property Trust,56
+CRBG,USD,Asset Management,,,Corebridge Financial Inc,62
+CRDO,USD,Semiconductors,,,Credo Technology Group Holding Ltd,50
+CRL,USD,Medical Diagnostics & Research,,,Charles River Laboratories International Inc,58
+CRM,USD,Software,Software,Software - Application,Salesforce Inc,61
+CROX,USD,Manufacturing - Apparel & Accessories,,,Crocs Inc,73
 CSCO,USD,Hardware,Hardware,Communication equipment,Cisco Systems Inc,51
-CSX,USD,Industrials,Transportation,Railroads,CSX CORP,0
-CTAS,USD,Business Services,,,Cintas Corp,50
-CTRE,USD,REITs,,,CareTrust REIT Inc,53
-CTSH,USD,Software,,,Cognizant Technology Solutions Corp,58
-CVE,USD,Oil & Gas,,,Cenovus Energy Inc,65
-CVI,USD,Oil & Gas,,,CVR Energy Inc,53
-CVNA,USD,Vehicles & Parts,Vehicles and parts,Auto and truck dealerships,Carvana Co,51
-CVS,USD,Healthcare Plans,Healthcare plans,Healthcare plans,CVS Health Corp,56
-CVX,USD,Oil & Gas,,,Chevron Corp,60
-CX,USD,Building Materials,,,Cemex SAB de CV,56
-CYTK,USD,,,,,
-DAL,USD,,,,,
-DAR,USD,Consumer Packaged Goods,,,Darling Ingredients Inc,78
-DASH,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,DOORDASH INC,0
-DB,USD,Banks,,,Deutsche Bank AG,60
+CSX,USD,Transportation,Transportation,Railroads,CSX Corp,51
+CTSH,USD,Software,,,Cognizant Technology Solutions Corp,64
+CUBE,USD,REITs,,,CubeSmart,53
+CVE,USD,Oil & Gas,,,Cenovus Energy Inc,61
+CVNA,USD,Vehicles & Parts,,,Carvana Co,56
+CVS,USD,Healthcare Plans,Healthcare plans,Healthcare plans,CVS Health Corp,60
+CVX,USD,Oil & Gas,Oil and gas,Oil and gas integrated,Chevron Corp,62
+CX,USD,Building Materials,,,Cemex SAB de CV,61
+DAL,USD,Industrials,Transportation,Airlines,DELTA AIR LINES INC,0
+DAR,USD,Consumer Packaged Goods,,,Darling Ingredients Inc,77
+DASH,USD,Retail - Cyclical,Retail - Cyclical,Internet retail,DoorDash Inc,52
+DB,USD,Banks,,,Deutsche Bank AG,56
 DBX,USD,Software,,,Dropbox Inc,55
-DD,USD,Chemicals,,,DuPont de Nemours Inc,54
+DD,USD,Chemicals,,,DuPont de Nemours Inc,56
 DDOG,USD,Technology,Software,Software - Application,DATADOG INC,0
-DECK,USD,Manufacturing - Apparel & Accessories,,,Deckers Outdoor Corp,53
-DELL,USD,Hardware,,,Dell Technologies Inc,50
-DG,USD,Retail - Defensive,,,Dollar General Corp,57
-DGX,USD,Medical Diagnostics & Research,,,Quest Diagnostics Inc,61
-DHR,USD,Medical Diagnostics & Research,,,Danaher Corp,56
-DINO,USD,Oil & Gas,,,HF Sinclair Corp,69
-DIS,USD,,,,,
-DKNG,USD,Consumer Cyclical,Travel and leisure,Gambling,DRAFTKINGS INC,0
-DKS,USD,,,,,
-DLTR,USD,Retail - Defensive,,,Dollar Tree Inc,66
-DOC,USD,REITs,,,Healthpeak Properties Inc,54
-DOCU,USD,Software,,,Docusign Inc,61
-DOW,USD,Basic Materials,Chemicals,Chemicals,DOW INC,0
-DOX,USD,Software,,,Amdocs Ltd,51
-DPZ,USD,Restaurants,,,Domino's Pizza Inc,53
-DRS,USD,Aerospace & Defense,,,Leonardo DRS Inc,50
-DT,USD,Technology,Software,Software - Application,DYNATRACE INC,0
-DUOL,USD,Technology,Software,Software - Application,DUOLINGO INC,0
-DVN,USD,Oil & Gas,,,Devon Energy Corp,57
-DXCM,USD,Medical Devices & Instruments,,,DexCom Inc,71
+DECK,USD,Manufacturing - Apparel & Accessories,,,Deckers Outdoor Corp,60
+DELL,USD,Hardware,Hardware,Computer hardware,Dell Technologies Inc,54
+DG,USD,Retail - Defensive,,,Dollar General Corp,55
+DGX,USD,Medical Diagnostics & Research,,,Quest Diagnostics Inc,64
+DHR,USD,Medical Diagnostics & Research,,,Danaher Corp,58
+DINO,USD,Oil & Gas,,,HF Sinclair Corp,76
+DIS,USD,Communication Services,Media - Diversified,Entertainment,WALT DISNEY COMPANY (THE),0
+DLTR,USD,Retail - Defensive,,,Dollar Tree Inc,65
+DOC,USD,REITs,,,Healthpeak Properties Inc,58
+DOCU,USD,Software,,,Docusign Inc,58
+DOW,USD,Chemicals,,,Dow Inc,59
+DRI,USD,Restaurants,,,Darden Restaurants Inc,50
+DRS,USD,Aerospace & Defense,,,Leonardo DRS Inc,53
+DUK,USD,Utilities - Regulated,,,Duke Energy Corp,51
+DXCM,USD,Medical Devices & Instruments,,,DexCom Inc,62
 EAT,USD,Restaurants,,,Brinker International Inc,59
-EBAY,USD,Retail - Cyclical,,,eBay Inc,53
-EC,USD,Oil & Gas,,,Ecopetrol SA,73
-EGO,USD,Metals & Mining,,,Eldorado Gold Corp,56
-EHC,USD,Healthcare Providers & Services,,,Encompass Health Corp,54
-EIX,USD,Utilities - Regulated,,,Edison International,64
-EL,USD,Consumer Defensive,Consumer packaged goods,Household and personal products,ESTEE LAUDER COMPANIES INC,0
-ELF,USD,Consumer Defensive,Consumer packaged goods,Household and personal products,E L F BEAUTY INC,0
-EMBJ,USD,Aerospace & Defense,,,Embraer SA,68
-EMN,USD,Chemicals,,,Eastman Chemical Co,55
+EBAY,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,EBAY INC,0
+EC,USD,Oil & Gas,,,Ecopetrol SA,68
+ECHO,USD,Telecommunication Services,,,EchoStar Corp,54
+ED,USD,Utilities - Regulated,,,Consolidated Edison Inc,51
+EFX,USD,Business Services,,,Equifax Inc,51
+EGO,USD,Metals & Mining,,,Eldorado Gold Corp,59
+EHC,USD,Healthcare Providers & Services,,,Encompass Health Corp,55
+EIX,USD,Utilities - Regulated,,,Edison International,54
+EL,USD,Consumer Packaged Goods,,,The Estee Lauder Companies Inc,54
+ELF,USD,Consumer Packaged Goods,,,e.l.f. Beauty Inc,53
+ELV,USD,Healthcare Plans,,,Elevance Health Inc,54
+EMBJ,USD,Aerospace & Defense,,,Embraer SA,61
+EMN,USD,Chemicals,,,Eastman Chemical Co,60
 EMR,USD,Industrial Products,,,Emerson Electric Co,50
-EOG,USD,Oil & Gas,,,EOG Resources Inc,62
-EPAM,USD,Software,,,EPAM Systems Inc,64
-EPD,USD,Oil & Gas,,,Enterprise Products Partners LP,50
-EPRT,USD,REITs,,,Essential Properties Realty Trust Inc,52
-EQH,USD,Asset Management,,,Equitable Holdings Inc,51
+ENTG,USD,Semiconductors,,,Entegris Inc,50
+EOG,USD,Oil & Gas,,,EOG Resources Inc,60
+EPAM,USD,Software,,,EPAM Systems Inc,62
+EPD,USD,Oil & Gas,,,Enterprise Products Partners LP,52
+EQH,USD,Asset Management,,,Equitable Holdings Inc,65
 EQNR,USD,Oil & Gas,,,Equinor ASA,68
-EQT,USD,Energy,Oil and gas,Oil and gas E&P,EQT CORPORATION,0
-EQX,USD,Metals & Mining,,,Equinox Gold Corp,55
-ERIC,USD,Hardware,,,Telefonaktiebolaget L M Ericsson,53
-ES,USD,Utilities - Regulated,,,Eversource Energy,54
-ETSY,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,ETSY INC,0
-EXE,USD,Energy,Oil and gas,Oil and gas E&P,EXPAND ENERGY CORPORATION,0
+ERIC,USD,Hardware,,,Telefonaktiebolaget L M Ericsson,50
+ETN,USD,Industrials,Industrial products,Specialty industrial machinery,EATON CORPORATION PLC,0
+ETR,USD,Utilities - Regulated,,,Entergy Corp,51
+ETSY,USD,Retail - Cyclical,,,Etsy Inc,61
+EVRG,USD,Utilities - Regulated,,,Evergy Inc,57
+EW,USD,Medical Devices & Instruments,,,Edwards Lifesciences Corp,51
 EXEL,USD,Biotechnology,,,Exelixis Inc,69
-EXLS,USD,Software,,,Exlservice Holdings Inc,58
-EXPD,USD,Transportation,,,Expeditors International of Washington Inc,52
-EXPE,USD,Travel & Leisure,Travel and leisure,Travel services,Expedia Group Inc,66
-F,USD,,,,,
-FAF,USD,Insurance,,,First American Financial Corp,57
-FANG,USD,Oil & Gas,,,Diamondback Energy Inc,56
-FAST,USD,Industrial Distribution,,,Fastenal Co,52
-FCX,USD,Metals & Mining,,,Freeport-McMoRan Inc,50
-FDX,USD,Industrials,Transportation,Integrated freight and logistics,FEDEX CORP,0
+EXLS,USD,Software,,,Exlservice Holdings Inc,60
+EXPD,USD,Transportation,,,Expeditors International of Washington Inc,53
+EXPE,USD,Travel & Leisure,,,Expedia Group Inc,58
+EXR,USD,REITs,,,Extra Space Storage Inc,52
+FANG,USD,Oil & Gas,,,Diamondback Energy Inc,52
+FAST,USD,Industrial Distribution,,,Fastenal Co,53
+FCX,USD,Metals & Mining,Metals and mining,Copper,Freeport-McMoRan Inc,58
 FERG,USD,Industrial Distribution,,,Ferguson Enterprises Inc,51
-FHN,USD,Banks,,,First Horizon Corp,51
-FIG,USD,Technology,Software,Software - Application,FIGMA INC,0
-FIGR,USD,Capital Markets,,,Figure Technology Solutions Inc,58
-FIS,USD,Software,,,Fidelity National Information Services Inc,66
-FISV,USD,Software,Software,Information technology services,Fiserv Inc,53
-FIVE,USD,Retail - Cyclical,,,Five Below Inc,70
-FLUT,USD,Consumer Cyclical,Travel and leisure,Gambling,FLUTTER ENTERTAINMENT PLC,0
-FMS,USD,Healthcare Providers & Services,,,Fresenius Medical Care AG,58
-FN,USD,Hardware,,,Fabrinet,52
-FND,USD,,,,,
-FORM,USD,Semiconductors,,,FormFactor Inc,52
-FOX,USD,Media - Diversified,,,Fox Corp,53
-FOXA,USD,Media - Diversified,,,Fox Corp,53
-FR,USD,REITs,,,First Industrial Realty Trust Inc,57
-FRO,USD,Oil & Gas,,,Frontline PLC,79
-FSLR,USD,Semiconductors,Semiconductors,Solar,First Solar Inc,58
-FTAI,USD,Industrials,Aerospace and defense,Aerospace and defense,FTAI AVIATION LTD,0
-FTNT,USD,Software,Software,Software - Infrastructure,Fortinet Inc,59
-FUTU,USD,Capital Markets,,,Futu Holdings Ltd,60
-G,USD,Software,,,Genpact Ltd,62
+FIVE,USD,Retail - Cyclical,,,Five Below Inc,69
+FORM,USD,Semiconductors,,,FormFactor Inc,64
+FOX,USD,Media - Diversified,,,Fox Corp,58
+FOXA,USD,Media - Diversified,,,Fox Corp,58
+FRO,USD,Oil & Gas,,,Frontline PLC,78
+FTAI,USD,Aerospace & Defense,,,FTAI Aviation Ltd,52
+FTNT,USD,Software,Software,Software - Infrastructure,Fortinet Inc,54
+FTV,USD,Hardware,,,Fortive Corp,52
+G,USD,Software,,,Genpact Ltd,59
 GAP,USD,Retail - Cyclical,,,Gap Inc,68
-GD,USD,Aerospace & Defense,,,General Dynamics Corp,52
-GDDY,USD,Software,,,GoDaddy Inc,62
-GE,USD,Aerospace & Defense,,,GE Aerospace,52
-GEHC,USD,Medical Devices & Instruments,,,GE HealthCare Technologies Inc,55
-GEN,USD,Software,,,Gen Digital Inc,61
-GEV,USD,Industrials,Industrial products,Specialty industrial machinery,GE VERNOVA INC,0
-GFI,USD,Metals & Mining,,,Gold Fields Ltd,61
-GFS,USD,Technology,Semiconductors,Semiconductors,GLOBALFOUNDRIES INC,0
-GGB,USD,Steel,,,Gerdau SA,65
-GGG,USD,Industrial Products,,,Graco Inc,51
-GH,USD,Healthcare,Medical diagnostics and research,Diagnostics and research,GUARDANT HEALTH INC,0
-GILD,USD,,,,,
-GLBE,USD,Retail - Cyclical,,,Global E Online Ltd,63
-GLPI,USD,REITs,,,Gaming and Leisure Properties Inc,57
-GLW,USD,Technology,Hardware,Electronic components,CORNING INC,0
-GM,USD,,,,,
-GMAB,USD,Biotechnology,Biotechnology,Biotechnology,Genmab AS,59
-GME,USD,Retail - Cyclical,,,GameStop Corp,53
-GMED,USD,Medical Devices & Instruments,,,Globus Medical Inc,59
-GOOG,USD,Interactive Media,Interactive media,Internet content and information,Alphabet Inc,57
-GOOGL,USD,Interactive Media,Interactive media,Internet content and information,Alphabet Inc,57
-GRAB,USD,Technology,Software,Software - Application,GRAB HLDGS LTD,0
-GRMN,USD,Hardware,,,Garmin Ltd,53
-GS,USD,Capital Markets,,,The Goldman Sachs Group Inc,66
-GTES,USD,Industrial Products,,,Gates Industrial Corp Ltd,64
-GXO,USD,Industrials,Transportation,Integrated freight and logistics,GXO LOGISTICS INCORPORATED,0
-HAFN,USD,Transportation,,,Hafnia Ltd,76
-HAL,USD,,,,,
-HALO,USD,Biotechnology,,,Halozyme Therapeutics Inc,65
-HAS,USD,Travel & Leisure,,,Hasbro Inc,65
-HBM,USD,Metals & Mining,,,HudBay Minerals Inc,58
-HCA,USD,Healthcare Providers & Services,,,HCA Healthcare Inc,57
-HIG,USD,Insurance,,,The Hartford Insurance Group Inc,57
-HIMS,USD,,,,,
-HL,USD,Metals & Mining,Metals and mining,Other precious metals and mining,Hecla Mining Co,61
-HLN,USD,Drug Manufacturers,,,Haleon PLC,51
-HMC,USD,Vehicles & Parts,,,Honda Motor Co Ltd,61
-HMY,USD,Metals & Mining,,,Harmony Gold Mining Co Ltd,60
-HNGE,USD,Healthcare Providers & Services,,,Hinge Health Inc,56
-HON,USD,Conglomerates,,,Honeywell International Inc,65
-HONA,USD,Industrials,Aerospace and defense,Aerospace and defense,HONEYWELL AEROSPACE INC,0
-HOOD,USD,Capital Markets,Capital markets,Capital markets,Robinhood Markets Inc,50
-HPE,USD,Hardware,Hardware,Communication equipment,Hewlett Packard Enterprise Co,61
-HPQ,USD,Hardware,,,HP Inc,62
-HRB,USD,Personal Services,,,H & R Block Inc,62
-HSBC,USD,Banks,,,HSBC Holdings PLC,56
+GD,USD,Aerospace & Defense,,,General Dynamics Corp,54
+GDDY,USD,Software,,,GoDaddy Inc,64
+GE,USD,Aerospace & Defense,Aerospace and defense,Aerospace and defense,GE Aerospace,50
+GEHC,USD,Medical Devices & Instruments,,,GE HealthCare Technologies Inc,60
+GEN,USD,Software,,,Gen Digital Inc,67
+GEV,USD,Industrial Products,Industrial products,Specialty industrial machinery,GE Vernova Inc,61
+GFI,USD,Metals & Mining,,,Gold Fields Ltd,62
+GGB,USD,Steel,,,Gerdau SA,60
+GILD,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Gilead Sciences Inc,51
+GLBE,USD,Retail - Cyclical,,,Global E Online Ltd,62
+GLW,USD,Hardware,Hardware,Electronic components,Corning Inc,50
+GM,USD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,GENERAL MOTORS CO,0
+GMAB,USD,Biotechnology,,,Genmab AS,56
+GME,USD,Retail - Cyclical,,,GameStop Corp,55
+GMED,USD,Medical Devices & Instruments,,,Globus Medical Inc,63
+GOOG,USD,Communication Services,Interactive media,Internet content and information,ALPHABET INC,0
+GOOGL,USD,Communication Services,Interactive media,Internet content and information,ALPHABET INC,0
+GRMN,USD,Hardware,,,Garmin Ltd,51
+GS,USD,Capital Markets,,,The Goldman Sachs Group Inc,61
+GTES,USD,Industrial Products,,,Gates Industrial Corp Ltd,53
+HAL,USD,Oil & Gas,,,Halliburton Co,54
+HALO,USD,Biotechnology,,,Halozyme Therapeutics Inc,64
+HAS,USD,Travel & Leisure,,,Hasbro Inc,63
+HBM,USD,Metals & Mining,,,HudBay Minerals Inc,57
+HCA,USD,Healthcare Providers & Services,,,HCA Healthcare Inc,53
+HD,USD,Consumer Cyclical,Retail - Cyclical,Home improvement retail,HOME DEPOT INC,0
+HIG,USD,Insurance,,,The Hartford Insurance Group Inc,56
+HL,USD,Metals & Mining,,,Hecla Mining Co,59
+HMY,USD,Metals & Mining,,,Harmony Gold Mining Co Ltd,64
+HNGE,USD,Healthcare Providers & Services,,,Hinge Health Inc,57
+HOOD,USD,Financial Services,Capital markets,Capital markets,ROBINHOOD MARKETS INC,0
+HPE,USD,Hardware,Hardware,Communication equipment,Hewlett Packard Enterprise Co,62
+HPQ,USD,Hardware,,,HP Inc,60
+HRB,USD,Personal Services,,,H & R Block Inc,60
+HSBC,USD,Banks,Banks,Banks - Diversified,HSBC Holdings PLC,57
 HSIC,USD,Medical Distribution,,,Henry Schein Inc,50
-HST,USD,REITs,,,Host Hotels & Resorts Inc,52
-HSY,USD,Consumer Packaged Goods,,,The Hershey Co,59
-HTHT,USD,Travel & Leisure,,,H World Group Ltd,56
-HUBS,USD,Software,,,HubSpot Inc,60
-HUT,USD,Financial Services,Capital markets,Capital markets,HUT 8 CORP,0
-HWM,USD,Aerospace & Defense,,,Howmet Aerospace Inc,51
-HXL,USD,Aerospace & Defense,,,Hexcel Corp,56
+HSY,USD,Consumer Packaged Goods,,,The Hershey Co,62
+HTHT,USD,Travel & Leisure,,,H World Group Ltd,57
+HWM,USD,Aerospace & Defense,,,Howmet Aerospace Inc,53
+HXL,USD,Aerospace & Defense,,,Hexcel Corp,53
+HZN,USD,Utilities - Regulated,,,Bright Horizon Energy Corp,53
 IAG,USD,Metals & Mining,,,IAMGOLD Corp,75
-IBIT,USD,,,,ISHARES BITCOIN TRUST ETF,0
-IBKR,USD,Capital Markets,,,Interactive Brokers Group Inc,54
-IBM,USD,Technology,Software,Information technology services,INTERNATIONAL BUS MACH CORP,0
-ICE,USD,Capital Markets,,,Intercontinental Exchange Inc,53
-ICL,USD,Agriculture,,,ICL Group Ltd,51
-INCY,USD,Biotechnology,,,Incyte Corp,71
+IBKR,USD,Capital Markets,,,Interactive Brokers Group Inc,51
+IBM,USD,Software,Software,Information technology services,International Business Machines Corp,55
+ICE,USD,Capital Markets,,,Intercontinental Exchange Inc,54
+ILMN,USD,Medical Diagnostics & Research,,,Illumina Inc,55
 INFY,USD,Software,,,Infosys Ltd,64
-ING,USD,Banks,,,ING Groep NV,55
-INGM,USD,Software,,,Ingram Micro Holding Corp,58
-INSM,USD,Biotechnology,Biotechnology,Biotechnology,Insmed Inc,54
+INGM,USD,Software,,,Ingram Micro Holding Corp,59
+INSM,USD,Biotechnology,,,Insmed Inc,50
 INTC,USD,Technology,Semiconductors,Semiconductors,INTEL CORP,0
-INTU,USD,Software,,,Intuit Inc,55
-INVH,USD,REITs,,,Invitation Homes Inc,56
-IONQ,USD,Technology,Hardware,Computer hardware,IONQ INC,0
-IOVA,USD,Biotechnology,,,Iovance Biotherapeutics Inc,64
-IQV,USD,Medical Diagnostics & Research,,,IQVIA Holdings Inc,55
-IREN,USD,Financial Services,Capital markets,Capital markets,IREN LIMITED,0
-IRM,USD,REITs,,,Iron Mountain Inc,60
-ISRG,USD,Medical Devices & Instruments,Medical devices and instruments,Medical instruments and supplies,Intuitive Surgical Inc,61
-IT,USD,Software,,,Gartner Inc,58
-ITUB,USD,Banks,,,Itau Unibanco Holding SA,55
-IVZ,USD,Asset Management,,,Invesco Ltd,56
-JAZZ,USD,Biotechnology,,,Jazz Pharmaceuticals PLC,66
-JD,USD,Retail - Cyclical,,,JD.com Inc,57
-JEF,USD,Capital Markets,,,Jefferies Financial Group Inc,55
-JOBY,USD,Industrials,Transportation,Airports and air services,JOBY AVIATION INC,0
-JPM,USD,Banks,,,JPMorgan Chase & Co,54
-KBR,USD,,,,,
-KEP,USD,Utilities - Regulated,,,Korea Electric Power Corp,52
+INTU,USD,Software,Software,Software - Application,Intuit Inc,53
+INVH,USD,REITs,,,Invitation Homes Inc,52
+IQV,USD,Medical Diagnostics & Research,,,IQVIA Holdings Inc,57
+IR,USD,Industrial Products,,,Ingersoll Rand Inc,56
+IRM,USD,REITs,,,Iron Mountain Inc,57
+ISRG,USD,Medical Devices & Instruments,,,Intuitive Surgical Inc,53
+ITUB,USD,Banks,,,Itau Unibanco Holding SA,50
+JAZZ,USD,Biotechnology,,,Jazz Pharmaceuticals PLC,55
+JBL,USD,Hardware,,,Jabil Inc,53
+JD,USD,Retail - Cyclical,,,JD.com Inc,54
+JKHY,USD,Software,,,Jack Henry & Associates Inc,54
+JNJ,USD,Healthcare,Drug manufacturers,Drug manufacturers - General,JOHNSON & JOHNSON,0
+JPM,USD,Financial Services,Banks,Banks - Diversified,JPMORGAN CHASE & CO.,0
+KDP,USD,Beverages - Non-Alcoholic,,,Keurig Dr Pepper Inc,53
+KEY,USD,Banks,,,KeyCorp,54
 KEYS,USD,Hardware,,,Keysight Technologies Inc,63
-KGC,USD,Metals & Mining,,,Kinross Gold Corp,67
-KHC,USD,,,,,
-KLAC,USD,Technology,Semiconductors,Semiconductor equipment and materials,KLA CORPORATION,0
-KLAR,USD,Financial Services,Credit services,Credit services,KLARNA GROUP PLC,0
-KMX,USD,Vehicles & Parts,,,Carmax Inc,53
-KO,USD,Beverages - Non-Alcoholic,,,Coca-Cola Co,53
-KR,USD,,,,,
-KRG,USD,REITs,,,Kite Realty Group Trust,58
-KT,USD,Telecommunication Services,,,KT Corp,50
-KVUE,USD,Consumer Packaged Goods,,,Kenvue Inc,51
-LAUR,USD,Education,,,Laureate Education Inc,61
-LDOS,USD,Software,,,Leidos Holdings Inc,52
-LFST,USD,Healthcare Providers & Services,,,LifeStance Health Group Inc,53
-LHX,USD,Aerospace & Defense,,,L3Harris Technologies Inc,54
-LITE,USD,Technology,Hardware,Communication equipment,LUMENTUM HLDGS INC,0
-LLY,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Eli Lilly and Co,55
-LMT,USD,Aerospace & Defense,,,Lockheed Martin Corp,67
-LNC,USD,Insurance,,,Lincoln National Corp,67
-LNG,USD,Oil & Gas,Oil and gas,Oil and gas midstream,Cheniere Energy Inc,51
-LOGI,USD,Hardware,,,Logitech International SA,62
-LRCX,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Lam Research Corp,50
-LSCC,USD,Technology,Semiconductors,Semiconductors,LATTICE SEMICONDUCTOR,0
-LTH,USD,Travel & Leisure,,,Life Time Group Holdings Inc,52
-LULU,USD,Consumer Cyclical,Retail - Cyclical,Apparel retail,LULULEMON ATHLETICA INC,0
-LUV,USD,,,,,
-LVS,USD,Consumer Cyclical,Travel and leisure,Resorts and casinos,LAS VEGAS SANDS CORP,0
-LYB,USD,Chemicals,,,LyondellBasell Industries NV,55
-LYFT,USD,Software,Software,Software - Application,Lyft Inc,61
-LYG,USD,Banks,,,Lloyds Banking Group PLC,52
+KGC,USD,Metals & Mining,,,Kinross Gold Corp,56
+KIM,USD,REITs,,,Kimco Realty Corp,59
+KLAC,USD,Semiconductors,,,KLA Corp,53
+KMB,USD,Consumer Packaged Goods,Consumer packaged goods,Household and personal products,Kimberly-Clark Corp,56
+KMI,USD,Energy,Oil and gas,Oil and gas midstream,KINDER MORGAN INC,0
+KMX,USD,Vehicles & Parts,,,Carmax Inc,52
+KO,USD,Beverages - Non-Alcoholic,Beverages: non-alcoholic,Beverages - Non-alcoholic,Coca-Cola Co,50
+LEVI,USD,Manufacturing - Apparel & Accessories,,,Levi Strauss & Co,50
+LFST,USD,Healthcare Providers & Services,,,LifeStance Health Group Inc,54
+LHX,USD,Aerospace & Defense,,,L3Harris Technologies Inc,57
+LITE,USD,Hardware,,,Lumentum Holdings Inc,64
+LLY,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Eli Lilly and Co,53
+LMT,USD,Aerospace & Defense,,,Lockheed Martin Corp,59
+LNC,USD,Insurance,,,Lincoln National Corp,65
+LNT,USD,Utilities - Regulated,,,Alliant Energy Corp,55
+LOW,USD,Consumer Cyclical,Retail - Cyclical,Home improvement retail,LOWE'S COMPANIES INC,0
+LRCX,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Lam Research Corp,57
+LUV,USD,Transportation,,,Southwest Airlines Co,56
+LYB,USD,Chemicals,,,LyondellBasell Industries NV,68
+LYFT,USD,Software,,,Lyft Inc,57
+LYG,USD,Banks,,,Lloyds Banking Group PLC,66
+LYV,USD,Media - Diversified,,,Live Nation Entertainment Inc,55
 M,USD,Retail - Cyclical,,,Macy's Inc,65
-MA,USD,Credit Services,Credit services,Credit services,MasterCard Inc,55
+MA,USD,Credit Services,Credit services,Credit services,MasterCard Inc,56
 MCD,USD,Consumer Cyclical,Restaurants,Restaurants,MCDONALD'S CORPORATION,0
-MCHP,USD,Technology,Semiconductors,Semiconductors,MICROCHIP TECHNOLOGY,0
-MCK,USD,Medical Distribution,,,McKesson Corp,50
-MDB,USD,Technology,Software,Software - Infrastructure,MONGODB INC,0
-MDLN,USD,Healthcare,Medical devices and instruments,Medical instruments and supplies,MEDLINE INC,0
-MDLZ,USD,Consumer Packaged Goods,,,Mondelez International Inc,57
-MDT,USD,Medical Devices & Instruments,,,Medtronic PLC,66
+MCHP,USD,Semiconductors,,,Microchip Technology Inc,61
+MDLZ,USD,Consumer Packaged Goods,,,Mondelez International Inc,58
+MDT,USD,Medical Devices & Instruments,Medical devices and instruments,Medical devices,Medtronic PLC,66
 MELI,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,MERCADOLIBRE INC,0
-META,USD,Communication Services,Interactive media,Internet content and information,META PLATFORMS INC,0
-MFC,USD,Insurance,,,Manulife Financial Corp,56
-MFG,USD,Banks,,,Mizuho Financial Group Inc,54
-MGA,USD,Vehicles & Parts,,,Magna International Inc,54
-MGM,USD,Consumer Cyclical,Travel and leisure,Resorts and casinos,MGM RESORTS INTERNATIONAL,0
-MGY,USD,Oil & Gas,,,Magnolia Oil & Gas Corp,57
-MHK,USD,Furnishings,,,Mohawk Industries Inc,59
-MKTX,USD,Capital Markets,,,Marketaxess Holdings Inc,52
+MET,USD,Insurance,,,MetLife Inc,58
+META,USD,Interactive Media,Interactive media,Internet content and information,Meta Platforms Inc,51
+MFG,USD,Banks,,,Mizuho Financial Group Inc,55
+MGA,USD,Vehicles & Parts,,,Magna International Inc,51
+MHK,USD,Furnishings,,,Mohawk Industries Inc,63
+MKSI,USD,Hardware,,,MKS Inc,55
 MLI,USD,Industrial Products,,,Mueller Industries Inc,54
-MMED,USD,Healthcare,Medical devices and instruments,Medical instruments and supplies,MINIMED GROUP INC,0
-MMM,USD,,,,,
-MP,USD,Basic Materials,Metals and mining,Other industrial metals and mining,MP MATERIALS CORP,0
-MPC,USD,Oil & Gas,,,Marathon Petroleum Corp,67
-MPLX,USD,Oil & Gas,Oil and gas,Oil and gas midstream,MPLX LP,50
-MRK,USD,,,,,
-MRNA,USD,Biotechnology,Biotechnology,Biotechnology,Moderna Inc,53
-MRSH,USD,Insurance,,,Marsh,51
-MS,USD,Capital Markets,,,Morgan Stanley,60
-MSFT,USD,Software,Software,Software - Infrastructure,Microsoft Corp,56
-MSTR,USD,Technology,Software,Software - Application,STRATEGY INC,0
-MTB,USD,Banks,,,M&T Bank Corp,53
-MTCH,USD,Interactive Media,,,Match Group Inc,60
-MTDR,USD,Oil & Gas,,,Matador Resources Co,59
-MTG,USD,Insurance,,,MGIC Investment Corp,55
-MTSI,USD,Semiconductors,,,MACOM Technology Solutions Holdings Inc,58
-MU,USD,Semiconductors,,,Micron Technology Inc,71
-MUFG,USD,Banks,,,Mitsubishi UFJ Financial Group Inc,58
-MUR,USD,Oil & Gas,,,Murphy Oil Corp,60
-MXL,USD,,,,,
-NBIS,USD,Communication Services,Interactive media,Internet content and information,NEBIUS GROUP N V,0
-NBIX,USD,Drug Manufacturers,,,Neurocrine Biosciences Inc,58
-NCLH,USD,Travel & Leisure,,,Norwegian Cruise Line Holdings Ltd,59
-NDAQ,USD,Capital Markets,,,Nasdaq Inc,52
-NEE,USD,Utilities - Regulated,Utilities: regulated,Utilities - Regulated electric,NextEra Energy Inc,53
-NEM,USD,Metals & Mining,Metals and mining,Gold,Newmont Corp,62
+MMM,USD,Industrials,Conglomerates,Conglomerates,3M COMPANY,0
+MO,USD,Consumer Defensive,Tobacco products,Tobacco,ALTRIA GROUP INC,0
+MPC,USD,Oil & Gas,,,Marathon Petroleum Corp,69
+MRK,USD,Healthcare,Drug manufacturers,Drug manufacturers - General,MERCK & CO INC,0
+MRNA,USD,Biotechnology,,,Moderna Inc,63
+MRSH,USD,Insurance,,,Marsh,50
+MRVL,USD,Technology,Semiconductors,Semiconductors,MARVELL TECHNOLOGY INC,0
+MS,USD,Capital Markets,Capital markets,Capital markets,Morgan Stanley,51
+MSFT,USD,Software,Software,Software - Infrastructure,Microsoft Corp,55
+MSTR,USD,Software,,,Strategy Inc,60
+MTCH,USD,Interactive Media,,,Match Group Inc,58
+MTDR,USD,Oil & Gas,,,Matador Resources Co,53
+MTG,USD,Insurance,,,MGIC Investment Corp,54
+MTSI,USD,Semiconductors,,,MACOM Technology Solutions Holdings Inc,61
+MU,USD,Semiconductors,Semiconductors,Semiconductors,Micron Technology Inc,74
+MUFG,USD,Banks,,,Mitsubishi UFJ Financial Group Inc,56
+NBIX,USD,Drug Manufacturers,,,Neurocrine Biosciences Inc,54
+NCLH,USD,Travel & Leisure,,,Norwegian Cruise Line Holdings Ltd,53
+NDAQ,USD,Capital Markets,,,Nasdaq Inc,53
+NEE,USD,Utilities - Regulated,Utilities: regulated,Utilities - Regulated electric,NextEra Energy Inc,51
+NEM,USD,Metals & Mining,Metals and mining,Gold,Newmont Corp,63
 NET,USD,Technology,Software,Software - Infrastructure,CLOUDFLARE INC,0
-NFLX,USD,Media - Diversified,Media - Diversified,Entertainment,Netflix Inc,52
-NIQ,USD,Software,,,NIQ Global Intelligence PLC,51
-NKE,USD,,,,,
-NLY,USD,REITs,REITs,REIT - Mortgage,Annaly Capital Management Inc,66
-NMR,USD,Capital Markets,,,Nomura Holdings Inc,63
-NOC,USD,Aerospace & Defense,,,Northrop Grumman Corp,52
-NOK,USD,,,,,
+NFLX,USD,Media - Diversified,Media - Diversified,Entertainment,Netflix Inc,58
+NGG,USD,Utilities - Regulated,,,National Grid PLC,51
+NMR,USD,Capital Markets,,,Nomura Holdings Inc,58
+NNN,USD,REITs,,,NNN REIT Inc,53
+NOC,USD,Aerospace & Defense,,,Northrop Grumman Corp,55
 NOW,USD,Technology,Software,Software - Application,SERVICENOW INC,0
-NRG,USD,Utilities,Utilities: independent power producers,Utilities - Independent power producers,NRG ENERGY INC,0
-NTAP,USD,Software,,,NetApp Inc,60
-NTNX,USD,Software,,,Nutanix Inc,63
-NTR,USD,Agriculture,,,Nutrien Ltd,55
-NTRS,USD,Asset Management,,,Northern Trust Corp,58
-NTSK,USD,Technology,Software,Software - Infrastructure,NETSKOPE INC,0
-NU,USD,Banks,,,Nu Holdings Ltd,53
-NUE,USD,Steel,,,Nucor Corp,56
-NVDA,USD,Semiconductors,,,NVIDIA Corp,62
-NVO,USD,Healthcare,Drug manufacturers,Drug manufacturers - General,NOVO NORDISK A/S ADR-EACH CNV INTO 1 CLASS'B'DKK1,0
+NTAP,USD,Software,,,NetApp Inc,58
+NTNX,USD,Software,,,Nutanix Inc,62
+NTRS,USD,Asset Management,,,Northern Trust Corp,56
+NUE,USD,Steel,,,Nucor Corp,58
+NVDA,USD,Semiconductors,,,NVIDIA Corp,60
+NVO,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - General,Novo Nordisk AS,51
 NVS,USD,Healthcare,Drug manufacturers,Drug manufacturers - General,NOVARTIS AG ADR-EACH REPR 1 CHF0.5(REGD),0
-NVT,USD,Industrial Products,,,nVent Electric PLC,56
-NWG,USD,Banks,,,NatWest Group PLC,63
-NXPI,USD,Semiconductors,,,NXP Semiconductors NV,59
+NVT,USD,Industrial Products,,,nVent Electric PLC,51
+NWG,USD,Banks,,,NatWest Group PLC,55
+NWS,USD,Media - Diversified,,,News Corp,52
+NWSA,USD,Media - Diversified,,,News Corp,52
+NXPI,USD,Semiconductors,,,NXP Semiconductors NV,61
 NYT,USD,Media - Diversified,,,New York Times Co,52
-O,USD,REITs,,,Realty Income Corp,52
-OHI,USD,REITs,,,Omega Healthcare Investors Inc,65
-OKTA,USD,Software,,,Okta Inc,51
-OLLI,USD,Retail - Defensive,,,Ollie's Bargain Outlet Holdings Inc,60
-OMC,USD,Media - Diversified,,,Omnicom Group Inc,53
-ONB,USD,Banks,,,Old National Bancorp,56
-ONON,USD,Manufacturing - Apparel & Accessories,,,On Holding AG,55
-OR,USD,Metals & Mining,,,OR Royalties Inc,60
-ORCL,USD,Software,Software,Software - Infrastructure,Oracle Corp,55
-ORI,USD,Insurance,,,Old Republic International Corp,60
-ORKA,USD,Biotechnology,,,Oruka Therapeutics Inc,59
-OSCR,USD,Healthcare Plans,Healthcare plans,Healthcare plans,Oscar Health Inc,72
-OTEX,USD,Software,,,Open Text Corp,68
-OUT,USD,REITs,,,Outfront Media Inc,61
-OVV,USD,Oil & Gas,,,Ovintiv Inc,58
-OWL,USD,Financial Services,Asset management,Asset management,BLUE OWL CAPITAL INC,0
-OXY,USD,Oil & Gas,,,Occidental Petroleum Corp,68
-OZK,USD,Banks,,,Bank OZK,50
-P,USD,Hardware,,,Everpure Inc,56
-PAA,USD,Oil & Gas,Oil and gas,Oil and gas midstream,Plains All American Pipeline LP,70
-PAAS,USD,Metals & Mining,Metals and mining,Gold,Pan American Silver Corp,64
-PAGP,USD,Oil & Gas,Oil and gas,Oil and gas midstream,Plains GP Holdings LP,67
-PATH,USD,Software,Software,Software - Infrastructure,UiPath Inc,63
+O,USD,REITs,,,Realty Income Corp,51
+OBDC,USD,Asset Management,,,Blue Owl Capital Corp,57
+OGE,USD,Utilities - Regulated,,,OGE Energy Corp,57
+OKE,USD,Oil & Gas,,,ONEOK Inc,52
+OKTA,USD,Software,,,Okta Inc,50
+OMC,USD,Media - Diversified,,,Omnicom Group Inc,55
+ON,USD,Semiconductors,,,ON Semiconductor Corp,52
+ONB,USD,Banks,,,Old National Bancorp,53
+ORCL,USD,Software,Software,Software - Infrastructure,Oracle Corp,56
+ORKA,USD,Biotechnology,,,Oruka Therapeutics Inc,60
+OSCR,USD,Healthcare Plans,,,Oscar Health Inc,74
+OTIS,USD,Industrial Products,,,Otis Worldwide Corp,51
+OUT,USD,REITs,,,Outfront Media Inc,58
+OVV,USD,Oil & Gas,,,Ovintiv Inc,57
+OXY,USD,Oil & Gas,Oil and gas,Oil and gas E&P,Occidental Petroleum Corp,61
+OZK,USD,Banks,,,Bank OZK,51
+P,USD,Hardware,,,Everpure Inc,55
+PAA,USD,Oil & Gas,,,Plains All American Pipeline LP,55
+PAAS,USD,Metals & Mining,,,Pan American Silver Corp,66
+PAGP,USD,Oil & Gas,,,Plains GP Holdings LP,60
+PANW,USD,Technology,Software,Software - Infrastructure,PALO ALTO NETWORKS INC,0
+PATH,USD,Software,,,UiPath Inc,61
 PAYX,USD,Software,,,Paychex Inc,57
-PBF,USD,Oil & Gas,,,PBF Energy Inc,62
-PBR,USD,Oil & Gas,Oil and gas,Oil and gas integrated,Petroleo Brasileiro SA Petrobras,74
-PCG,USD,Utilities - Regulated,,,PG&E Corp,52
-PCVX,USD,Biotechnology,,,Vaxcyte Inc,51
-PDD,USD,Retail - Cyclical,,,PDD Holdings Inc,56
+PBF,USD,Oil & Gas,,,PBF Energy Inc,72
+PBR,USD,Oil & Gas,Oil and gas,Oil and gas integrated,Petroleo Brasileiro SA Petrobras,71
+PDD,USD,Retail - Cyclical,Retail - Cyclical,Internet retail,PDD Holdings Inc,55
 PECO,USD,REITs,,,Phillips Edison & Co Inc,57
-PEP,USD,Beverages - Non-Alcoholic,Beverages: non-alcoholic,Beverages - Non-alcoholic,PepsiCo Inc,57
-PFE,USD,,,,,
-PFG,USD,Asset Management,,,Principal Financial Group Inc,54
-PG,USD,,,,,
+PEP,USD,Beverages - Non-Alcoholic,Beverages: non-alcoholic,Beverages - Non-alcoholic,PepsiCo Inc,59
+PFE,USD,Healthcare,Drug manufacturers,Drug manufacturers - General,PFIZER INC,0
+PFG,USD,Asset Management,,,Principal Financial Group Inc,62
+PG,USD,Consumer Defensive,Consumer packaged goods,Household and personal products,PROCTER & GAMBLE CO,0
 PGR,USD,Insurance,,,Progressive Corp,50
-PHG,USD,Medical Devices & Instruments,,,Koninklijke Philips NV,66
-PINS,USD,Communication Services,Interactive media,Internet content and information,PINTEREST INC,0
-PLD,USD,REITs,,,Prologis Inc,54
-PLTR,USD,Software,Software,Software - Infrastructure,Palantir Technologies Inc,63
-PM,USD,,,,,
-PODD,USD,Medical Devices & Instruments,,,Insulet Corp,68
-PPG,USD,Chemicals,,,PPG Industries Inc,51
-PR,USD,Oil & Gas,,,Permian Resources Corp,61
-PRMB,USD,Beverages - Non-Alcoholic,Beverages: non-alcoholic,Beverages - Non-alcoholic,Primo Brands Corp,52
-PRU,USD,Insurance,,,Prudential Financial Inc,63
-PSA,USD,REITs,,,Public Storage,50
-PSX,USD,Oil & Gas,,,Phillips 66,64
-PTC,USD,Software,,,PTC Inc,52
-PYPL,USD,Financial Services,Credit services,Credit services,PAYPAL HOLDINGS INC,0
-Q,USD,Technology,Semiconductors,Semiconductor equipment and materials,QNITY ELECTRONICS INC.,0
-QCOM,USD,Technology,Semiconductors,Semiconductors,QUALCOMM INC,0
-QGEN,USD,Medical Diagnostics & Research,,,Qiagen NV,56
-QQQ,USD,Benchmark,,,QQQ,0
-QSR,USD,Restaurants,,,Restaurant Brands International Inc,60
-RBLX,USD,Communication Services,Interactive media,Electronic gaming and multimedia,ROBLOX CORPORATION,0
-RCI,USD,Telecommunication Services,,,Rogers Communications Inc,57
-RCL,USD,Consumer Cyclical,Travel and leisure,Travel services,ROYAL CARIBBEAN GROUP,0
-RDDT,USD,Interactive Media,Interactive media,Internet content and information,Reddit Inc,59
-REG,USD,REITs,,,Regency Centers Corp,52
-RELY,USD,Software,,,Remitly Global Inc,73
-REYN,USD,Packaging & Containers,,,Reynolds Consumer Products Inc,51
-RIG,USD,Oil & Gas,,,Transocean Ltd,56
-RIO,USD,Metals & Mining,,,Rio Tinto PLC,57
-RIVN,USD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,RIVIAN AUTOMOTIVE INC,0
-RJF,USD,Asset Management,,,Raymond James Financial Inc,57
-RKLB,USD,,,,,
-RMD,USD,Medical Devices & Instruments,,,ResMed Inc,58
-RNG,USD,Software,,,RingCentral Inc,56
-ROIV,USD,Biotechnology,,,Roivant Sciences Ltd,58
-ROKU,USD,Media - Diversified,,,Roku Inc,63
-ROP,USD,Software,,,Roper Technologies Inc,63
-ROST,USD,Retail - Cyclical,,,Ross Stores Inc,57
-RPM,USD,Chemicals,,,RPM International Inc,50
-RPRX,USD,Biotechnology,,,Royalty Pharma PLC,59
-RRC,USD,,,,,
-RTX,USD,Aerospace & Defense,,,RTX Corp,55
-S,USD,,,,,
-SAP,USD,Software,,,SAP SE,55
-SARO,USD,Aerospace & Defense,,,StandardAero Inc,55
-SBSW,USD,Metals & Mining,,,Sibanye Stillwater Ltd,66
-SCCO,USD,Metals & Mining,,,Southern Copper Corp,62
-SCHW,USD,Capital Markets,Capital markets,Capital markets,Charles Schwab Corp,60
-SF,USD,Capital Markets,,,Stifel Financial Corp,60
-SFD,USD,Consumer Packaged Goods,,,Smithfield Foods Inc,59
-SGHC,USD,Travel & Leisure,,,Super Group (SGHC) Ltd,59
-SHC,USD,Medical Diagnostics & Research,,,Sotera Health Co,68
-SHEL,USD,Oil & Gas,,,Shell PLC,68
-SHOP,USD,Software,Software,Software - Application,Shopify Inc,54
-SIMO,USD,Semiconductors,,,Silicon Motion Technology Corp,65
-SIRI,USD,Media - Diversified,Media - Diversified,Entertainment,Sirius XM Holdings Inc,57
-SJM,USD,Consumer Packaged Goods,,,J M Smucker Co,61
+PHG,USD,Medical Devices & Instruments,,,Koninklijke Philips NV,56
+PLTR,USD,Software,Software,Software - Infrastructure,Palantir Technologies Inc,62
+PM,USD,Consumer Defensive,Tobacco products,Tobacco,PHILIP MORRIS INTERNATIONAL INC,0
+PPG,USD,Chemicals,,,PPG Industries Inc,54
+PPL,USD,Utilities - Regulated,,,PPL Corp,51
+PR,USD,Oil & Gas,,,Permian Resources Corp,57
+PRMB,USD,Beverages - Non-Alcoholic,,,Primo Brands Corp,55
+PRU,USD,Insurance,,,Prudential Financial Inc,51
+PSX,USD,Oil & Gas,Oil and gas,Oil and gas refining and marketing,Phillips 66,70
+PTC,USD,Software,,,PTC Inc,51
+PWR,USD,Construction,,,Quanta Services Inc,51
+QCOM,USD,Semiconductors,Semiconductors,Semiconductors,Qualcomm Inc,52
+QGEN,USD,Medical Diagnostics & Research,,,Qiagen NV,54
+QSR,USD,Restaurants,,,Restaurant Brands International Inc,59
+RAL,USD,Hardware,,,Ralliant Corp,53
+RCL,USD,Travel & Leisure,,,Royal Caribbean Group,51
+RDDT,USD,Interactive Media,,,Reddit Inc,61
+RF,USD,Banks,,,Regions Financial Corp,52
+RIG,USD,Oil & Gas,,,Transocean Ltd,57
+RIO,USD,Metals & Mining,,,Rio Tinto PLC,51
+RJF,USD,Asset Management,,,Raymond James Financial Inc,54
+RMD,USD,Medical Devices & Instruments,,,ResMed Inc,62
+RNG,USD,Software,,,RingCentral Inc,61
+ROIV,USD,Biotechnology,,,Roivant Sciences Ltd,57
+ROP,USD,Software,,,Roper Technologies Inc,58
+ROST,USD,Retail - Cyclical,Retail - Cyclical,Apparel retail,Ross Stores Inc,54
+RPM,USD,Chemicals,,,RPM International Inc,51
+RPRX,USD,Biotechnology,,,Royalty Pharma PLC,61
+RRC,USD,Oil & Gas,,,Range Resources Corp,52
+RSG,USD,Waste Management,,,Republic Services Inc,51
+RTX,USD,Aerospace & Defense,Aerospace and defense,Aerospace and defense,RTX Corp,53
+SAP,USD,Software,Software,Software - Application,SAP SE,53
+SARO,USD,Aerospace & Defense,,,StandardAero Inc,53
+SBUX,USD,Consumer Cyclical,Restaurants,Restaurants,STARBUCKS CORP,0
+SCCO,USD,Metals & Mining,,,Southern Copper Corp,63
+SCHW,USD,Capital Markets,Capital markets,Capital markets,Charles Schwab Corp,55
+SHEL,USD,Oil & Gas,Oil and gas,Oil and gas integrated,Shell PLC,68
+SHOP,USD,Software,Software,Software - Application,Shopify Inc,51
+SIRI,USD,Media - Diversified,,,Sirius XM Holdings Inc,55
+SJM,USD,Consumer Packaged Goods,,,J M Smucker Co,62
 SKHY,USD,Technology,Semiconductors,Semiconductors,SK HYNIX INC SPON ADS EACH REP 0.1 SHS,0
 SKM,USD,Telecommunication Services,,,SK Telecom Co Ltd,53
-SLB,USD,,,,,
-SM,USD,Oil & Gas,,,SM Energy Co,67
-SMCI,USD,Hardware,Hardware,Computer hardware,Super Micro Computer Inc,68
-SMFG,USD,Banks,,,Sumitomo Mitsui Financial Group Inc,56
-SMH,USD,,,,,
-SMTC,USD,Semiconductors,Semiconductors,Semiconductors,Semtech Corp,53
-SNAP,USD,Communication Services,Interactive media,Internet content and information,SNAP INC,0
-SNDK,USD,Hardware,Hardware,Computer hardware,SanDisk Corp,64
-SNEX,USD,Capital Markets,,,StoneX Group Inc,51
+SLB,USD,Energy,Oil and gas,Oil and gas equipment and services,SLB LIMITED,0
+SM,USD,Oil & Gas,,,SM Energy Co,51
+SMCI,USD,Hardware,,,Super Micro Computer Inc,68
+SMFG,USD,Banks,,,Sumitomo Mitsui Financial Group Inc,54
+SMH,USD,,,,VANECK ETF TR SEMICONDUCTOR ETF,0
+SMTC,USD,Semiconductors,,,Semtech Corp,57
+SN,USD,Furnishings,,,SharkNinja Inc,58
+SNDK,USD,Hardware,,,SanDisk Corp,74
 SNN,USD,Medical Devices & Instruments,,,Smith & Nephew PLC,58
 SNOW,USD,Technology,Software,Software - Application,SNOWFLAKE INC,0
-SNPS,USD,Software,,,Synopsys Inc,52
-SO,USD,Utilities,Utilities: regulated,Utilities - Regulated electric,SOUTHERN CO.,0
-SOFI,USD,Financial Services,Credit services,Credit services,SOFI TECHNOLOGIES INC,0
-SOLV,USD,Medical Devices & Instruments,,,Solventum Corp,60
-SONY,USD,Hardware,Hardware,Consumer electronics,Sony Group Corp,59
+SNPS,USD,Software,,,Synopsys Inc,53
+SNY,USD,Drug Manufacturers,,,Sanofi SA,60
+SO,USD,Utilities - Regulated,,,Southern Co,50
+SONY,USD,Hardware,Hardware,Consumer electronics,Sony Group Corp,56
 SPCX,USD,Industrials,Aerospace and defense,Aerospace and defense,SPACE EXPLORATION TECHNOLOGIES CORP (SPACEX),0
 SPG,USD,REITs,,,Simon Property Group Inc,56
-SPOT,USD,Interactive Media,Interactive media,Internet content and information,Spotify Technology SA,60
-SPY,USD,Benchmark,,,SPY,0
+SPGI,USD,Capital Markets,,,S&P Global Inc,50
+SPOT,USD,Communication Services,Interactive media,Internet content and information,SPOTIFY TECHNOLOGY S.A.,0
 SQM,USD,Chemicals,,,Sociedad Quimica Y Minera De Chile SA,74
-SSNC,USD,Software,,,SS&C Technologies Holdings Inc,59
-SSRM,USD,Metals & Mining,,,SSR Mining Inc,60
-ST,USD,Hardware,,,Sensata Technologies Holding PLC,51
-STLD,USD,Steel,,,Steel Dynamics Inc,53
-STM,USD,Technology,Semiconductors,Semiconductors,STMICROELECTRONICS NY SHS-EACH REPR 1 ORD EUR1.04,0
-STT,USD,Asset Management,,,State Street Corp,59
-STX,USD,Technology,Hardware,Computer hardware,SEAGATE TECHNOLOGY HOLDINGS PLC,0
-STZ,USD,Beverages - Alcoholic,,,Constellation Brands Inc,65
-SU,USD,Oil & Gas,Oil and gas,Oil and gas integrated,Suncor Energy Inc,65
-SUZ,USD,Forest Products,,,Suzano SA,50
-SWK,USD,Industrial Products,Industrial products,Tools and accessories,Stanley Black & Decker Inc,62
-SYF,USD,Credit Services,,,Synchrony Financial,51
-SYK,USD,Medical Devices & Instruments,,,Stryker Corp,59
-SYRE,USD,Biotechnology,,,Spyre Therapeutics Inc,60
-T,USD,Telecommunication Services,,,AT&T Inc,60
-TAK,USD,Drug Manufacturers,,,Takeda Pharmaceutical Co Ltd,56
-TAL,USD,Education,,,TAL Education Group,78
-TEAM,USD,Software,Software,Software - Application,Atlassian Corp,53
-TECH,USD,Biotechnology,,,Bio-Techne Corp,64
+SSNC,USD,Software,,,SS&C Technologies Holdings Inc,52
+ST,USD,Hardware,,,Sensata Technologies Holding PLC,55
+STLD,USD,Steel,,,Steel Dynamics Inc,55
+STT,USD,Asset Management,,,State Street Corp,54
+STX,USD,Hardware,Hardware,Computer hardware,Seagate Technology Holdings PLC,52
+STZ,USD,Beverages - Alcoholic,,,Constellation Brands Inc,67
+SU,USD,Oil & Gas,,,Suncor Energy Inc,61
+SUI,USD,REITs,,,Sun Communities Inc,53
+SUZ,USD,Forest Products,,,Suzano SA,63
+SWK,USD,Industrial Products,,,Stanley Black & Decker Inc,61
+SYK,USD,Medical Devices & Instruments,,,Stryker Corp,51
+T,USD,Communication Services,Telecommunication services,Telecom services,AT&T INC,0
+TAK,USD,Drug Manufacturers,,,Takeda Pharmaceutical Co Ltd,52
+TAL,USD,Education,,,TAL Education Group,57
+TAP,USD,Beverages - Alcoholic,,,Molson Coors Beverage Co,57
+TD,USD,Banks,,,The Toronto-Dominion Bank,50
+TEAM,USD,Software,,,Atlassian Corp,50
+TECH,USD,Biotechnology,,,Bio-Techne Corp,57
 TECK,USD,Metals & Mining,,,Teck Resources Ltd,69
-TEL,USD,Hardware,,,TE Connectivity PLC,58
-TEM,USD,,,,,
-TER,USD,Semiconductors,Semiconductors,Semiconductor equipment and materials,Teradyne Inc,54
-TEVA,USD,Healthcare,Drug manufacturers,Drug manufacturers - Specialty and generic,TEVA PHARMACEUTICAL INDUSTRIES,0
-TFC,USD,Banks,,,Truist Financial Corp,55
-TGT,USD,Retail - Defensive,,,Target Corp,63
-TGTX,USD,Biotechnology,,,TG Therapeutics Inc,53
-THC,USD,Healthcare Providers & Services,,,Tenet Healthcare Corp,79
-TKO,USD,Media - Diversified,,,TKO Group Holdings Inc,53
-TME,USD,Interactive Media,,,Tencent Music Entertainment Group,58
+TEL,USD,Hardware,,,TE Connectivity PLC,59
+TER,USD,Semiconductors,,,Teradyne Inc,58
+TGT,USD,Retail - Defensive,Retail: defensive,Discount stores,Target Corp,61
+TGTX,USD,Biotechnology,,,TG Therapeutics Inc,52
+THC,USD,Healthcare Providers & Services,,,Tenet Healthcare Corp,81
+TJX,USD,Consumer Cyclical,Retail - Cyclical,Apparel retail,TJX COS INC,0
+TKO,USD,Media - Diversified,,,TKO Group Holdings Inc,58
 TMO,USD,Medical Diagnostics & Research,,,Thermo Fisher Scientific Inc,51
-TMUS,USD,Telecommunication Services,,,T-Mobile US Inc,54
-TOST,USD,Software,Software,Software - Infrastructure,Toast Inc,60
-TPR,USD,Retail - Cyclical,,,Tapestry Inc,58
-TRI,USD,Business Services,,,Thomson Reuters Corp,55
-TROW,USD,Asset Management,Asset management,Asset management,T. Rowe Price Group Inc,57
-TRU,USD,Capital Markets,,,TransUnion,51
-TRV,USD,Insurance,,,The Travelers Companies Inc,61
-TSCO,USD,Consumer Cyclical,Retail - Cyclical,Specialty retail,TRACTOR SUPPLY CO,0
-TSEM,USD,Technology,Semiconductors,Semiconductors,TOWER SEMICONDUCTOR LTD,0
-TSLA,USD,,,,,
-TSM,USD,Semiconductors,Semiconductors,Semiconductors,Taiwan Semiconductor Manufacturing Co Ltd,64
-TTE,USD,Oil & Gas,,,TotalEnergies SE,60
-TTMI,USD,Hardware,,,TTM Technologies Inc,53
-TW,USD,Capital Markets,,,Tradeweb Markets Inc,50
-TWLO,USD,Software,Software,Software - Infrastructure,Twilio Inc,69
-TWST,USD,Biotechnology,,,Twist Bioscience Corp,55
-TXN,USD,Semiconductors,,,Texas Instruments Inc,53
-TXNM,USD,Utilities - Regulated,,,TXNM Energy Inc,54
-U,USD,Technology,Software,Software - Application,UNITY SOFTWARE INC,0
-UAL,USD,Industrials,Transportation,Airlines,UNITED AIRLINES HOLDINGS INC,0
-UBER,USD,Software,Software,Software - Application,Uber Technologies Inc,59
-UBS,USD,Banks,,,UBS Group AG,54
-UDR,USD,REITs,,,UDR Inc,52
-UGI,USD,Utilities - Regulated,,,UGI Corp,51
-UGP,USD,Oil & Gas,,,Ultrapar Participacoes SA,68
-ULS,USD,Business Services,,,UL Solutions Inc,50
-UMC,USD,Semiconductors,,,United Microelectronics Corp,66
-UNH,USD,Healthcare Plans,,,UnitedHealth Group Inc,50
-UNM,USD,Financial Services,Insurance,Insurance - Life,UNUM GROUP,0
+TMUS,USD,Telecommunication Services,Telecommunication services,Telecom services,T-Mobile US Inc,59
+TOST,USD,Software,,,Toast Inc,59
+TPR,USD,Retail - Cyclical,,,Tapestry Inc,59
+TRGP,USD,Oil & Gas,,,Targa Resources Corp,50
+TROW,USD,Asset Management,,,T. Rowe Price Group Inc,54
+TRU,USD,Capital Markets,,,TransUnion,53
+TRV,USD,Insurance,,,The Travelers Companies Inc,55
+TSLA,USD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,TESLA INC,0
+TSM,USD,Semiconductors,Semiconductors,Semiconductors,Taiwan Semiconductor Manufacturing Co Ltd,67
+TT,USD,Construction,,,Trane Technologies PLC,50
+TTE,USD,Oil & Gas,,,TotalEnergies SE,64
+TTMI,USD,Hardware,,,TTM Technologies Inc,51
+TW,USD,Capital Markets,,,Tradeweb Markets Inc,52
+TWLO,USD,Software,,,Twilio Inc,61
+TWST,USD,Biotechnology,,,Twist Bioscience Corp,53
+TXN,USD,Semiconductors,Semiconductors,Semiconductors,Texas Instruments Inc,59
+TXNM,USD,Utilities - Regulated,,,TXNM Energy Inc,58
+TXT,USD,Aerospace & Defense,,,Textron Inc,53
+UBER,USD,Technology,Software,Software - Application,UBER TECHNOLOGIES INC,0
+UDR,USD,REITs,,,UDR Inc,58
+UGI,USD,Utilities - Regulated,,,UGI Corp,50
+UGP,USD,Oil & Gas,,,Ultrapar Participacoes SA,70
+UMC,USD,Semiconductors,,,United Microelectronics Corp,63
+UNH,USD,Healthcare Plans,Healthcare plans,Healthcare plans,UnitedHealth Group Inc,52
 UPS,USD,Industrials,Transportation,Integrated freight and logistics,UNITED PARCEL SERVICE INC,0
-URBN,USD,Retail - Cyclical,,,Urban Outfitters Inc,67
-USFD,USD,Retail - Defensive,,,US Foods Holding Corp,51
-V,USD,Credit Services,,,Visa Inc,52
-VALE,USD,Metals & Mining,Metals and mining,Other industrial metals and mining,Vale SA,51
-VEEV,USD,Healthcare Providers & Services,,,Veeva Systems Inc,60
-VFC,USD,Consumer Cyclical,Manufacturing: apparel and accessories,Apparel manufacturing,V F CORP,0
-VG,USD,Oil & Gas,Oil and gas,Oil and gas midstream,Venture Global Inc,57
-VIAV,USD,Hardware,Hardware,Communication equipment,Viavi Solutions Inc,57
-VICI,USD,REITs,,,VICI Properties Inc,51
-VIPS,USD,Retail - Cyclical,,,Vipshop Holdings Ltd,66
-VIRT,USD,Capital Markets,,,Virtu Financial Inc,51
-VIST,USD,Oil & Gas,,,Vista Energy SAB de CV,60
-VIV,USD,Telecommunication Services,,,Telefonica Brasil SA,60
-VLO,USD,Oil & Gas,Oil and gas,Oil and gas refining and marketing,Valero Energy Corp,65
-VLY,USD,Banks,,,Valley National Bancorp,55
-VNOM,USD,Oil & Gas,,,Viper Energy Inc,55
-VOD,USD,Telecommunication Services,,,Vodafone Group PLC,64
-VRT,USD,Industrial Products,,,Vertiv Holdings Co,54
-VRTX,USD,Biotechnology,,,Vertex Pharmaceuticals Inc,61
-VST,USD,Utilities,Utilities: independent power producers,Utilities - Independent power producers,VISTRA CORP,0
-VSXY,USD,Retail - Cyclical,,,Victoria's Secret & Co,65
-VTRS,USD,Drug Manufacturers,,,Viatris Inc,55
-VZ,USD,,,,,
-W,USD,Consumer Cyclical,Retail - Cyclical,Internet retail,WAYFAIR INC,0
-WAL,USD,Banks,,,Western Alliance Bancorp,54
-WAY,USD,Healthcare Providers & Services,,,Waystar Holding Corp,57
-WDAY,USD,Software,,,Workday Inc,65
-WDC,USD,Hardware,,,Western Digital Corp,62
-WES,USD,Oil & Gas,,,Western Midstream Partners LP,52
-WFC,USD,Banks,Banks,Banks - Diversified,Wells Fargo & Co,54
-WIT,USD,Software,,,Wipro Ltd,63
-WM,USD,Waste Management,,,Waste Management Inc,51
-WMG,USD,Media - Diversified,,,Warner Music Group Corp,59
-WMS,USD,,,,,
-WPC,USD,REITs,,,W. P. Carey Inc,59
-WPM,USD,Metals & Mining,,,Wheaton Precious Metals Corp,60
+URBN,USD,Retail - Cyclical,,,Urban Outfitters Inc,66
+USB,USD,Financial Services,Banks,Banks - Regional,US BANCORP,0
+V,USD,Credit Services,Credit services,Credit services,Visa Inc,54
+VEEV,USD,Healthcare Providers & Services,,,Veeva Systems Inc,59
+VFC,USD,Manufacturing - Apparel & Accessories,,,VF Corp,58
+VG,USD,Oil & Gas,,,Venture Global Inc,60
+VIAV,USD,Hardware,,,Viavi Solutions Inc,59
+VICR,USD,Hardware,,,Vicor Corp,54
+VIRT,USD,Capital Markets,,,Virtu Financial Inc,60
+VIST,USD,Oil & Gas,,,Vista Energy SAB de CV,56
+VIV,USD,Telecommunication Services,,,Telefonica Brasil SA,61
+VLO,USD,Oil & Gas,Oil and gas,Oil and gas refining and marketing,Valero Energy Corp,70
+VLY,USD,Banks,,,Valley National Bancorp,56
+VNOM,USD,Oil & Gas,,,Viper Energy Inc,58
+VNT,USD,Hardware,,,Vontier Corp,51
+VOD,USD,Telecommunication Services,,,Vodafone Group PLC,59
+VRT,USD,Industrial Products,Industrial products,Electrical equipment and parts,Vertiv Holdings Co,59
+VRTX,USD,Biotechnology,,,Vertex Pharmaceuticals Inc,55
+VST,USD,Utilities - Independent Power Producers,,,Vistra Corp,53
+VSXY,USD,Retail - Cyclical,,,Victoria's Secret & Co,64
+VTRS,USD,Drug Manufacturers,,,Viatris Inc,50
+VZ,USD,Telecommunication Services,Telecommunication services,Telecom services,Verizon Communications Inc,54
+WCN,USD,Waste Management,,,Waste Connections Inc,56
+WDAY,USD,Software,,,Workday Inc,64
+WDC,USD,Hardware,Hardware,Computer hardware,Western Digital Corp,58
+WEC,USD,Utilities - Regulated,,,WEC Energy Group Inc,53
+WELL,USD,REITs,,,Welltower Inc,51
+WFC,USD,Financial Services,Banks,Banks - Diversified,WELLS FARGO & COMPANY,0
+WIT,USD,Software,,,Wipro Ltd,65
+WM,USD,Waste Management,,,Waste Management Inc,60
+WMG,USD,Media - Diversified,,,Warner Music Group Corp,62
+WMT,USD,Consumer Defensive,Retail: defensive,Discount stores,WALMART INC,0
+WPC,USD,REITs,,,W. P. Carey Inc,52
+WPM,USD,Metals & Mining,Metals and mining,Gold,Wheaton Precious Metals Corp,55
 WSM,USD,Retail - Cyclical,,,Williams-Sonoma Inc,54
-WYNN,USD,Consumer Cyclical,Travel and leisure,Resorts and casinos,WYNN RESORTS LTD,0
-XOM,USD,Oil & Gas,,,ExxonMobil Holdings Corp,54
-XP,USD,Financial Services,Capital markets,Capital markets,XP INC,0
-XYZ,USD,Technology,Software,Software - Infrastructure,BLOCK INC,0
-YMM,USD,Software,,,Full Truck Alliance Co Ltd,63
-YOU,USD,Software,,,Clear Secure Inc,60
-YPF,USD,Oil & Gas,,,YPF SA,70
-YUM,USD,Restaurants,,,Yum Brands Inc,54
-YUMC,USD,Restaurants,,,Yum China Holdings Inc,63
-ZBH,USD,Medical Devices & Instruments,,,Zimmer Biomet Holdings Inc,60
-ZION,USD,Banks,,,Zions Bancorp NA,63
+XEL,USD,Utilities - Regulated,,,Xcel Energy Inc,55
+XOM,USD,Oil & Gas,Oil and gas,Oil and gas integrated,ExxonMobil Holdings Corp,56
+XPO,USD,Transportation,,,XPO Inc,55
+XYZ,USD,Software,,,Block Inc,51
+YMM,USD,Software,,,Full Truck Alliance Co Ltd,62
+YOU,USD,Software,,,Clear Secure Inc,57
+YPF,USD,Oil & Gas,,,YPF SA,67
+YUM,USD,Restaurants,,,Yum Brands Inc,56
+YUMC,USD,Restaurants,,,Yum China Holdings Inc,59
+ZBH,USD,Medical Devices & Instruments,,,Zimmer Biomet Holdings Inc,54
+ZETA,USD,Software,,,Zeta Global Holdings Corp,51
+ZION,USD,Banks,,,Zions Bancorp NA,53
 ZM,USD,Software,,,Zoom Communications Inc,71
-ZS,USD,,,,,
 ZTO,USD,Transportation,,,ZTO Express (Cayman) Inc,62
-ZTS,USD,Drug Manufacturers,Drug manufacturers,Drug manufacturers - Specialty and generic,Zoetis Inc,56
-ZWS,USD,Industrial Products,,,Zurn Elkay Water Solutions Corp,57
-FIH.U,CAD,Asset Management,,,Fairfax India Holdings Corp,58
-GO.U,CAD,REITs,,,Go Residential Real Estate Investment Trust,68
-SGR.U,CAD,REITs,,,Slate Grocery REIT,55
-BRK.B,USD,Insurance,,,Berkshire Hathaway Inc,59
+ZTS,USD,Drug Manufacturers,,,Zoetis Inc,53
+SPY,USD,Benchmark,,,SPY,0
+QQQ,USD,Benchmark,,,QQQ,0
+AAPL,CAD,Hardware,Hardware,Consumer electronics,Apple Inc CDR (CAD Hedged),47
+AAUC,CAD,Metals & Mining,Metals and mining,Gold,Allied Gold Corp,58
+AAV,CAD,Oil & Gas,,,Advantage Energy Ltd,60
+ABT,CAD,Medical Devices & Instruments,,,Abbott Laboratories CDR (CAD Hedged),44
+ABX,CAD,Metals & Mining,Metals and mining,Gold,Barrick Mining Corp,67
+AC,CAD,Transportation,,,Air Canada,41
+ACO.X,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Diversified,Atco Ltd,49
+AD.UN,CAD,Asset Management,,,Alaris Equity Partners Income Trust,43
+ADBE,CAD,Software,,,Adobe Inc CDR (CAD Hedged),61
+ADEN,CAD,Industrial Distribution,,,Adentra Inc,59
+AEM,CAD,Metals & Mining,,,Agnico Eagle Mines Ltd,61
+AG,CAD,Metals & Mining,Metals and mining,Silver,First Majestic Silver Corp,64
+AGF.B,CAD,Asset Management,,,AGF Management Ltd,58
+AGI,CAD,Metals & Mining,,,Alamos Gold Inc,52
+ALA,CAD,Oil & Gas,Oil and gas,Oil and gas midstream,AltaGas Ltd,40
+ALS,CAD,Metals & Mining,Metals and mining,Other industrial metals and mining,Altius Minerals Corp,45
+AMAT,CAD,Semiconductors,,,Applied Materials Inc CDR (CAD Hedged),51
+AMD,CAD,Semiconductors,,,Advanced Micro Devices Inc CDR (CAD Hedged),54
+AMZN,CAD,Retail - Cyclical,Retail - Cyclical,Internet retail,Amazon.com Inc CDR (CAD Hedged),43
+ANET,CAD,Hardware,,,Arista Networks Inc CDR (CAD Hedged),58
+AP.UN,CAD,REITs,,,Allied Properties Real Estate Investment Trust,44
+APR.UN,CAD,REITs,,,Automotive Properties Real Estate Investment Trust,63
+APTX,CAD,Healthcare,Drug manufacturers,Drug manufacturers - Specialty and generic,APOTEX HEALTH CORPORATION,0
+AQN,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Diversified,Algonquin Power & Utilities Corp,55
+ARE,CAD,Construction,,,Aecon Group Inc,52
+ARG,CAD,Metals & Mining,,,Amerigo Resources Ltd,78
+ARIS,CAD,Metals & Mining,,,Aris Mining Corp,70
+ASM,CAD,Metals & Mining,,,Avino Silver & Gold Mines Ltd,50
+ASML,CAD,Semiconductors,,,ASML Holding NV CDR (CAD Hedged),61
+ATD,CAD,Retail - Cyclical,Retail - Cyclical,Specialty retail,Alimentation Couche-Tard Inc,53
+ATH,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Athabasca Oil Corp,46
+ATRL,CAD,Industrials,Construction,Engineering and construction,ATKINSREALIS GROUP INC,0
+ATS,CAD,Industrials,Industrial products,Specialty industrial machinery,ATS CORPORATION (CANADA),0
+ATZ,CAD,Retail - Cyclical,Retail - Cyclical,Apparel retail,Aritzia Inc,66
+AVGO,CAD,Semiconductors,,,Broadcom Inc CDR (CAD Hedged),60
+AYA,CAD,Metals & Mining,Metals and mining,Silver,Aya Gold & Silver Inc,70
+BAM,CAD,Asset Management,Asset management,Asset management,Brookfield Asset Management Ltd,60
+BB,CAD,Software,Software,Software - Infrastructure,BlackBerry Ltd,57
+BBD.B,CAD,Aerospace & Defense,Aerospace and defense,Aerospace and defense,Bombardier Inc,61
+BBUC,CAD,Conglomerates,,,Brookfield Business Corp,45
+BCE,CAD,Telecommunication Services,,,BCE Inc,50
+BDI,CAD,Business Services,,,Black Diamond Group Ltd,40
+BDT,CAD,Construction,Construction,Engineering and construction,Bird Construction Inc,51
+BEP.UN,CAD,Utilities - Independent Power Producers,,,Brookfield Renewable Partners LP,42
+BHC,CAD,Drug Manufacturers,,,Bausch Health Companies Inc,65
+BIP.UN,CAD,Utilities - Regulated,,,Brookfield Infrastructure Partners LP,51
+BIPC,CAD,Utilities - Regulated,,,Brookfield Infrastructure Corp,52
+BIR,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Birchcliff Energy Ltd,50
+BK,CAD,Asset Management,,,Canadian Banc Corp,52
+BKNG,CAD,Travel & Leisure,,,Booking Holdings Inc CDR (CAD Hedged),42
+BN,CAD,Asset Management,Asset management,Asset management,Brookfield Corp,50
+BNS,CAD,Banks,,,Bank of Nova Scotia,52
+BNT,CAD,Insurance,,,Brookfield Wealth Solutions Ltd,44
+BOFA,CAD,Banks,,,Bank of America Corp CDR (CAD Hedged),40
+BPF.UN,CAD,Restaurants,,,Boston Pizza Royalties Income Fund,47
+BRK,CAD,Insurance,,,Berkshire Hathaway Inc CDR (CAD Hedged),48
+BTB.UN,CAD,REITs,,,BTB Real Estate Investment Trust,51
+BTE,CAD,Oil & Gas,,,Baytex Energy Corp,63
+BTO,CAD,Metals & Mining,,,B2Gold Corp,74
+BX,CAD,Asset Management,,,Blackstone Inc CDR (CAD Hedged),45
+BYD,CAD,Consumer Cyclical,Vehicles and parts,Auto and truck dealerships,BOYD GROUP SERVICES INC,0
+CAE,CAD,Aerospace & Defense,,,CAE Inc,43
+CAR.UN,CAD,Real Estate,REITs,REIT - Residential,CANADIAN APARTMENT PROPERTIES REAL,0
+CAS,CAD,Packaging & Containers,,,Cascades Inc,56
+CATR,CAD,Farm & Heavy Construction Machinery,,,Caterpillar Inc CDR (CAD Hedged),51
+CCA,CAD,Telecommunication Services,,,Cogeco Communications Inc,51
+CCL.B,CAD,Packaging & Containers,,,CCL Industries Inc,53
+CCO,CAD,Energy,Other energy sources,Uranium,CAMECO CORP,0
+CDE,CAD,Metals & Mining,,,Coeur Mining Inc,47
+CEU,CAD,Oil & Gas,Oil and gas,Oil and gas equipment and services,CES Energy Solutions Corp,45
+CF,CAD,Capital Markets,,,Canaccord Genuity Group Inc,47
+CFP,CAD,Basic Materials,Forest products,Lumber and wood production,CANFOR CORP NEW,0
+CG,CAD,Metals & Mining,,,Centerra Gold Inc,49
+CGG,CAD,Metals & Mining,,,China Gold International Resources Corp Ltd,71
+CGO,CAD,Telecommunication Services,,,COGECO Inc,50
+CGX,CAD,Media - Diversified,,,Cineplex Inc,67
+CGY,CAD,Aerospace & Defense,,,Calian Group Ltd,62
+CHE.UN,CAD,Chemicals,,,Chemtrade Logistics Income Fund,63
+CHR,CAD,Transportation,,,Chorus Aviation Inc,64
+CJ,CAD,Oil & Gas,,,Cardinal Energy Ltd,56
+CJT,CAD,Transportation,,,Cargojet Inc,50
+CLS,CAD,Hardware,Hardware,Electronic components,Celestica Inc,50
+CM,CAD,Banks,Banks,Banks - Diversified,Canadian Imperial Bank of Commerce,48
+CNQ,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Canadian Natural Resources Ltd,61
+CNR,CAD,Transportation,Transportation,Railroads,Canadian National Railway Co,46
+COST,CAD,Retail - Defensive,,,Costco Wholesale Corp CDR (CAD Hedged),46
+CP,CAD,Transportation,,,Canadian Pacific Kansas City Ltd,41
+CRM,CAD,Software,,,Salesforce Inc CDR (CAD Hedged),52
+CRON,CAD,Drug Manufacturers,,,Cronos Group Inc,58
+CRR.UN,CAD,REITs,,,Crombie Real Estate Investment Trust,42
+CRT.UN,CAD,REITs,,,CT Real Estate Investment Trust,56
+CS,CAD,Metals & Mining,,,Capstone Copper Corp,52
+CSCO,CAD,Hardware,,,Cisco Systems Inc CDR (CAD Hedged),51
+CSH.UN,CAD,REITs,REITs,REIT - Healthcare facilities,Chartwell Retirement Residences,40
+CSU,CAD,Software,,,Constellation Software Inc,49
+CTC.A,CAD,Retail - Cyclical,,,Canadian Tire Corp Ltd,54
+CU,CAD,Utilities,Utilities: regulated,Utilities - Diversified,CANADIAN UTILITIES,0
+CURA,CAD,Healthcare,Drug manufacturers,Drug manufacturers - Specialty and generic,CURALEAF HOLDINGS  INC,0
+CVE,CAD,Oil & Gas,Oil and gas,Oil and gas integrated,Cenovus Energy Inc,61
+CVS,CAD,Healthcare Plans,,,CVS Health Corp CDR (CAD Hedged),60
+DBM,CAD,Industrial Distribution,,,Doman Building Materials Group Ltd,50
+DCBO,CAD,Software,,,Docebo Inc,53
+DF,CAD,Asset Management,,,Dividend 15 Split Corp II,65
+DHT.UN,CAD,Drug Manufacturers,,,DRI Healthcare Trust,60
+DIR.UN,CAD,REITs,REITs,REIT - Industrial,Dream Industrial Real Estate Investment Trust,51
+DIS,CAD,Media - Diversified,,,The Walt Disney Co CDR (CAD Hedged),45
+DLCG,CAD,Banks,,,Dominion Lending Centres Inc,45
+DML,CAD,Other Energy Sources,,,Denison Mines Corp,44
+DNG,CAD,Metals & Mining,,,Dynacor Group Inc,53
+DOL,CAD,Retail - Defensive,,,Dollarama Inc,48
+DPM,CAD,Metals & Mining,,,DPM Metals Inc,65
+DSG,CAD,Software,,,The Descartes Systems Group Inc,57
+DSV,CAD,Metals & Mining,,,Discovery Mining Ltd,62
+DXT,CAD,Business Services,,,Dexterra Group Inc,46
+EDR,CAD,Metals & Mining,Metals and mining,Silver,Endeavour Silver Corp,57
+EDV,CAD,Metals & Mining,Metals and mining,Gold,Endeavour Mining PLC,71
+EFN,CAD,Business Services,,,Element Fleet Management Corp,47
+EFR,CAD,Energy,Other energy sources,Uranium,ENERGY FUELS INC,0
+EFX,CAD,Oil & Gas,Oil and gas,Oil and gas equipment and services,Enerflex Ltd,43
+EIF,CAD,Transportation,,,Exchange Income Corp,48
+ELD,CAD,Metals & Mining,Metals and mining,Gold,Eldorado Gold Corp,59
+ELE,CAD,Metals & Mining,,,Elemental Royalty Corp,41
+ELF,CAD,Insurance,,,E-L Financial Corp Ltd,76
+EMA,CAD,Utilities,Utilities: regulated,Utilities - Regulated electric,EMERA INC,0
+EMP.A,CAD,Retail - Defensive,,,Empire Co Ltd,45
+ENGH,CAD,Software,,,Enghouse Systems Ltd,56
+ENS,CAD,Asset Management,,,E Split Corp,61
+EQX,CAD,Metals & Mining,,,Equinox Gold Corp,43
+ERO,CAD,Metals & Mining,,,Ero Copper Corp,74
+ESI,CAD,Oil & Gas,,,Ensign Energy Services Inc,53
+ET,CAD,Hardware,,,Evertz Technologies Ltd,42
+EXE,CAD,Healthcare Providers & Services,,,Extendicare Inc,49
+F,CAD,Vehicles & Parts,,,Ford Motor Co CDR (CAD Hedged),63
+FC,CAD,Banks,,,Firm Capital Mortgage Investment Corp,40
+FCR.UN,CAD,REITs,REITs,REIT - Retail,First Capital REIT,62
+FDY,CAD,Metals & Mining,,,Faraday Copper Corp,43
+FEC,CAD,Oil & Gas,,,Frontera Energy Corp,42
+FFH,CAD,Insurance,,,Fairfax Financial Holdings Ltd,41
+FFN,CAD,Asset Management,,,North American Financial 15 Split Corp,68
+FIH.U,CAD,Asset Management,,,Fairfax India Holdings Corp,66
+FISV,CAD,Software,,,Fiserv Inc CDR (CAD Hedged),44
+FM,CAD,Metals & Mining,Metals and mining,Copper,First Quantum Minerals Ltd,62
+FNV,CAD,Metals & Mining,Metals and mining,Gold,Franco-Nevada Corp,59
+FRU,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Freehold Royalties Ltd,54
+FSV,CAD,Real Estate,,,FirstService Corp,43
+FSZ,CAD,Asset Management,,,Fiera Capital Corp,47
+FTG,CAD,Aerospace & Defense,,,Firan Technology Group Corp,64
+FTN,CAD,Asset Management,,,Financial 15 Split Corp,65
+FTS,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Regulated electric,Fortis Inc,47
+FTT,CAD,Industrial Distribution,Industrial distribution,Industrial distribution,Finning International Inc,43
+FVI,CAD,Metals & Mining,,,Fortuna Mining Corp,63
+GAU,CAD,Metals & Mining,,,Galiano Gold Inc,75
+GE,CAD,Aerospace & Defense,,,GE Aerospace CDR (CAD Hedged),50
+GEI,CAD,Oil & Gas,,,Gibson Energy Inc,48
+GEV,CAD,Industrial Products,,,GE Vernova Inc CDR (CAD Hedged),61
+GFL,CAD,Industrials,Waste management,Waste management,GFL ENVIRONMENTAL INC.,0
+GGD,CAD,Metals & Mining,,,GoGold Resources Inc,64
+GIB.A,CAD,Software,Software,Information technology services,CGI Inc,59
+GIL,CAD,Manufacturing - Apparel & Accessories,Manufacturing: apparel and accessories,Apparel manufacturing,Gildan Activewear Inc,47
+GMIN,CAD,Metals & Mining,,,G Mining Ventures Corp,56
+GO.U,CAD,REITs,,,Go Residential Real Estate Investment Trust,69
+GOOG,CAD,Interactive Media,Interactive media,Internet content and information,Alphabet Inc CDR (CAD Hedged),40
+GOOS,CAD,Manufacturing - Apparel & Accessories,,,Canada Goose Holdings Inc,43
+GRGD,CAD,Retail - Cyclical,Retail - Cyclical,Apparel retail,Groupe Dynamite Inc,61
+GRT.UN,CAD,REITs,,,Granite Real Estate Investment Trust,54
+GS,CAD,Capital Markets,,,The Goldman Sachs Group Inc CDR (CAD Hedged),61
+GUD,CAD,Drug Manufacturers,,,KNIGHT THERAPEUTICS Inc,60
+GWO,CAD,Insurance,,,Great-West Lifeco Inc,42
+H,CAD,Utilities - Regulated,,,Hydro One Ltd,43
+HBM,CAD,Metals & Mining,,,HudBay Minerals Inc,57
+HD,CAD,Retail - Cyclical,,,The Home Depot Inc CDR (CAD Hedged),46
+HLF,CAD,Consumer Packaged Goods,,,High Liner Foods Inc,46
+HMMC,CAD,Metals & Mining,,,Hemlo Mining Corp,53
+HON,CAD,Conglomerates,,,Honeywell International Inc CDR (CAD Hedged),42
+HPS.A,CAD,Industrial Products,,,Hammond Power Solutions Inc,46
+HR.UN,CAD,REITs,,,H&R Real Estate Investment Trust,44
+HSLV,CAD,Metals & Mining,,,Highlander Silver Corp,51
+HUT,CAD,Financial Services,Capital markets,Capital markets,HUT 8 CORP,0
+HWX,CAD,Oil & Gas,,,Headwater Exploration Inc,56
+IAG,CAD,Insurance,,,iA Financial Corp Inc,43
+IBM,CAD,Software,,,International Business Machines Corp CDR (CAD Hedged),55
+IFC,CAD,Financial Services,Insurance,Insurance - Property and casualty,INTACT FINANCIAL CORPORATION,0
+IFP,CAD,Forest Products,,,Interfor Corp,44
+IGM,CAD,Asset Management,Asset management,Asset management,IGM Financial Inc,55
+III,CAD,Metals & Mining,,,Imperial Metals Corp,45
+IMG,CAD,Metals & Mining,Metals and mining,Gold,IAMGOLD Corp,75
+IMO,CAD,Oil & Gas,Oil and gas,Oil and gas integrated,Imperial Oil Ltd,65
+IPCO,CAD,Oil & Gas,,,International Petroleum Corp,51
+IPO,CAD,Oil & Gas,,,InPlay Oil Corp,43
+ISRG,CAD,Medical Devices & Instruments,,,Intuitive Surgical Inc CDR (CAD Hedged),53
+IVN,CAD,Metals & Mining,Metals and mining,Other industrial metals and mining,Ivanhoe Mines Ltd,49
+JPM,CAD,Banks,,,JPMorgan Chase & Co CDR (CAD Hedged),45
+JWEL,CAD,Consumer Packaged Goods,,,Jamieson Wellness Inc,58
+K,CAD,Metals & Mining,Metals and mining,Gold,Kinross Gold Corp,56
+KEL,CAD,Oil & Gas,,,Kelt Exploration Ltd,51
+KMP.UN,CAD,REITs,,,Killam Apartment Real Estate Investment Trust,43
+KNT,CAD,Metals & Mining,Metals and mining,Gold,K92 Mining Inc,69
+KXS,CAD,Software,,,Kinaxis Inc,61
+L,CAD,Retail - Defensive,Retail: defensive,Grocery stores,Loblaw Companies Ltd,49
+LAR,CAD,Metals & Mining,,,Lithium Argentina AG,47
+LBS.PR.A,CAD,Asset Management,,,Life & Banc Split Corp,63
+LCFS,CAD,Chemicals,,,Tidewater Renewables Ltd,46
+LFE,CAD,Asset Management,,,Canadian Life Companies Split Corp,69
+LIF,CAD,Basic Materials,Steel,Steel,LABRADOR IRON ORE RTY CORPORATION,0
+LLY,CAD,Drug Manufacturers,,,Eli Lilly and Co CDR (CAD Hedged),53
+LNF,CAD,Retail - Cyclical,,,Leon's Furniture Ltd,55
+LNR,CAD,Vehicles & Parts,,,Linamar Corp,60
+LSPD,CAD,Software,Software,Software - Application,Lightspeed Commerce Inc,44
+LUG,CAD,Metals & Mining,Metals and mining,Gold,Lundin Gold Inc,71
+LULU,CAD,Retail - Cyclical,,,Lululemon Athletica Inc CDR (CAD Hedged),51
+LUN,CAD,Metals & Mining,Metals and mining,Copper,Lundin Mining Corp,59
+MA,CAD,Credit Services,,,Mastercard Inc CDR (CAD Hedged),56
+MAL,CAD,Aerospace & Defense,,,Magellan Aerospace Corp,53
+MARI,CAD,Metals & Mining,,,Marimaca Copper Corp,43
+MATR,CAD,Oil & Gas,,,Mattr Corp,41
+MCD,CAD,Restaurants,,,McDonald's Corp,45
+MDI,CAD,Metals & Mining,,,Major Drilling Group International Inc,59
+MER,CAD,Oil & Gas,,,Meren Energy Inc,61
+META,CAD,Interactive Media,,,Meta Platforms Inc CDR (CAD Hedged),51
+MFC,CAD,Insurance,Insurance,Insurance - Life,Manulife Financial Corp,40
+MFI,CAD,Consumer Defensive,Consumer packaged goods,Packaged foods,MAPLE LEAF FOODS,0
+MG,CAD,Vehicles & Parts,,,Magna International Inc,51
+MKP,CAD,Banks,,,MCAN Financial Group,46
+MRE,CAD,Vehicles & Parts,,,Martinrea International Inc,54
+MRG.UN,CAD,REITs,,,Morguard North American Residential Real Estate Investment Trust,55
+MRU,CAD,Consumer Defensive,Retail: defensive,Grocery stores,METRO INC,0
+MSA,CAD,Metals & Mining,,,Mineros SA,57
+MSFT,CAD,Software,Software,Software - Infrastructure,Microsoft Corp CDR (CAD Hedged),55
+MTL,CAD,Transportation,Transportation,Trucking,Mullen Group Ltd,54
+MTY,CAD,Restaurants,,,MTY Food Group Inc,59
+MU,CAD,Semiconductors,Semiconductors,Semiconductors,Micron Technology Inc CDR (CAD Hedged),74
+MX,CAD,Chemicals,Chemicals,Chemicals,Methanex Corp,71
+NA,CAD,Banks,Banks,Banks - Diversified,National Bank of Canada,49
+NEO,CAD,Chemicals,Chemicals,Specialty chemicals,Neo Performance Materials Inc,52
+NFI,CAD,Vehicles & Parts,Vehicles and parts,Auto manufacturers,NFI Group Inc,53
+NFLX,CAD,Media - Diversified,Media - Diversified,Entertainment,Netflix Inc CDR (CAD Hedged),58
+NG,CAD,Metals & Mining,Metals and mining,Gold,NovaGold Resources Inc,42
+NGEX,CAD,Metals & Mining,,,NGEx Minerals Ltd,42
+NOA,CAD,Oil & Gas,,,North American Construction Group Ltd,41
+NOWS,CAD,Software,,,ServiceNow Inc CDR (CAD Hedged),48
+NPI,CAD,Utilities - Independent Power Producers,,,Northland Power Inc,44
+NTR,CAD,Agriculture,,,Nutrien Ltd,47
+NUAG,CAD,Metals & Mining,,,New Pacific Metals Corp,45
+NVDA,CAD,Semiconductors,,,NVIDIA Corp CDR (CAD Hedged),60
+NWC,CAD,Retail - Defensive,,,The North West Co Inc,49
+NXE,CAD,Energy,Other energy sources,Uranium,NEXGEN ENERGY LTD,0
+NXR.UN,CAD,REITs,,,Nexus Industrial REIT,63
+OBE,CAD,Oil & Gas,,,Obsidian Energy Ltd,57
+OGC,CAD,Metals & Mining,,,OceanaGold Corp,72
+ONEX,CAD,Asset Management,,,Onex Corp,40
+OR,CAD,Metals & Mining,Metals and mining,Gold,OR Royalties Inc,51
+ORAC,CAD,Software,,,Oracle Corp CDR (CAD Hedged),56
+OTEX,CAD,Software,,,Open Text Corp,60
+OVV,CAD,Oil & Gas,,,Ovintiv Inc,57
+PAAS,CAD,Metals & Mining,Metals and mining,Gold,Pan American Silver Corp,66
+PBH,CAD,Consumer Packaged Goods,,,Premium Brands Holdings Corp,43
+PD,CAD,Oil & Gas,,,Precision Drilling Corp,44
+PEP,CAD,Beverages - Non-Alcoholic,,,PepsiCo Inc,43
+PET,CAD,Retail - Cyclical,Retail - Cyclical,Specialty retail,Pet Valu Holdings Ltd,53
+PEY,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Peyto Exploration & Development Corp,61
+PFE,CAD,Drug Manufacturers,,,Pfizer Inc CDR (CAD Hedged),49
+PHX,CAD,Oil & Gas,,,PHX Energy Services Corp,54
+PIC.A,CAD,Asset Management,,,Premium Income Corp,67
+PIF,CAD,Utilities - Independent Power Producers,,,Polaris Renewable Energy Inc,49
+PLTR,CAD,Software,Software,Software - Infrastructure,Palantir Technologies Inc CDR (CAD Hedged),62
+PLZ.UN,CAD,REITs,,,Plaza Retail REIT,65
+PMZ.UN,CAD,REITs,,,Primaris REIT,45
+POU,CAD,Oil & Gas,,,Paramount Resources Ltd,42
+POW,CAD,Insurance,Insurance,Insurance - Life,Power Corporation of Canada,46
+PPL,CAD,Oil & Gas,Oil and gas,Oil and gas midstream,Pembina Pipeline Corp,49
+PRL,CAD,Credit Services,,,Propel Holdings Inc,53
+PRU,CAD,Metals & Mining,,,Perseus Mining Ltd,55
+PRV.UN,CAD,REITs,,,PRO Real Estate Investment Trust,54
+PSI,CAD,Oil & Gas,,,Pason Systems Inc,49
+PSK,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,PrairieSky Royalty Ltd,53
+PSLV,CAD,Financial Services,Asset management,Asset management,SPROTT ASSET MANAGEMENT LP,0
+PXT,CAD,Oil & Gas,,,Parex Resources Inc,66
+PYPL,CAD,Credit Services,,,PayPal Holdings Inc CDR (CAD Hedged),45
+PZA,CAD,Restaurants,,,Pizza Pizza Royalty Corp,50
+QBR.B,CAD,Telecommunication Services,,,Quebecor Inc,60
+QCOM,CAD,Semiconductors,,,Qualcomm Inc CDR (CAD Hedged),52
+QSR,CAD,Restaurants,Restaurants,Restaurants,Restaurant Brands International Inc,59
+RAY,CAD,Media - Diversified,,,Stingray Group Inc,57
+RBA,CAD,Business Services,Business services,Specialty business services,RB Global Inc,47
+RCH,CAD,Industrial Products,,,Richelieu Hardware Ltd,54
+REI.UN,CAD,REITs,REITs,REIT - Retail,Riocan Real Estate Investment Trust,50
+RFA,CAD,Real Estate,,,RFA Financial Inc,42
+RGSI,CAD,Utilities - Regulated,Utilities: regulated,Utilities - Regulated gas,Rockpoint Gas Storage Inc,54
+RING,CAD,,,,GLOBAL X INVESTMENTS CANADA INC. EQUAL WEIGHT CANADIAN TELECOMMUNICATIONS,0
+RSI,CAD,Consumer Packaged Goods,,,Rogers Sugar Inc,46
+RUS,CAD,Industrial Distribution,Industrial distribution,Industrial distribution,Russel Metals Inc,62
+RY,CAD,Banks,,,Royal Bank of Canada,45
+SAP,CAD,Consumer Packaged Goods,Consumer packaged goods,Packaged foods,Saputo Inc,58
+SBC,CAD,Asset Management,,,Brompton Split Banc Corp,69
+SBI,CAD,Metals & Mining,,,Serabi Gold PLC,58
+SCZ,CAD,Metals & Mining,,,Santacruz Silver Mining Ltd,48
+SDE,CAD,Oil & Gas,,,Spartan Delta Corp,41
+SEA,CAD,Metals & Mining,,,Seabridge Gold Inc,61
+SFC,CAD,Insurance,,,Sagicor Financial Co Ltd,68
+SGR.U,CAD,REITs,,,Slate Grocery REIT,54
+SGR.UN,CAD,REITs,,,Slate Grocery REIT,54
+SGY,CAD,Oil & Gas,,,Surge Energy Inc,48
+SHOP,CAD,Software,,,Shopify Inc,51
+SIA,CAD,Healthcare Providers & Services,,,Sienna Senior Living Inc,53
+SII,CAD,Asset Management,,,Sprott Inc,56
+SIS,CAD,Industrial Products,,,Savaria Corp,53
+SJ,CAD,Forest Products,,,Stella-Jones Inc,43
+SKE,CAD,Metals & Mining,,,Skeena Resources Ltd,40
+SLF,CAD,Financial Services,Insurance,Insurance - Diversified,SUN LIFE FINANCIAL INC,0
+SMCI,CAD,Hardware,,,Super Micro Computer Inc CDR (CAD Hedged),68
+SOBO,CAD,Oil & Gas,,,South Bow Corp,49
+SOIL,CAD,Oil & Gas,,,Saturn Oil & Gas Inc,48
+SPB,CAD,Utilities - Regulated,,,Superior Plus Corp,42
+SRU.UN,CAD,REITs,,,SmartCentres Real Estate Investment Trust,52
+SSRM,CAD,Metals & Mining,,,SSR Mining Inc,61
+STN,CAD,Construction,Construction,Engineering and construction,Stantec Inc,46
+SU,CAD,Oil & Gas,Oil and gas,Oil and gas integrated,Suncor Energy Inc,61
+SVI,CAD,Real Estate,Real estate,Real estate services,STORAGEVAULT CANADA INC,0
+SVM,CAD,Metals & Mining,Metals and mining,Silver,Silvercorp Metals Inc,47
+SXGC,CAD,Metals & Mining,,,Southern Cross Gold Consolidated Ltd,41
+TA,CAD,Utilities - Independent Power Producers,Utilities: independent power producers,Utilities - Independent power producers,TransAlta Corp,40
+TCL.A,CAD,Packaging & Containers,,,Transcontinental Inc,63
+TCW,CAD,Oil & Gas,,,Trican Well Service Ltd,57
+TD,CAD,Banks,Banks,Banks - Diversified,The Toronto-Dominion Bank,50
+TECK.B,CAD,Metals & Mining,,,Teck Resources Ltd,69
+TFII,CAD,Transportation,,,TFI International Inc,49
+TFPM,CAD,Metals & Mining,,,Triple Flag Precious Metals Corp,55
+TIH,CAD,Industrial Distribution,Industrial distribution,Industrial distribution,Toromont Industries Ltd,50
+TKO,CAD,Metals & Mining,,,Trekor Metals Ltd,60
+TNZ,CAD,Energy,Oil and gas,Oil and gas E&P,TENAZ ENERGY CORP,0
+TOT,CAD,Oil & Gas,,,Total Energy Services Inc,54
+TOU,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Tourmaline Oil Corp,49
+TOY,CAD,Travel & Leisure,,,Spin Master Corp,46
+TPZ,CAD,Oil & Gas,,,Topaz Energy Corp,51
+TRI,CAD,Business Services,Business services,Specialty business services,Thomson Reuters Corp,44
+TRP,CAD,Oil & Gas,,,TC Energy Corp,43
+TSLA,CAD,Consumer Cyclical,Vehicles and parts,Auto manufacturers,TESLA INC,0
+TSU,CAD,Insurance,Insurance,Insurance - Specialty,Trisura Group Ltd,43
+TVE,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Tamarack Valley Energy Ltd,55
+TVK,CAD,Oil & Gas,,,TerraVest Industries Inc,46
+TXN,CAD,Semiconductors,,,Texas Instruments Inc CDR (CAD Hedged),48
+TXR,CAD,Metals & Mining,,,Torex Resources Inc,65
+UNH,CAD,Healthcare Plans,,,UnitedHealth Group Inc CDR (CAD Hedged),52
+UPS,CAD,Transportation,,,United Parcel Service Inc CDR (CAD Hedged),42
+USA,CAD,Metals & Mining,,,Americas Gold And Silver Corp,45
+VET,CAD,Oil & Gas,,,Vermilion Energy Inc,42
+VFV,CAD,,,,VANGUARD INVESTMENTS CANADA INC S&P 500 INDEX ETF,0
+VISA,CAD,Credit Services,,,Visa Inc CDR (CAD Hedged),54
+VITL.UN,CAD,REITs,REITs,REIT - Healthcare facilities,Vital Infrastructure Property Trust,48
+VLE,CAD,Oil & Gas,Oil and gas,Oil and gas E&P,Valeura Energy Inc,68
+VMET,CAD,Metals & Mining,,,Versamet Royalties Corp,59
+VNP,CAD,Chemicals,Chemicals,Specialty chemicals,5N Plus Inc,44
+VZ,CAD,Telecommunication Services,,,Verizon Communications Inc CDR (CAD Hedged),62
+WCN,CAD,Waste Management,,,Waste Connections Inc,56
+WCP,CAD,Oil & Gas,,,Whitecap Resources Inc,58
+WDO,CAD,Metals & Mining,,,Wesdome Gold Mines Ltd,56
+WELL,CAD,Healthcare Providers & Services,,,WELL Health Technologies Corp,49
+WFCS,CAD,Banks,,,Wells Fargo & Co CDR (CAD Hedged),50
+WGX,CAD,Metals & Mining,,,Westgold Resources Ltd,54
+WJX,CAD,Industrial Distribution,,,Wajax Corp,51
+WPK,CAD,Packaging & Containers,,,Winpak Ltd,52
+WPM,CAD,Metals & Mining,,,Wheaton Precious Metals Corp,55
+WSP,CAD,Construction,,,WSP Global Inc,43
+WTE,CAD,Transportation,,,Westshore Terminals Investment Corp,55
+X,CAD,Capital Markets,,,TMX Group Ltd,52
+XEG,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX CAPPED ENERGY INDEX ETF,0
+XGD,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX GLOBAL GOLD INDEX ETF,0
+XOM,CAD,Oil & Gas,,,Exxon Mobil Corp CDR (CAD Hedged),56
+XRE,CAD,,,,BLACKROCK ASSET MANAGEMENT CA LTD ISHARES S&P/TSX CAPPED REIT INDEX ETF,0
+ZAG,CAD,,,,BMO ASSET MANAGEMENT INC AGGREGATE BOND INDEX ETF,0
+XIU,CAD,Benchmark,,,XIU,0
+XIC,CAD,Benchmark,,,XIC,0
+XDIV,CAD,Benchmark,,,XDIV,0
